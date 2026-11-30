@@ -1,0 +1,751 @@
+[
+ {
+  "airline": "Ryanair",
+  "dest": "BGY",
+  "cat": "1b",
+  "via": [
+   "NRN"
+  ],
+  "jan_weekly": 11,
+  "label": "Replaced until end of March",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "FCO",
+  "cat": "1b",
+  "via": [
+   "NRN"
+  ],
+  "jan_weekly": 4,
+  "label": "Replaced until end of March",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "LIS",
+  "cat": "1b",
+  "via": [
+   "NRN"
+  ],
+  "jan_weekly": 4,
+  "label": "Replaced until end of March",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "MAD",
+  "cat": "1b",
+  "via": [
+   "NRN"
+  ],
+  "jan_weekly": 2,
+  "label": "Replaced until end of March",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "PSA",
+  "cat": "1b",
+  "via": [
+   "NRN"
+  ],
+  "jan_weekly": 3,
+  "label": "Replaced until end of March",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "VLC",
+  "cat": "1b",
+  "via": [
+   "NRN"
+  ],
+  "jan_weekly": 4,
+  "label": "Replaced until end of March",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "VNO",
+  "cat": "1b",
+  "via": [
+   "NRN"
+  ],
+  "jan_weekly": 3,
+  "label": "Replaced until end of March",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "AGP",
+  "cat": "3",
+  "via": [
+   "NRN",
+   "CRL"
+  ],
+  "jan_weekly": 9,
+  "label": "Extra frequencies at a nearby airport",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "ALC",
+  "cat": "3",
+  "via": [
+   "NRN",
+   "FMO"
+  ],
+  "jan_weekly": 11,
+  "label": "Extra frequencies at a nearby airport",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "FAO",
+  "cat": "3",
+  "via": [
+   "NRN"
+  ],
+  "jan_weekly": 4,
+  "label": "Extra frequencies at a nearby airport",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "OPO",
+  "cat": "3",
+  "via": [
+   "NRN"
+  ],
+  "jan_weekly": 6,
+  "label": "Extra frequencies at a nearby airport",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "TFS",
+  "cat": "3",
+  "via": [
+   "NRN"
+  ],
+  "jan_weekly": 2,
+  "label": "Extra frequencies at a nearby airport",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "GRO",
+  "cat": "3",
+  "via": [
+   "CRL"
+  ],
+  "jan_weekly": 2,
+  "label": "Extra frequencies at a nearby airport",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "STN",
+  "cat": "3",
+  "via": [
+   "CGN",
+   "FMO"
+  ],
+  "jan_weekly": 20,
+  "label": "Extra frequencies at a nearby airport",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "KRK",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 9,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "SOF",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 6,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL",
+   "MST"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "SVQ",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 2,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL",
+   "NRN"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "TIA",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 4,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL",
+   "NRN"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "WMI",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 2,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "VIE",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 3,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "BLQ",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 3,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "TSF",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 2,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "BDS",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 2,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "ZAG",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 2,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL",
+   "NRN"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "BTS",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 2,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "PMI",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 2,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL",
+   "NRN"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "CTA",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 2,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "PFO",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 2,
+  "label": "No replacement",
+  "nearby_existing": [
+   "NRN"
+  ]
+ },
+ {
+  "airline": "Transavia",
+  "dest": "ACE",
+  "cat": "1a",
+  "via": [
+   "NRN"
+  ],
+  "jan_weekly": 3,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "AGP",
+  "cat": "1a",
+  "via": [
+   "MST",
+   "NRN"
+  ],
+  "jan_weekly": 10,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "ALC",
+  "cat": "1a",
+  "via": [
+   "MST",
+   "NRN"
+  ],
+  "jan_weekly": 10,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "BCN",
+  "cat": "1a",
+  "via": [
+   "NRN"
+  ],
+  "jan_weekly": 4,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "FAO",
+  "cat": "1a",
+  "via": [
+   "MST",
+   "NRN"
+  ],
+  "jan_weekly": 4,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "LIS",
+  "cat": "1a",
+  "via": [
+   "NRN"
+  ],
+  "jan_weekly": 2,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "LPA",
+  "cat": "1a",
+  "via": [
+   "MST",
+   "NRN"
+  ],
+  "jan_weekly": 5,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "PMI",
+  "cat": "1a",
+  "via": [
+   "MST"
+  ],
+  "jan_weekly": 0,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "RAK",
+  "cat": "1a",
+  "via": [
+   "NRN"
+  ],
+  "jan_weekly": 4,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "SVQ",
+  "cat": "1a",
+  "via": [
+   "MST",
+   "NRN"
+  ],
+  "jan_weekly": 2,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "TFS",
+  "cat": "1a",
+  "via": [
+   "MST",
+   "NRN"
+  ],
+  "jan_weekly": 5,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "VLC",
+  "cat": "1a",
+  "via": [
+   "MST",
+   "NRN"
+  ],
+  "jan_weekly": 2,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "PRG",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 4,
+  "label": "No replacement",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "ATH",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 3,
+  "label": "No replacement",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "BLQ",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 0,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL"
+  ]
+ },
+ {
+  "airline": "Transavia",
+  "dest": "INN",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 11,
+  "label": "No replacement",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "SZG",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 5,
+  "label": "No replacement",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "BUD",
+  "cat": "1a",
+  "via": [
+   "MST"
+  ],
+  "jan_weekly": 12,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "EVN",
+  "cat": "1a",
+  "via": [
+   "CRL"
+  ],
+  "jan_weekly": 3,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "KTW",
+  "cat": "2*",
+  "via": [
+   "MST"
+  ],
+  "jan_weekly": 5,
+  "label": "Alternative* (also flew summer 2026)",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "SKP",
+  "cat": "1c",
+  "via": [
+   "MST"
+  ],
+  "jan_weekly": 3,
+  "label": "Replaced from late March",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "SOF",
+  "cat": "1c",
+  "via": [
+   "MST"
+  ],
+  "jan_weekly": 7,
+  "label": "Replaced from late March",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "VAR",
+  "cat": "1c",
+  "via": [
+   "MST"
+  ],
+  "jan_weekly": 3,
+  "label": "Replaced from late March",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "WAW",
+  "cat": "1c",
+  "via": [
+   "MST"
+  ],
+  "jan_weekly": 7,
+  "label": "Replaced from late March",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "KRK",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 3,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL"
+  ]
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "OTP",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 9,
+  "label": "No replacement",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "TIA",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 3,
+  "label": "No replacement",
+  "nearby_existing": [
+   "CRL",
+   "NRN"
+  ]
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "VNO",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 3,
+  "label": "No replacement",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "GDN",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 5,
+  "label": "No replacement",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "BEG",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 5,
+  "label": "No replacement",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "CLJ",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 5,
+  "label": "No replacement",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "WRO",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 4,
+  "label": "No replacement",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "IAS",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 3,
+  "label": "No replacement",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Wizz Air",
+  "dest": "DEB",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 2,
+  "label": "No replacement",
+  "nearby_existing": []
+ },
+ {
+  "airline": "TUI fly",
+  "dest": "HRG",
+  "cat": "1a",
+  "via": [
+   "MST"
+  ],
+  "jan_weekly": null,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "TUI fly",
+  "dest": "LPA",
+  "cat": "1a",
+  "via": [
+   "MST"
+  ],
+  "jan_weekly": null,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "TUI fly",
+  "dest": "SID",
+  "cat": "1a",
+  "via": [
+   "MST"
+  ],
+  "jan_weekly": null,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "TUI fly",
+  "dest": "TFS",
+  "cat": "1a",
+  "via": [
+   "MST"
+  ],
+  "jan_weekly": null,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "TUI fly",
+  "dest": "NDR",
+  "cat": "1a",
+  "via": [
+   "MST"
+  ],
+  "jan_weekly": null,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "TUI fly",
+  "dest": "OUD",
+  "cat": "1a",
+  "via": [
+   "MST"
+  ],
+  "jan_weekly": null,
+  "label": "Replaced for the whole closure",
+  "nearby_existing": []
+ },
+ {
+  "airline": "Pegasus",
+  "dest": "SAW",
+  "cat": "4",
+  "via": [],
+  "jan_weekly": 7,
+  "label": "No replacement",
+  "nearby_existing": []
+ }
+]
