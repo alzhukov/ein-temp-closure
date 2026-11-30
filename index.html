@@ -33,7 +33,7 @@ h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;text-wrap:bal
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:24px}
 .kpi{background:var(--bg);padding:14px 16px}.kpi b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:600;line-height:1}.kpi span{font-size:14px;color:var(--mute)}
 .hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
-.map{position:relative;aspect-ratio:400/390;background:var(--panel);border-radius:12px;overflow:hidden}.map .maplibregl-map{position:absolute;inset:0}.ml-lab{font:700 11px 'Hanken Grotesk',system-ui,sans-serif;padding:2px 6px;border-radius:4px;color:#fff;cursor:default;white-space:nowrap}.ml-min{font:700 11px 'Hanken Grotesk',system-ui,sans-serif;color:#141414;background:#fff;padding:0 4px;border-radius:3px;margin-top:2px;text-align:center}.ml-town{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #141414;cursor:pointer}.ml-town.on{width:14px;height:14px;background:#141414}
+.map{position:relative;aspect-ratio:400/390;background:var(--panel);border-radius:12px;overflow:hidden}.map .maplibregl-map{position:absolute;inset:0}.ml-lab{font:700 11px 'Hanken Grotesk',system-ui,sans-serif;padding:2px 6px;border-radius:4px;color:#fff;cursor:default;white-space:nowrap}.ml-min{position:absolute;top:100%;left:50%;transform:translateX(-50%);font:700 11px 'Hanken Grotesk',system-ui,sans-serif;color:#141414;background:#fff;padding:0 4px;border-radius:3px;margin-top:2px;white-space:nowrap}.ml-min:empty{display:none}.ml-town{display:flex;align-items:center;gap:4px;background:none;border:0;padding:4px;cursor:pointer;font:600 11px 'Hanken Grotesk',system-ui,sans-serif;color:#444b55;text-shadow:0 0 3px #fff,0 0 3px #fff}.ml-town i{width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #141414;flex:none}.ml-town.on{color:#141414;font-weight:700}.ml-town.on i{width:12px;height:12px;background:#141414}.ml-town span{position:absolute;left:17px;white-space:nowrap}.ml-town.l span{left:auto;right:17px}.ml-town.u span{top:-12px;left:10px}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -119,7 +119,7 @@ footer a{color:inherit}
 
 <footer class="band"><div class="wrap">
   <p><b>How this was built.</b> EIN routes and their weekly frequencies: public route maps and flight search, direct departures in the week of 18–24 Jan 2027. Replacements: the same airline flying the same destination from a nearby airport, from airline announcements (Transavia, TUI), airport pages (Weeze), airline sites, the airline sites timetable and flight search searches for February and April 2027. A route that starts with the summer schedule but already flew in summer 2026 is marked <span class="star">*</span>: it may be a seasonal return rather than a replacement. Extra frequencies follow a schedule comparison posted on a public forum (June 2026). Ryanair and Wizz Air had not published a relocation plan at the time of the snapshot; schedules are not airline statements and may change.</p>
-  <p>Routing © <a href="https://project-osrm.org">OSRM</a>, map © <a href="https://openfreemap.org">OpenFreeMap</a>, data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Code MIT, data CC BY 4.0. By Alexey Zhukov · <a href="https://github.com/alzhukov/ein-temp-closure">source</a>.</p>
+  <p>Routing © <a href="https://project-osrm.org">OSRM</a>, map © <a href="https://openfreemap.org">OpenFreeMap</a> (fallback: Natural Earth borders), data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Code MIT, data CC BY 4.0. By Alexey Zhukov · <a href="https://github.com/alzhukov/ein-temp-closure">source</a>.</p>
 </div></footer>
 
 <script src="vendor/maplibre-gl.js"></script>
@@ -163,9 +163,19 @@ $("orig").addEventListener("change",e=>setO(+e.target.value));
 /* map: MapLibre + OpenFreeMap, schematic SVG fallback */
 let mapApi=null;
 function lineFC(){const o=XY[OR[sel]];return {type:"FeatureCollection",features:AK.map(k=>({type:"Feature",properties:{k,c:HEX[k],dash:k==="AMS"?1:0},geometry:{type:"LineString",coordinates:[o,[AP[k][1],AP[k][2]]]}}))}}
-function initML(){
+const LOCAL=dark=>({version:8,sources:{c:{type:"geojson",data:new URL("data/basemap.geojson",location.href).href}},layers:[
+  {id:"sea",type:"background",paint:{"background-color":dark?"#1b2430":"#d7e3ee"}},
+  {id:"land",type:"fill",source:"c",paint:{"fill-color":["match",["get","n"],"Netherlands",dark?"#2a2d33":"#ffffff",dark?"#22252a":"#f1f2f4"]}},
+  {id:"border",type:"line",source:"c",paint:{"line-color":dark?"#4a4e55":"#b9bec6","line-width":1}}]});
+async function pickStyle(dark){
+  const url=`https://tiles.openfreemap.org/styles/${dark?"dark":"positron"}`;
+  try{const r=await Promise.race([fetch(url),new Promise((_,j)=>setTimeout(j,3000))]);if(r.ok)return url}catch(e){}
+  return LOCAL(dark);
+}
+async function initML(){
   const dark=matchMedia("(prefers-color-scheme: dark)").matches;
-  const map=new maplibregl.Map({container:"map",style:`https://tiles.openfreemap.org/styles/${dark?"dark":"positron"}`,bounds:[[4.3,50.4],[7.8,52.45]],fitBoundsOptions:{padding:24},attributionControl:{compact:true},cooperativeGestures:true});
+  const style=await pickStyle(dark);
+  const map=new maplibregl.Map({container:"map",style,bounds:[[4.3,50.4],[7.8,52.45]],fitBoundsOptions:{padding:24},attributionControl:{compact:true},cooperativeGestures:true});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
   let ok=false;
   map.on("error",e=>{if(!ok&&!map.isStyleLoaded()){map.remove();mapApi=null;drawSVG()}});
@@ -174,8 +184,8 @@ function initML(){
     map.addLayer({id:"drive",type:"line",source:"drive",filter:["==",["get","dash"],0],paint:{"line-color":["get","c"],"line-width":2.5,"line-opacity":.85}});
     map.addLayer({id:"drive-ams",type:"line",source:"drive",filter:["==",["get","dash"],1],paint:{"line-color":["get","c"],"line-width":1.5,"line-dasharray":[2,2]}});
     const mins={};
-    AK.forEach(k=>{const el=document.createElement("div");el.innerHTML=`<div class="ml-lab" style="background:${HEX[k]}" title="${esc(AP[k][0])}">${k}</div><div class="ml-min"></div>`;mins[k]=el.querySelector(".ml-min");new maplibregl.Marker({element:el}).setLngLat([AP[k][1],AP[k][2]]).addTo(map)});
-    const towns=OR.map((o,i)=>{const el=document.createElement("button");el.className="ml-town";el.setAttribute("aria-label",o);el.title=o;el.addEventListener("click",()=>setO(i));new maplibregl.Marker({element:el}).setLngLat(XY[o]).addTo(map);return el});
+    AK.forEach(k=>{const el=document.createElement("div");el.className="ml-lab";el.style.background=HEX[k];el.title=AP[k][0];el.innerHTML=`${k}<div class="ml-min"></div>`;mins[k]=el.querySelector(".ml-min");new maplibregl.Marker({element:el}).setLngLat([AP[k][1],AP[k][2]]).addTo(map)});
+    const towns=OR.map((o,i)=>{const el=document.createElement("button");el.className="ml-town"+({"Maastricht":" l","Eindhoven":" u"}[o]||"");el.setAttribute("aria-label",o);el.title=o;el.innerHTML=`<i></i><span>${esc(o.replace(/ \(.*/,""))}</span>`;el.addEventListener("click",()=>setO(i));new maplibregl.Marker({element:el}).setLngLat(XY[o]).addTo(map);return el});
     mapApi={update(){map.getSource("drive").setData(lineFC());AK.forEach((k,j)=>{mins[k].textContent=(k==="EIN"&&OR[sel]==="Eindhoven")?"":MIN[sel][j]+" min"});towns.forEach((t,i)=>t.classList.toggle("on",i===sel))}};
     mapApi.update();
   });
@@ -192,7 +202,7 @@ function drawSVG(){
   $("map").innerHTML=g+"</svg>";$("map").querySelectorAll("[data-o]").forEach(n=>n.addEventListener("click",()=>setO(+n.dataset.o)));
 }
 function setO(i){sel=i;$("orig").value=i;drawRows();if(mapApi)mapApi.update();else if(!window.maplibregl||$("map").querySelector("svg"))drawSVG()}
-if(window.maplibregl&&maplibregl.supported?.()!==false){try{initML()}catch(e){drawSVG()}}else drawSVG();
+if(window.maplibregl&&maplibregl.supported?.()!==false){initML().catch(()=>drawSVG())}else drawSVG();
 setO(sel);
 
 /* weekly chart */
