@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EIN temp. closure</title>
+<meta name="description" content="Eindhoven Airport closes 1 Feb – 18 Jul 2027. Which flights move to Weeze, Maastricht and Charleroi, and how much longer the drive gets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
 <style>
 /* VOICE: calm data-desk explainer, airport wayfinding clarity
    IDEA: airport wayfinding sign — yellow band, black type, arrows to the gates that moved
@@ -31,7 +33,7 @@ h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;text-wrap:bal
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:24px}
 .kpi{background:var(--bg);padding:14px 16px}.kpi b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:600;line-height:1}.kpi span{font-size:14px;color:var(--mute)}
 .hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
-.map{position:relative;aspect-ratio:400/390;background:var(--panel);border-radius:12px;overflow:hidden}
+.map{position:relative;aspect-ratio:400/390;background:var(--panel);border-radius:12px;overflow:hidden}.map .maplibregl-map{position:absolute;inset:0}.ml-lab{font:700 11px 'Hanken Grotesk',system-ui,sans-serif;padding:2px 6px;border-radius:4px;color:#fff;cursor:default;white-space:nowrap}.ml-min{font:700 11px 'Hanken Grotesk',system-ui,sans-serif;color:#141414;background:#fff;padding:0 4px;border-radius:3px;margin-top:2px;text-align:center}.ml-town{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #141414;cursor:pointer}.ml-town.on{width:14px;height:14px;background:#141414}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -62,35 +64,37 @@ footer a{color:inherit}
 @media(max-width:860px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.air{grid-template-columns:96px minmax(0,1fr) 32px}.row{grid-template-columns:40px minmax(0,1fr) 112px}}
 @media(prefers-reduced-motion:no-preference){.drive{transition:opacity .3s}}
+
+.kpi small{display:block;font-size:12px;color:var(--mute);margin-top:4px}.chip small{color:var(--mute);font-size:12px}.star{font-weight:700}
 </style>
 </head>
 <body>
 <header class="sign"><div class="wrap">
-  <div><span class="tag">Mock-up · preliminary data</span>
+  <div><span class="tag">Data snapshot 27–30 Nov 2026</span>
   <h1>Eindhoven Airport closes 1 Feb – 18 Jul 2027. Where do its flights go?</h1></div>
-  <p>Runway works shut EIN for 24 weeks. Airline schedules snapshot of 27 Nov 2026 show which flights move to Weeze, Maastricht and Charleroi, and which simply stop.</p>
+  <p>Runway works shut EIN for 24 weeks. Published airline schedules show which flights move to Weeze, Maastricht and Charleroi, and which simply stop.</p>
 </div></header>
 
 <section class="band"><div class="wrap">
   <div class="kpis" id="kpis"></div>
   <div class="hero">
-    <div class="map" id="map" role="img" aria-label="Map of airports around Eindhoven with drive times"></div>
+    <div class="map" id="map" role="img" aria-label="Map of airports around Eindhoven with drive lines from the selected town"></div>
     <div>
       <h2>How far is your new airport?</h2>
       <p class="lede">Driving time from the town centre to the terminal, free-flowing traffic.</p>
       <div class="ctl"><label for="orig">From</label><select id="orig"></select></div>
       <div class="rows" id="rows"></div>
-      <p class="note">Routing: OSRM on OpenStreetMap data, no traffic. Tap a town on the map to switch. Amsterdam Schiphol is shown for comparison only.</p>
+      <p class="note">Routing: OSRM on OpenStreetMap data, no traffic; lines on the map are direct, not the road. Tap a town on the map to switch. Amsterdam Schiphol is shown for comparison only.</p>
     </div>
   </div>
 </div></section>
 
 <section class="band" style="background:var(--panel)"><div class="wrap">
-  <h2>Ryanair's replacements end with the winter schedule</h2>
-  <p class="lede">Departures per week from neighbouring airports that replace EIN flights (new routes plus added frequencies), by week of the closure.</p>
+  <h2>About a third of EIN's weekly flights find a new airport</h2>
+  <p class="lede" id="wlede"></p>
   <div class="legend" id="wleg"></div>
   <div class="fig" id="weeks"><div class="tip" id="wtip"></div></div>
-  <p class="note">Measured for the week of 8–14 Feb; after 28 Mar Transavia and TUI are assumed to fly the same weekly pattern until 18 Jul, which the next data pass will check. Wizz Air routes from MST starting 20–29 Mar (SKP, SOF, VAR, WAW) are not counted yet.</p>
+  <p class="note">Estimate: each replacement route keeps the weekly frequency its EIN route had in the week of 18–24 Jan 2027 for as long as it runs; a route moving to two airports is split evenly. TUI fly charters are not listed on flight search and are left out; extra frequencies on existing routes are not counted.</p>
 </div></section>
 
 <section class="band"><div class="wrap grid2">
@@ -102,6 +106,7 @@ footer a{color:inherit}
   </div>
   <div>
     <h2 id="aname" style="font-size:22px"></h2>
+    <p class="note" id="asub" style="margin-top:0"></p>
     <div class="chips" id="chips"></div>
   </div>
 </div></section>
@@ -113,112 +118,131 @@ footer a{color:inherit}
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <p><b>How this was built.</b> EIN routes in January 2027 from public route maps and flight search (week 18–24 Jan). Replacements from airline sites, the airline sites timetable and flight search with nearby airports (week 8–14 Feb), snapshot 27 Nov 2026. A replacement is the same airline flying the same destination from a nearby airport on a route that did not exist before the closure; Ryanair moves are confirmed by matching flight numbers, Transavia and TUI by their announcements. Added frequencies follow a schedule comparison posted on a public forum (June 2026). Schedules are not airline statements and may change.</p>
-  <p>Routing © <a href="https://project-osrm.org">OSRM</a>, map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. By Alexey Zhukov.</p>
+  <p><b>How this was built.</b> EIN routes and their weekly frequencies: public route maps and flight search, direct departures in the week of 18–24 Jan 2027. Replacements: the same airline flying the same destination from a nearby airport, from airline announcements (Transavia, TUI), airport pages (Weeze), airline sites, the airline sites timetable and flight search searches for February and April 2027. A route that starts with the summer schedule but already flew in summer 2026 is marked <span class="star">*</span>: it may be a seasonal return rather than a replacement. Extra frequencies follow a schedule comparison posted on a public forum (June 2026). Ryanair and Wizz Air had not published a relocation plan at the time of the snapshot; schedules are not airline statements and may change.</p>
+  <p>Routing © <a href="https://project-osrm.org">OSRM</a>, map © <a href="https://openfreemap.org">OpenFreeMap</a>, data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Code MIT, data CC BY 4.0. By Alexey Zhukov · <a href="https://github.com/alzhukov/ein-temp-closure">source</a>.</p>
 </div></footer>
 
+<script src="vendor/maplibre-gl.js"></script>
 <script>
-{
+(async()=>{
 const AP={EIN:["Eindhoven",5.3917,51.4582],NRN:["Weeze",6.1498,51.5990],MST:["Maastricht",5.7689,50.9159],CRL:["Charleroi",4.4662,50.4636],CGN:["Cologne/Bonn",7.1199,50.8789],FMO:["Münster/Osnabrück",7.6829,52.1342],AMS:["Schiphol",4.7622,52.3096]};
-const AK=["EIN","NRN","MST","CRL","CGN","FMO","AMS"];
-const COL=k=>`var(--${k==="FMO"?"CGN":k})`;
-const OR=[["Amsterdam (De Pijp)",4.8936,52.3547],["Amstelveen (Stadshart)",4.8597,52.3027],["Utrecht",5.11,52.0894],["'s-Hertogenbosch",5.2937,51.6905],["Breda",4.78,51.5955],["Nijmegen",5.854,51.8432],["Eindhoven",5.4797,51.4433],["Geldrop",5.559,51.4215],["Helmond",5.657,51.4793],["Venlo",6.1724,51.3704],["Roermond",5.987,51.1942],["Maastricht",5.6889,50.8486]];
-const MIN=[[94,130,156,194,180,177,19],[90,125,152,190,178,177,15],[71,106,133,170,158,166,42],[27,74,89,150,140,163,78],[47,109,111,120,164,196,88],[60,46,104,185,112,135,102],[12,64,66,139,119,151,103],[21,62,64,139,110,142,112],[24,50,66,147,108,140,111],[57,38,56,137,78,110,145],[54,61,36,117,77,131,144],[84,100,17,82,85,171,174]];
-const KM=[[117,162,199,257,266,232,16],[115,160,197,255,265,235,14],[86,131,168,226,234,215,47],[31,87,113,201,207,243,96],[54,130,138,160,228,283,111],[69,49,126,249,169,205,124],[9,57,79,188,169,224,130],[18,59,79,193,160,215,143],[21,44,74,197,156,211,129],[64,34,65,189,113,170,182],[58,61,39,162,116,206,182],[96,110,16,118,119,256,221]];
-const CAT={T:"Replaced for the whole closure",P:"Replaced until end of March",F:"Added frequencies elsewhere",L:"New from late March, to classify",N:"No replacement"};
-const CC={T:"var(--c1)",P:"var(--c2)",F:"var(--c3)",L:"var(--c4)",N:"var(--c5)"};
+const HEX={EIN:"#141414",NRN:"#2563c9",MST:"#e8731a",CRL:"#8a4fd0",CGN:"#c9a400",FMO:"#c9a400",AMS:"#9aa0a8"};
+const XY={"Amsterdam (De Pijp)":[4.8936,52.3547],"Amstelveen (Stadshart)":[4.8597,52.3027],"Utrecht":[5.11,52.0894],"'s-Hertogenbosch":[5.2937,51.6905],"Breda":[4.78,51.5955],"Nijmegen":[5.854,51.8432],"Eindhoven":[5.4797,51.4433],"Geldrop":[5.559,51.4215],"Helmond":[5.657,51.4793],"Venlo":[6.1724,51.3704],"Roermond":[5.987,51.1942],"Maastricht":[5.6889,50.8486]};
 const CITY={BGY:"Milan Bergamo",FCO:"Rome",LIS:"Lisbon",MAD:"Madrid",PSA:"Pisa",VLC:"Valencia",VNO:"Vilnius",AGP:"Málaga",ALC:"Alicante",FAO:"Faro",OPO:"Porto",TFS:"Tenerife South",GRO:"Girona",STN:"London Stansted",KRK:"Kraków",SOF:"Sofia",SVQ:"Seville",TIA:"Tirana",WMI:"Warsaw Modlin",VIE:"Vienna",BLQ:"Bologna",TSF:"Treviso",BDS:"Brindisi",ZAG:"Zagreb",BTS:"Bratislava",PMI:"Palma",CTA:"Catania",PFO:"Paphos",ACE:"Lanzarote",BCN:"Barcelona",LPA:"Gran Canaria",RAK:"Marrakech",PRG:"Prague",ATH:"Athens",INN:"Innsbruck",SZG:"Salzburg",BUD:"Budapest",KTW:"Katowice",EVN:"Yerevan",SKP:"Skopje",VAR:"Varna",WAW:"Warsaw Chopin",OTP:"Bucharest",GDN:"Gdańsk",BEG:"Belgrade",CLJ:"Cluj-Napoca",WRO:"Wrocław",IAS:"Iași",DEB:"Debrecen",HRG:"Hurghada",SID:"Sal",NDR:"Nador",OUD:"Oujda",SAW:"Istanbul Sabiha"};
-const P=[];const add=(a,c,list,via)=>list.split(" ").forEach(d=>{const [x,v]=d.split(":");P.push({a,d:x,c,via:(v||via||"").split("+").filter(Boolean)})});
-add("Ryanair","P","BGY FCO LIS MAD PSA VLC VNO","NRN");
-add("Ryanair","F","AGP:NRN+CRL ALC:NRN+FMO FAO:NRN OPO:NRN TFS:NRN GRO:CRL STN:CGN+FMO");
-add("Ryanair","N","KRK SOF SVQ TIA WMI VIE BLQ TSF BDS ZAG BTS PMI CTA PFO");
-add("Transavia","T","ACE:NRN AGP:MST+NRN ALC:MST+NRN BCN:NRN FAO:MST+NRN LIS:NRN LPA:MST+NRN PMI:MST RAK:NRN SVQ:MST+NRN TFS:MST+NRN VLC:MST+NRN");
-add("Transavia","N","PRG ATH BLQ INN SZG");
-add("Wizz Air","T","BUD:MST KTW:MST EVN:CRL");
-add("Wizz Air","L","SKP SOF VAR WAW","MST");
-add("Wizz Air","N","KRK OTP TIA VNO GDN BEG CLJ WRO IAS DEB");
-add("TUI fly NL","T","HRG LPA SID TFS","MST");
-add("TUI fly BE","T","NDR OUD","MST");
-add("Pegasus","N","SAW");
+const G={"1a":"A","1b":"B","1c":"C","2":"C","2*":"C","3":"D","4":"E"};
+const CAT={A:"Replaced for the whole closure",B:"Replaced until end of March",C:"Replaced from late March",D:"Extra flights on an existing nearby route",E:"No replacement"};
+const CC={A:"var(--c1)",B:"var(--c2)",C:"var(--c3)",D:"var(--c4)",E:"var(--c5)"};
+const ORD=["A","B","C","D","E"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const cnt=c=>P.filter(p=>p.c===c).length;
-const dests=new Set(P.map(p=>p.d)).size;
-$("kpis").innerHTML=[[dests,"destinations from EIN in January"],[P.length,"airline routes"],[cnt("T")+cnt("P"),"replaced by a new route nearby"],[cnt("N"),"routes with no replacement"]].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("");
+const COL=k=>`var(--${k==="FMO"?"CGN":k})`;
+const J=u=>fetch(u).then(r=>r.json());
+const [DM,R,S,WK]=await Promise.all([J("data/drive_matrix.json"),J("data/routes.json"),J("data/stats.json"),J("data/weekly.json")]);
+const AK=DM.airports,OR=DM.origins,MIN=DM.minutes,KM=DM.km;
 
-/* map */
-const lat0=51.4582,lon0=5.3917,kx=111.32*Math.cos(lat0*Math.PI/180),ky=110.57;
-const pr=(lon,lat)=>[(lon-lon0)*kx,-(lat-lat0)*ky];
-let sel=6;
-const LO={0:[0,-8,"middle"],1:[8,10,"start"],5:[7,4,"start"],6:[-8,12,"end"],7:[4,14,"start"],8:[8,10,"start"],11:[-8,4,"end"],3:[8,-3,"start"]};
-function drawMap(){
-  const W=400,H=390,pad=26,xs=[...AK.map(k=>pr(AP[k][1],AP[k][2])),...OR.map(o=>pr(o[1],o[2]))];
-  const x0=Math.min(...xs.map(p=>p[0])),x1=Math.max(...xs.map(p=>p[0])),y0=Math.min(...xs.map(p=>p[1])),y1=Math.max(...xs.map(p=>p[1]));
-  const S=Math.min((W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0)),ox0=(W-(x1-x0)*S)/2,oy0=(H-(y1-y0)*S)/2;
-  const xy=(lon,lat)=>{const [x,y]=pr(lon,lat);return [ox0+(x-x0)*S,oy0+(y-y0)*S]};
-  const [cx,cy]=xy(AP.EIN[1],AP.EIN[2]);
-  let g=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
-  [50,100,150,200].forEach(r=>{g+=`<circle cx="${cx}" cy="${cy}" r="${r*S}" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 4"/><text x="${cx+r*S*0.71+3}" y="${cy+r*S*0.71+10}" font-size="9" fill="var(--mute)">${r} km</text>`});
-  const o=OR[sel],[ox,oy]=xy(o[1],o[2]);
-  AK.forEach((k,j)=>{const [ax,ay]=xy(AP[k][1],AP[k][2]);const w=k==="EIN"?2.5:k==="AMS"?1:2;
-    g+=`<line class="drive" x1="${ox}" y1="${oy}" x2="${ax}" y2="${ay}" stroke="${COL(k)}" stroke-width="${w}" ${k==="AMS"?'stroke-dasharray="4 3"':""} opacity=".85"/>`});
-  OR.forEach((t,i)=>{const [x,y]=xy(t[1],t[2]),[dx,dy,an]=LO[i]||[7,4,"start"];g+=`<g data-o="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="11" fill="transparent"/><circle cx="${x}" cy="${y}" r="${i===sel?5:3.5}" fill="${i===sel?"var(--ink)":"var(--bg)"}" stroke="var(--ink)" stroke-width="1.5"/><text x="${x+dx}" y="${y+dy}" text-anchor="${an}" font-size="10" fill="${i===sel?"var(--ink)":"var(--mute)"}" ${i===sel?'font-weight="700"':""} stroke="var(--panel)" stroke-width="3" paint-order="stroke">${esc(t[0].replace(/ \(.*/,""))}</text></g>`});
-  AK.forEach((k,j)=>{const [x,y]=xy(AP[k][1],AP[k][2]);g+=`<rect x="${x-17}" y="${y-9}" width="34" height="18" rx="4" fill="${COL(k)}"/><text x="${x}" y="${y+4}" font-size="10.5" font-weight="700" text-anchor="middle" fill="${k==="EIN"?"var(--bg)":"#fff"}">${k}</text>`;
-    if(k!=="EIN"||sel!==6)g+=`<text x="${x}" y="${y+21}" font-size="10.5" font-weight="700" text-anchor="middle" fill="var(--ink)" stroke="var(--panel)" stroke-width="3" paint-order="stroke">${MIN[sel][j]} min</text>`});
-  $("map").innerHTML=g+"</svg>";
-  $("map").querySelectorAll("[data-o]").forEach(n=>n.addEventListener("click",()=>setO(+n.dataset.o)));
-}
+/* KPIs */
+const ds=S.destinations_by_status,kept=(ds["1a"]||0)+(ds["1b"]||0)+(ds["1c"]||0)+(ds["2"]||0)+(ds["2*"]||0);
+const base=S.jan_weekly_departures,w0=WK[0],wl=WK[WK.length-1],sum=w=>w.NRN+w.MST+w.CRL;
+const ry=S.by_airline.Ryanair;
+$("kpis").innerHTML=[
+ [S.destinations,"destinations from EIN in January",`${S.airline_routes} airline routes`],
+ [kept,"keep a flight from a nearby airport",`for at least part of the closure`],
+ [ds["4"]+(ds["3"]||0),"lose their direct flight",`${ds["3"]||0} only get extra flights on an existing route`],
+ [Math.round(sum(w0)/base*100)+"%","of weekly departures replaced",`${Math.round(sum(w0))} of ${base} a week in February`]
+].map(([v,l,s])=>`<div class="kpi"><b>${v}</b><span>${l}</span><small>${s}</small></div>`).join("");
+
+/* drive panel */
+let sel=OR.indexOf("Eindhoven");
 function drawRows(){
   const m=MIN[sel],mx=Math.max(...m);
   $("rows").innerHTML=AK.map((k,j)=>{const d=m[j]-m[0];return `<div class="row"><span class="code" title="${AP[k][0]}">${k}</span><div class="bar"><i style="width:${m[j]/mx*100}%;background:${COL(k)}"></i></div><span class="v">${Math.floor(m[j]/60)}:${String(m[j]%60).padStart(2,"0")} h<small>${KM[sel][j]} km${j?` · ${d>=0?"+":"−"}${Math.abs(d)} min`:" · base"}</small></span></div>`}).join("");
 }
-function setO(i){sel=i;$("orig").value=i;drawMap();drawRows()}
-$("orig").innerHTML=OR.map((o,i)=>`<option value="${i}">${esc(o[0])}</option>`).join("");
+$("orig").innerHTML=OR.map((o,i)=>`<option value="${i}">${esc(o)}</option>`).join("");
 $("orig").addEventListener("change",e=>setO(+e.target.value));
-setO(6);
+
+/* map: MapLibre + OpenFreeMap, schematic SVG fallback */
+let mapApi=null;
+function lineFC(){const o=XY[OR[sel]];return {type:"FeatureCollection",features:AK.map(k=>({type:"Feature",properties:{k,c:HEX[k],dash:k==="AMS"?1:0},geometry:{type:"LineString",coordinates:[o,[AP[k][1],AP[k][2]]]}}))}}
+function initML(){
+  const dark=matchMedia("(prefers-color-scheme: dark)").matches;
+  const map=new maplibregl.Map({container:"map",style:`https://tiles.openfreemap.org/styles/${dark?"dark":"positron"}`,bounds:[[4.3,50.4],[7.8,52.45]],fitBoundsOptions:{padding:24},attributionControl:{compact:true},cooperativeGestures:true});
+  map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
+  let ok=false;
+  map.on("error",e=>{if(!ok&&!map.isStyleLoaded()){map.remove();mapApi=null;drawSVG()}});
+  map.on("load",()=>{ok=true;
+    map.addSource("drive",{type:"geojson",data:lineFC()});
+    map.addLayer({id:"drive",type:"line",source:"drive",filter:["==",["get","dash"],0],paint:{"line-color":["get","c"],"line-width":2.5,"line-opacity":.85}});
+    map.addLayer({id:"drive-ams",type:"line",source:"drive",filter:["==",["get","dash"],1],paint:{"line-color":["get","c"],"line-width":1.5,"line-dasharray":[2,2]}});
+    const mins={};
+    AK.forEach(k=>{const el=document.createElement("div");el.innerHTML=`<div class="ml-lab" style="background:${HEX[k]}" title="${esc(AP[k][0])}">${k}</div><div class="ml-min"></div>`;mins[k]=el.querySelector(".ml-min");new maplibregl.Marker({element:el}).setLngLat([AP[k][1],AP[k][2]]).addTo(map)});
+    const towns=OR.map((o,i)=>{const el=document.createElement("button");el.className="ml-town";el.setAttribute("aria-label",o);el.title=o;el.addEventListener("click",()=>setO(i));new maplibregl.Marker({element:el}).setLngLat(XY[o]).addTo(map);return el});
+    mapApi={update(){map.getSource("drive").setData(lineFC());AK.forEach((k,j)=>{mins[k].textContent=(k==="EIN"&&OR[sel]==="Eindhoven")?"":MIN[sel][j]+" min"});towns.forEach((t,i)=>t.classList.toggle("on",i===sel))}};
+    mapApi.update();
+  });
+}
+function drawSVG(){
+  const lat0=51.4582,lon0=5.3917,kx=111.32*Math.cos(lat0*Math.PI/180),ky=110.57,pr=(lon,lat)=>[(lon-lon0)*kx,-(lat-lat0)*ky];
+  const W=400,H=390,pad=26,pts=[...AK.map(k=>pr(AP[k][1],AP[k][2])),...OR.map(o=>pr(...XY[o]))];
+  const x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y0=Math.min(...pts.map(p=>p[1])),y1=Math.max(...pts.map(p=>p[1]));
+  const s=Math.min((W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0)),ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2,xy=(lon,lat)=>{const [x,y]=pr(lon,lat);return [ox+(x-x0)*s,oy+(y-y0)*s]};
+  const [tx,ty]=xy(...XY[OR[sel]]);let g=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  AK.forEach(k=>{const [ax,ay]=xy(AP[k][1],AP[k][2]);g+=`<line x1="${tx}" y1="${ty}" x2="${ax}" y2="${ay}" stroke="${COL(k)}" stroke-width="2" ${k==="AMS"?'stroke-dasharray="4 3"':""}/>`});
+  OR.forEach((o,i)=>{const [x,y]=xy(...XY[o]);g+=`<g data-o="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="11" fill="transparent"/><circle cx="${x}" cy="${y}" r="${i===sel?5:3.5}" fill="${i===sel?"var(--ink)":"var(--bg)"}" stroke="var(--ink)" stroke-width="1.5"/><text x="${x+7}" y="${y+4}" font-size="10" fill="var(--mute)" stroke="var(--panel)" stroke-width="3" paint-order="stroke">${esc(o.replace(/ \(.*/,""))}</text></g>`});
+  AK.forEach((k,j)=>{const [x,y]=xy(AP[k][1],AP[k][2]);g+=`<rect x="${x-17}" y="${y-9}" width="34" height="18" rx="4" fill="${COL(k)}"/><text x="${x}" y="${y+4}" font-size="10.5" font-weight="700" text-anchor="middle" fill="${k==="EIN"?"var(--bg)":"#fff"}">${k}</text><text x="${x}" y="${y+21}" font-size="10.5" font-weight="700" text-anchor="middle" fill="var(--ink)" stroke="var(--panel)" stroke-width="3" paint-order="stroke">${MIN[sel][j]} min</text>`});
+  $("map").innerHTML=g+"</svg>";$("map").querySelectorAll("[data-o]").forEach(n=>n.addEventListener("click",()=>setO(+n.dataset.o)));
+}
+function setO(i){sel=i;$("orig").value=i;drawRows();if(mapApi)mapApi.update();else if(!window.maplibregl||$("map").querySelector("svg"))drawSVG()}
+if(window.maplibregl&&maplibregl.supported?.()!==false){try{initML()}catch(e){drawSVG()}}else drawSVG();
+setO(sel);
 
 /* weekly chart */
-const WK=[];for(let i=0;i<24;i++){const d=new Date(Date.UTC(2027,1,1+7*i));WK.push(d)}
-const SER=[["NRN","Weeze"],["MST","Maastricht"],["CRL","Charleroi"],["CGN","Cologne & Münster"]];
-const val=(i,k)=>{const win=i<8;if(k==="NRN")return win?81:47;if(k==="MST")return 42+(i>=22?1:0);if(k==="CRL")return win?5:(i<=23?3:0);return win?5:0};
-$("wleg").innerHTML=SER.map(([k,n])=>`<span><i class="sw" style="background:${COL(k)}"></i>${n} (${k}${k==="CGN"?", FMO":""})</span>`).join("");
-const wf=$("weeks"),tip=$("wtip");
+const SER=[["NRN","Weeze"],["MST","Maastricht"],["CRL","Charleroi"]];
+$("wlede").textContent=`Departures per week that replace EIN flights, against the ${base} direct departures EIN had in the week of 18–24 Jan 2027. Ryanair's Weeze replacements stop with the winter schedule on 27 Mar; Wizz Air adds Maastricht routes from 28 Mar.`;
+$("wleg").innerHTML=SER.map(([k,n])=>`<span><i class="sw" style="background:${COL(k)}"></i>${n} (${k})</span>`).join("")+`<span><i class="sw" style="background:var(--c5);outline:1px solid var(--line)"></i>Not replaced</span>`;
+const wf=$("weeks"),tip=$("wtip"),D=s=>new Date(s+"T00:00:00Z");
 const fmt=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
 function drawWeeks(){
   const old=wf.querySelector("svg");if(old)old.remove();
-  const W=wf.clientWidth,H=wf.clientHeight,L=34,B=26,T=10,cw=(W-L)/24,ymax=140,yy=v=>T+(H-T-B)*(1-v/ymax);
+  const W=wf.clientWidth,H=wf.clientHeight,L=38,B=26,T=22,n=WK.length,cw=(W-L)/n,ymax=Math.ceil(base/50)*50,yy=v=>T+(H-T-B)*(1-v/ymax);
   let g=`<svg viewBox="0 0 ${W} ${H}">`;
-  [0,40,80,120].forEach(v=>{g+=`<line x1="${L}" x2="${W}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--line)"/><text x="${L-6}" y="${yy(v)+4}" font-size="11" text-anchor="end" fill="var(--mute)">${v}</text>`});
-  WK.forEach((d,i)=>{let acc=0;const x=L+i*cw+cw*0.14,w=cw*0.72;
-    SER.forEach(([k])=>{const v=val(i,k);if(!v)return;const y1=yy(acc+v),y0=yy(acc);g+=`<rect x="${x}" y="${y1+1}" width="${w}" height="${Math.max(0,y0-y1-2)}" fill="${COL(k)}" rx="${acc+v===SER.reduce((s,[kk])=>s+val(i,kk),0)?3:0}"/>`;acc+=v});
+  for(let v=0;v<=ymax;v+=100)g+=`<line x1="${L}" x2="${W}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--line)"/><text x="${L-6}" y="${yy(v)+4}" font-size="11" text-anchor="end" fill="var(--mute)">${v}</text>`;
+  let si=-1;
+  WK.forEach((w,i)=>{let acc=0;const x=L+i*cw+cw*.14,bw=cw*.72;
+    SER.forEach(([k])=>{const v=w[k];if(!v)return;const a=yy(acc+v),b=yy(acc);g+=`<rect x="${x}" y="${a+1}" width="${bw}" height="${Math.max(0,b-a-2)}" fill="${COL(k)}"/>`;acc+=v});
+    g+=`<rect x="${x}" y="${yy(base)}" width="${bw}" height="${Math.max(0,yy(acc)-yy(base)-1)}" fill="var(--c5)" rx="3"/>`;
     g+=`<rect data-w="${i}" x="${L+i*cw}" y="${T}" width="${cw}" height="${H-T-B}" fill="transparent"/>`;
-    if(i%(W<520?6:3)===0)g+=`<text x="${x+w/2}" y="${H-8}" font-size="11" text-anchor="middle" fill="var(--mute)">${fmt(d)}</text>`});
-  const xs=L+8*cw;g+=`<line x1="${xs}" x2="${xs}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${xs+6}" y="${T+12}" font-size="12" fill="var(--ink)">Summer schedule from 28 Mar</text>`;
+    if(si<0&&D(w.week_start)>=D("2027-03-28"))si=i;
+    if(i%(W<520?6:3)===0)g+=`<text x="${x+bw/2}" y="${H-8}" font-size="11" text-anchor="middle" fill="var(--mute)">${fmt(D(w.week_start))}</text>`});
+  const xs=L+(si-1+6/7)*cw;g+=`<line x1="${xs}" x2="${xs}" y1="${T-14}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${xs+6}" y="${T-4}" font-size="12" fill="var(--ink)">Summer schedule from 28 Mar</text>`;
   wf.insertAdjacentHTML("afterbegin",g+"</svg>");
-  wf.querySelectorAll("[data-w]").forEach(n=>{n.addEventListener("mousemove",e=>{const i=+n.dataset.w,end=new Date(WK[i].getTime()+6*864e5);
-    tip.innerHTML=`<b>${fmt(WK[i])} – ${fmt(end)}</b><br>`+SER.map(([k,nm])=>`${nm}: ${val(i,k)}`).join("<br>")+`<br>Total: ${SER.reduce((s,[k])=>s+val(i,k),0)}`;
-    const r=wf.getBoundingClientRect();let x=e.clientX-r.left+12;if(x>r.width-170)x-=190;tip.style.left=x+"px";tip.style.top=(e.clientY-r.top-20)+"px";tip.style.opacity=1});
-    n.addEventListener("mouseleave",()=>tip.style.opacity=0)});
+  wf.querySelectorAll("[data-w]").forEach(nd=>{nd.addEventListener("mousemove",e=>{const w=WK[+nd.dataset.w],st=D(w.week_start),end=new Date(st.getTime()+6*864e5),t=sum(w);
+    tip.innerHTML=`<b>${fmt(st)} – ${fmt(end)}</b><br>`+SER.map(([k,nm])=>`${nm}: ${Math.round(w[k])}`).join("<br>")+`<br>Replaced: ${Math.round(t)} of ${base} (${Math.round(t/base*100)}%)`;
+    const r=wf.getBoundingClientRect();let x=e.clientX-r.left+12;if(x>r.width-190)x-=210;tip.style.left=x+"px";tip.style.top=(e.clientY-r.top-20)+"px";tip.style.opacity=1});
+    nd.addEventListener("mouseleave",()=>tip.style.opacity=0)});
 }
-const wro=new ResizeObserver(drawWeeks);wro.observe(wf);
+new ResizeObserver(drawWeeks).observe(wf);
 
 /* airlines */
-const AL=["Ryanair","Transavia","Wizz Air","TUI fly NL","TUI fly BE","Pegasus"];
-const ORD=["T","P","F","L","N"];
+const AL=["Ryanair","Transavia","Wizz Air","TUI fly","Pegasus"];
 $("cleg").innerHTML=ORD.map(c=>`<span><i class="sw" style="background:${CC[c]};outline:1px solid var(--line)"></i>${CAT[c]}</span>`).join("");
 let asel="Ryanair";
 function drawAir(){
-  $("airs").innerHTML=AL.map(a=>{const ps=P.filter(p=>p.a===a);return `<button class="air" aria-pressed="${a===asel}" data-a="${esc(a)}"><span>${esc(a)}</span><span class="seg">${ORD.map(c=>{const n=ps.filter(p=>p.c===c).length;return n?`<i title="${CAT[c]}: ${n}" style="flex:${n};background:${CC[c]}"></i>`:""}).join("")}</span><span class="n">${ps.length}</span></button>`}).join("");
+  $("airs").innerHTML=AL.map(a=>{const ps=R.filter(p=>p.airline===a);return `<button class="air" aria-pressed="${a===asel}" data-a="${esc(a)}"><span>${esc(a)}</span><span class="seg">${ORD.map(c=>{const n=ps.filter(p=>G[p.cat]===c).length;return n?`<i title="${CAT[c]}: ${n}" style="flex:${n};background:${CC[c]}"></i>`:""}).join("")}</span><span class="n">${ps.length}</span></button>`}).join("");
   $("airs").querySelectorAll("[data-a]").forEach(b=>b.addEventListener("click",()=>{asel=b.dataset.a;drawAir()}));
-  const ps=P.filter(p=>p.a===asel);
+  const ps=R.filter(p=>p.airline===asel),st=S.by_airline[asel];
   $("aname").textContent=`${asel}: ${ps.length} route${ps.length>1?"s":""} from EIN in January`;
-  $("chips").innerHTML=ORD.filter(c=>ps.some(p=>p.c===c)).map(c=>`<div style="width:100%;font-size:14px;color:var(--mute);margin-top:6px">${CAT[c]}</div>`+ps.filter(p=>p.c===c).map(p=>`<span class="chip" title="${esc(CITY[p.d]||p.d)}"><b>${p.d}</b>${esc(CITY[p.d]||"")}${p.via.map(v=>`<em style="background:${COL(v)}">${v}</em>`).join("")}</span>`).join("")).join("");
+  $("asub").textContent=st.jan_weekly==null?"Charter flights; weekly frequencies are not published on flight search.":`${st.jan_weekly} departures a week in January; ${st.replaced_jan_weekly} of them on routes that get a replacement.`;
+  $("chips").innerHTML=ORD.filter(c=>ps.some(p=>G[p.cat]===c)).map(c=>`<div style="width:100%;font-size:14px;color:var(--mute);margin-top:6px">${CAT[c]}</div>`+ps.filter(p=>G[p.cat]===c).map(p=>{
+    const alt=p.nearby_existing&&p.nearby_existing.length?` title="${esc(CITY[p.dest]||p.dest)}; existing route from ${p.nearby_existing.join(", ")}"`:` title="${esc(CITY[p.dest]||p.dest)}"`;
+    return `<span class="chip"${alt}><b>${p.dest}${p.cat==="2*"?'<span class="star">*</span>':""}</b>${esc(CITY[p.dest]||"")}${p.jan_weekly?` <small>${p.jan_weekly}/wk</small>`:""}${p.via.map(v=>`<em style="background:${COL(v)}">${v}</em>`).join("")}</span>`}).join("")).join("")
+   +(ps.some(p=>p.cat==="2*")?`<p class="note" style="width:100%"><span class="star">*</span> Starts with the summer schedule, but this route already flew in summer 2026, so it may be a seasonal return rather than a replacement.</p>`:"")
+   +(ps.some(p=>p.nearby_existing&&p.nearby_existing.length)?`<p class="note" style="width:100%">Hover a route without replacement to see whether the same destination already has a flight from a nearby airport (checked for April 2027).</p>`:"");
 }
 drawAir();
 
 /* matrix */
-$("mx").innerHTML=`<tr><th>From</th>${AK.map(k=>`<th>${k}</th>`).join("")}</tr>`+OR.map((o,i)=>`<tr><td>${esc(o[0])}</td>${MIN[i].map((m,j)=>`<td>${m}${j&&j<6?` <span style="color:var(--mute)">(${m-MIN[i][0]>=0?"+":"−"}${Math.abs(m-MIN[i][0])})</span>`:""}</td>`).join("")}</tr>`).join("");
-}
+$("mx").innerHTML=`<tr><th>From</th>${AK.map(k=>`<th>${k}</th>`).join("")}</tr>`+OR.map((o,i)=>`<tr><td>${esc(o)}</td>${MIN[i].map((m,j)=>`<td>${m}${j&&AK[j]!=="AMS"?` <span style="color:var(--mute)">(${m-MIN[i][0]>=0?"+":"−"}${Math.abs(m-MIN[i][0])})</span>`:""}</td>`).join("")}</tr>`).join("");
+})();
 </script>
 </body>
 </html>
