@@ -94,13 +94,6 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}footer 
   <p>Runway works will last 24 weeks. Airline schedules show which flights move to Maastricht, Weeze and others, and which simply stop.</p>
 </div></header>
 
-<section class="band" style="background:var(--panel)"><div class="wrap">
-  <h2>The longest detour: Yerevan via Charleroi</h2>
-  <p class="lede">Wizz Air keeps its Eindhoven – Yerevan flights, but for the whole closure they leave from Brussels South Charleroi: the only EIN route that moves to Belgium.</p>
-  <div class="callout" id="evn"></div>
-</div></section>
-
-
 <section class="band"><div class="wrap">
   <h2>Where EIN's routes go</h2>
   <p class="lede">Every destination served from Eindhoven before the closure, drawn from the airport that flies it during the closure. Pick an airport to see only its routes.</p>
@@ -130,6 +123,12 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}footer 
     <div class="cols" id="chips"></div>
   </div>
   <p class="note"><b>Extra flights nearby</b> means no new route: the airline already flies to that destination from a nearby airport (Weeze, Charleroi, Cologne/Bonn or Münster/Osnabrück) and adds weekly flights there while EIN is closed. Passengers can switch, but the EIN route itself is not moved.</p>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>The longest detour: Yerevan via Charleroi</h2>
+  <p class="lede">Wizz Air keeps its Eindhoven – Yerevan flights, but for the whole closure they leave from Brussels South Charleroi: the only EIN route that moves to Belgium.</p>
+  <div class="callout" id="evn"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -221,7 +220,7 @@ const dotBg=os=>os.length>1?`conic-gradient(${os.map((o,i)=>`${OC[o]} ${i/os.len
 function counts(){const st=destState(),c={ALL:0,MST:0,NRN:0,N:0};for(const d in st){c.ALL++;const rs=st[d];if(!rs.some(r=>REPL.includes(r.cat)))c.N++;
   for(const a of["MST","NRN"])if(rs.some(r=>REPL.includes(r.cat)&&r.via.includes(a)))c[a]++}return c}
 const VIEWS=[["ALL","All routes"],["MST","Maastricht"],["NRN","Weeze"],["N","No new route"]];
-$("rleg").innerHTML=`<span><i class="lk" style="border-color:${HEX.MST}"></i>Moves to Maastricht</span><span><i class="lk" style="border-color:${HEX.NRN}"></i>Moves to Weeze</span><span><i class="lk d" style="border-color:var(--mute)"></i>Part of the closure only</span><span><i class="lk" style="border-color:${EXTRA};border-top-width:2px"></i>Extra flights on an existing nearby route</span><span><i class="lk o" style="border-color:${NONE}"></i>No replacement (from EIN)</span>`;
+$("rleg").innerHTML=`<span><i class="lk" style="border-color:${HEX.MST}"></i>Moves to Maastricht</span><span><i class="lk" style="border-color:${HEX.NRN}"></i>Moves to Weeze</span><span><i class="lk d" style="border-color:var(--mute)"></i>Dashed: replaced only until 27 Mar or only from 28 Mar</span><span><i class="lk" style="border-color:${EXTRA};border-top-width:2px"></i>Extra flights on an existing nearby route</span><span><i class="lk o" style="border-color:${NONE}"></i>No replacement (from EIN)</span>`;
 let rapi=null;
 function drawViews(){const c=counts();$("views").innerHTML=VIEWS.map(([k,l])=>`<button aria-pressed="${k===view}" data-v="${k}">${k==="MST"||k==="NRN"?`<i class="dot" style="background:${HEX[k]}"></i>`:k==="N"?`<i class="dot" style="background:${NONE}"></i>`:""}${l} <b>${c[k]}</b></button>`).join("");
   $("views").querySelectorAll("button").forEach(b=>b.onclick=()=>{view=b.dataset.v;selD=null;updRoutes()})}
