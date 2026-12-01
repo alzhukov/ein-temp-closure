@@ -25,10 +25,10 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .sign{background:var(--sign);color:var(--signink);padding:clamp(22px,3vw,36px) max(5vw,16px)}
-.sign .wrap{display:flex;flex-wrap:wrap;gap:10px 36px;align-items:end;justify-content:space-between}
-.sign h1{font-size:clamp(28px,4.2vw,50px);line-height:1.06;margin:0;font-weight:800;letter-spacing:-.01em;max-width:24ch}
-.sign h1 .nw{white-space:nowrap}
-.sign p{margin:0;font-size:16px;max-width:46ch;color:#dfe6fb}
+.sign .wrap{display:grid;gap:14px}
+.sign h1{font-size:clamp(21px,6.1vw,50px);line-height:1.08;margin:0;font-weight:800;letter-spacing:-.01em}
+.sign h1 span{display:block}.sign h1 .l2{font-weight:500}.sign h1 .l3{color:#9fc0ff}
+.sign p{margin:0;font-size:16px;max-width:60ch;color:#dfe6fb}
 h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
 .lede{color:var(--mute);margin:0 0 18px;max-width:72ch}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
@@ -78,25 +78,31 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}footer 
 .ml-town i{width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #141414;flex:none}
 .ml-town.on{color:#141414;font-weight:800}.ml-town.on i{width:12px;height:12px;background:#141414}
 .ml-town span{position:absolute;left:17px;white-space:nowrap}.ml-town.l span{left:auto;right:17px}.ml-town.d span{top:17px;left:-4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:0 0 10px}.legend span{display:inline-flex;align-items:center;gap:6px}
+.lk{width:22px;height:0;border-top:3px solid;display:inline-block}.lk.d{border-top-style:dashed}.lk.o{border-top:3px dotted}
+.sq{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.sk{min-height:420px}.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:2}
+.sk text{font-family:"Figtree",system-ui,sans-serif}
 @media(max-width:860px){.hero,.grid2,.callout{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rmap{aspect-ratio:4/5}}
 @media(max-width:600px){.dst span{display:none}.dst.sel span{display:inline}.seg-ctl button{font-size:14px;padding:0 12px;min-height:40px}.arow{grid-template-columns:minmax(0,1fr) 120px}.arow .bar{grid-column:1/-1;grid-row:2}.row{grid-template-columns:40px minmax(0,1fr) 112px}}
 </style>
 </head>
 <body>
 <header class="sign"><div class="wrap">
-  <h1>Eindhoven Airport closes <span class="nw">1 Feb – 18 Jul 2027.</span> Where do its flights go?</h1>
-  <p>Runway works will last 24 weeks. Published airline schedules show which flights move to Maastricht, Weeze and others, and which simply stop.</p>
+  <h1><span class="l1">Eindhoven Airport in 2027</span><span class="l2">closes from 1 Feb till 18 Jul.</span><span class="l3">Where do its flights go?</span></h1>
+  <p>Runway works will last 24 weeks. Airline schedules show which flights move to Maastricht, Weeze and others, and which simply stop.</p>
 </div></header>
 
 <section class="band"><div class="wrap">
   <h2>Where EIN's routes go</h2>
-  <p class="lede">Every destination served from Eindhoven before the closure. Pick a new departure airport to see which routes it takes over, or see what disappears.</p>
+  <p class="lede">Every destination served from Eindhoven before the closure, drawn from the airport that flies it during the closure. Pick an airport to see only its routes.</p>
   <div class="ctl"><div class="seg-ctl" id="views" role="group" aria-label="Departure airport"></div>
     <label>Airline <select id="mair"></select></label></div>
+  <div class="legend" id="rleg"></div>
   <div class="rmap" id="rmap" role="img" aria-label="Map of routes from Eindhoven and from the airports that replace it"></div>
   <p class="info" id="info"></p>
   <div class="list" id="rlist"></div>
-  <p class="note">Lines are great-circle routes, not flight paths. Dashed lines run only part of the closure. A route an airline moves to two airports appears under both.</p>
+  <p class="note">Charleroi takes over a single EIN route, Wizz Air to Yerevan (see below). Cologne/Bonn and Münster/Osnabrück take no EIN routes; Ryanair only adds flights there on routes it already flies. Lines are great-circle routes, not flight paths.</p>
 </div></section>
 
 <section class="band" style="background:var(--panel)"><div class="wrap">
@@ -104,18 +110,21 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}footer 
   <p class="note">Data snapshot: routes 27 Nov 2026, January frequencies 30 Nov 2026 (week of 18–24 Jan 2027).</p>
 </div></section>
 
-<section class="band"><div class="wrap grid2">
-  <div>
-    <h2>Transavia moves almost everything, Wizz Air drops the East</h2>
-    <p class="lede">How many of an airline's EIN routes move, and where. Departures per week are from the week of 18–24 Jan 2027.</p>
-    <div class="ctl"><label for="asel">Airline</label><select id="asel"></select></div>
-    <div id="arows"></div>
-    <p class="note" id="anote"></p>
-  </div>
-  <div>
-    <h2 id="aname" style="font-size:22px"></h2>
+<section class="band"><div class="wrap">
+  <h2>Transavia moves almost everything, Wizz Air drops the East</h2>
+  <p class="lede">Each airline's EIN routes, by what happens to them during the closure. Hover a band for the numbers, click an airline to list its routes.</p>
+  <div class="ctl"><div class="seg-ctl" id="meas" role="group" aria-label="Measure"><button data-m="routes" aria-pressed="true">Routes</button><button data-m="flights" aria-pressed="false">Flights per week</button></div></div>
+  <div class="fig sk" id="sk"><div class="tip" id="sktip"></div></div>
+  <p class="note" id="sknote"></p>
+  <div class="grid2" style="margin-top:28px">
+    <div>
+      <div class="ctl"><label for="asel">Airline</label><select id="asel"></select></div>
+      <h3 id="aname" style="font-size:20px;margin:0 0 6px"></h3>
+      <p class="note" id="anote" style="margin-top:0"></p>
+    </div>
     <div class="list" id="chips"></div>
   </div>
+  <p class="note"><b>Extra flights nearby</b> means no new route: the airline already flies to that destination from a nearby airport (Weeze, Charleroi, Cologne/Bonn or Münster/Osnabrück) and adds weekly flights there while EIN is closed. Passengers can switch, but the EIN route itself is not moved.</p>
 </div></section>
 
 <section class="band" style="background:var(--panel)"><div class="wrap">
@@ -141,7 +150,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}footer 
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <p><b>How this was built.</b> EIN's routes and weekly frequencies come from public airline schedules for the week of 18–24 Jan 2027. A replacement is the same airline flying the same destination from a nearby airport. Transavia and TUI moves follow their own announcements; Ryanair and Wizz Air had published no relocation plan at the time of the snapshot, so their replacements come from their booking timetables for February and April 2027. A route that starts with the summer schedule but already flew in summer 2026 is marked <b>*</b>: it may be a seasonal return rather than a replacement. Only aggregated counts are published here. Schedules are not airline statements and may change.</p>
+  <p><b>How this was built.</b> Everything here comes from public information. The starting point is every direct route from EIN in the week of 18–24 Jan 2027. For each airline and destination we checked whether the same airline sells the same destination from a nearby airport between 1 Feb and 18 Jul 2027, using airline and airport announcements and the airlines' published booking calendars. A route counts as replaced if it flies from a nearby airport during the closure and did not before; one that starts with the summer schedule but already flew in summer 2026 is marked *. Drive times are computed with OSRM on OpenStreetMap data. Only counts are published: no fares, timetables or flight numbers. Snapshot of 27–30 Nov 2026; schedules can change and nothing here is an airline statement.</p>
   <p>Routing © <a href="https://project-osrm.org">OSRM</a>, map © <a href="https://openfreemap.org">OpenFreeMap</a> (fallback: Natural Earth), data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Code MIT, data CC BY 4.0. By Alexey Zhukov · <a href="https://github.com/alzhukov/ein-temp-closure">source</a>.</p>
 </div></footer>
 
@@ -172,39 +181,56 @@ async function styleFor(file){
 }
 const ML=!!(window.maplibregl&&maplibregl.supported?.()!==false);
 
+/* ---------- outcomes, shared by map, sankey and lists ---------- */
+const EXTRA=dark?"#8d939b":"#8a9099",NONE=dark?"#5a5f67":"#b4b9c0";
+const OUT=[["MST","Maastricht"],["BOTH","Maastricht + Weeze"],["NRN","Weeze"],["CRL","Charleroi"],["X","Extra flights nearby"],["N","No replacement"]];
+const OL=Object.fromEntries(OUT);
+const OC={MST:HEX.MST,NRN:HEX.NRN,CRL:HEX.CRL,X:EXTRA,N:NONE};
+const outcome=r=>REPL.includes(r.cat)?(r.via.includes("MST")&&r.via.includes("NRN")?"BOTH":r.via[0]):r.cat==="3"?"X":"N";
+const swatch=o=>o==="BOTH"?`linear-gradient(90deg,${HEX.MST} 50%,${HEX.NRN} 50%)`:OC[o];
+const sq=o=>`<i class="sq" style="background:${swatch(o)}"></i>`;
+
 /* ---------- route map ---------- */
 const AIRL=["Ryanair","Transavia","Wizz Air","TUI fly","Pegasus"];
 $("mair").innerHTML=`<option value="">All airlines</option>`+AIRL.map(a=>`<option>${a}</option>`).join("");
-let view="EIN",mair="",selD=null;
+let view="ALL",mair="",selD=null;
 const rank={"1a":0,"1b":1,"1c":1,"2":1,"2*":1,"3":2,"4":3};
-function destState(){ // dest -> {best cat, routes}
-  const m={};R.filter(r=>!mair||r.airline===mair).forEach(r=>{(m[r.dest]??={best:"4",rs:[]}).rs.push(r);if(rank[r.cat]<rank[m[r.dest].best])m[r.dest].best=r.cat});return m}
-function viewItems(){
-  const st=destState(),out=[];
-  if(view==="EIN"){for(const d in st){const b=st[d].best;out.push({d,from:"EIN",color:b==="1a"?HEX.EIN:(rank[b]===1?PART:STOP),dash:rank[b]>=1?1:0,rs:st[d].rs})}}
-  else if(view==="none"){for(const d in st)if(rank[st[d].best]>=2)out.push({d,from:"EIN",color:STOP,dash:1,rs:st[d].rs})}
-  else{for(const d in st){const rs=st[d].rs.filter(r=>REPL.includes(r.cat)&&r.via.includes(view));if(rs.length)out.push({d,from:view,color:HEX[view],dash:rs.every(r=>r.cat!=="1a")?1:0,rs})}}
-  return out.sort((a,b)=>a.d.localeCompare(b.d));
-}
+function destState(){const m={};R.filter(r=>!mair||r.airline===mair).forEach(r=>(m[r.dest]??=[]).push(r));return m}
+// a destination's outcomes across airlines
+function dOut(rs){const o=new Set();rs.forEach(r=>{const x=outcome(r);if(x==="BOTH"){o.add("MST");o.add("NRN")}else o.add(x)});
+  const mv=["MST","NRN","CRL"].filter(a=>o.has(a));return mv.length?mv:(o.has("X")?["X"]:["N"])}
+function rays(){ // one ray per (origin, destination, kind)
+  const st=destState(),out=[],seen=new Set();
+  for(const d in st)for(const r of st[d]){
+    let segs=[];
+    if(REPL.includes(r.cat))segs=r.via.map(a=>[a,HEX[a],r.cat==="1a"?0:1,a]);
+    else if(r.cat==="3")segs=r.via.map(a=>[a,EXTRA,0,"X"]);
+    else segs=[["EIN",NONE,2,"N"]];
+    for(const [from,c,dash,k] of segs){
+      if(view!=="ALL"&&!(view==="N"?(k==="X"||k==="N"):k===view))continue;
+      const key=from+d+k+dash;if(seen.has(key))continue;seen.add(key);out.push({d,from,c,dash,k})}}
+  if(view==="N"){const keep=new Set(Object.keys(st).filter(d=>!st[d].some(x=>REPL.includes(x.cat))));return out.filter(x=>keep.has(x.d))}
+  return out}
 function arc(a,b,n=48){const r=Math.PI/180,[l1,p1]=[a[0]*r,a[1]*r],[l2,p2]=[b[0]*r,b[1]*r];
   const d=2*Math.asin(Math.sqrt(Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin((l2-l1)/2)**2));if(!d)return[a,b];const pts=[];
   for(let i=0;i<=n;i++){const f=i/n,A=Math.sin((1-f)*d)/Math.sin(d),B=Math.sin(f*d)/Math.sin(d);
     const x=A*Math.cos(p1)*Math.cos(l1)+B*Math.cos(p2)*Math.cos(l2),y=A*Math.cos(p1)*Math.sin(l1)+B*Math.cos(p2)*Math.sin(l2),z=A*Math.sin(p1)+B*Math.sin(p2);
     pts.push([Math.atan2(y,x)/r,Math.atan2(z,Math.sqrt(x*x+y*y))/r])}return pts}
-const desc=it=>it.rs.map(r=>`${r.airline}: ${REPL.includes(r.cat)?`from ${r.via.join(" + ")}, ${PER[r.cat]}`:r.cat==="3"?`extra flights from ${r.via.join(" + ")}`:"no replacement"+(r.nearby_existing?.length?` (existing route from ${r.nearby_existing.join(", ")})`:"")}`).join("; ");
-function counts(){const st=destState(),c={EIN:0,MST:0,NRN:0,CRL:0,none:0};for(const d in st){c.EIN++;if(rank[st[d].best]>=2)c.none++;
-  for(const a of["MST","NRN","CRL"])if(st[d].rs.some(r=>REPL.includes(r.cat)&&r.via.includes(a)))c[a]++}return c}
-const VIEWS=[["EIN","All routes from EIN",HEX.EIN],["MST","Moved to Maastricht",HEX.MST],["NRN","Moved to Weeze",HEX.NRN],["CRL","Moved to Charleroi",HEX.CRL],["none","No new route",STOP]];
+const desc=rs=>rs.map(r=>`${r.airline}: ${REPL.includes(r.cat)?`moves to ${r.via.join(" + ")}, ${PER[r.cat]}`:r.cat==="3"?`no new route; extra flights on its existing route from ${r.via.join(" + ")}`:"no replacement"+(r.nearby_existing?.length?` (other ${r.airline} flights exist from ${r.nearby_existing.join(", ")})`:"")}`).join("; ");
+const dotBg=os=>os.length>1?`conic-gradient(${os.map((o,i)=>`${OC[o]} ${i/os.length*360}deg ${(i+1)/os.length*360}deg`).join(",")})`:OC[os[0]];
+function counts(){const st=destState(),c={ALL:0,MST:0,NRN:0,N:0};for(const d in st){c.ALL++;const rs=st[d];if(!rs.some(r=>REPL.includes(r.cat)))c.N++;
+  for(const a of["MST","NRN"])if(rs.some(r=>REPL.includes(r.cat)&&r.via.includes(a)))c[a]++}return c}
+const VIEWS=[["ALL","All routes"],["MST","Maastricht"],["NRN","Weeze"],["N","No new route"]];
+$("rleg").innerHTML=`<span><i class="lk" style="border-color:${HEX.MST}"></i>Moves to Maastricht</span><span><i class="lk" style="border-color:${HEX.NRN}"></i>Moves to Weeze</span><span><i class="lk" style="border-color:${HEX.CRL}"></i>Moves to Charleroi</span><span><i class="lk d" style="border-color:var(--mute)"></i>Part of the closure only</span><span><i class="lk" style="border-color:${EXTRA};border-top-width:2px"></i>Extra flights on an existing nearby route</span><span><i class="lk o" style="border-color:${NONE}"></i>No replacement (from EIN)</span>`;
 let rapi=null;
-function drawViews(){const c=counts();$("views").innerHTML=VIEWS.map(([k,l,col])=>`<button aria-pressed="${k===view}" data-v="${k}"><i class="dot" style="background:${col}"></i>${l} <b>${c[k]}</b></button>`).join("");
+function drawViews(){const c=counts();$("views").innerHTML=VIEWS.map(([k,l])=>`<button aria-pressed="${k===view}" data-v="${k}">${k==="MST"||k==="NRN"?`<i class="dot" style="background:${HEX[k]}"></i>`:k==="N"?`<i class="dot" style="background:${NONE}"></i>`:""}${l} <b>${c[k]}</b></button>`).join("");
   $("views").querySelectorAll("button").forEach(b=>b.onclick=()=>{view=b.dataset.v;selD=null;updRoutes()})}
 function updRoutes(){
-  drawViews();const items=viewItems();
-  $("rlist").innerHTML=items.map(it=>`<button class="chip" data-d="${it.d}" aria-pressed="${it.d===selD}" title="${esc(desc(it))}"><i class="dot" style="width:8px;height:8px;border-radius:50%;background:${it.color}"></i><b>${it.d}</b>${esc(CITY(it.d))}</button>`).join("")||`<span class="note">No routes for this airline here.</span>`;
+  drawViews();const rs=rays(),st=destState(),ds=[...new Set(rs.map(x=>x.d))].sort();
+  $("rlist").innerHTML=ds.map(d=>`<button class="chip" data-d="${d}" title="${esc(desc(st[d]))}"${d===selD?' style="border-color:var(--ink)"':""}><i class="dot" style="width:10px;height:10px;border-radius:50%;background:${dotBg(dOut(st[d]))}"></i><b>${d}</b>${esc(CITY(d))}</button>`).join("")||`<span class="note">No routes for this airline here.</span>`;
   $("rlist").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>pick(b.dataset.d));
-  const sel=items.find(i=>i.d===selD);
-  $("info").innerHTML=sel?`<b>${sel.d} ${esc(CITY(sel.d))}</b> — ${esc(desc(sel))}`:`<span class="note">${items.length} destination${items.length===1?"":"s"}. Tap a destination for details.</span>`;
-  if(rapi)rapi.update(items);
+  $("info").innerHTML=selD&&st[selD]?`<b>${selD} ${esc(CITY(selD))}</b> — ${esc(desc(st[selD]))}`:`<span class="note">${ds.length} destination${ds.length===1?"":"s"}. Tap one for details; a two-colour dot means the route moves to two airports.</span>`;
+  if(rapi)rapi.update(rs,st,ds);
 }
 function pick(d){selD=selD===d?null:d;updRoutes()}
 $("mair").onchange=e=>{mair=e.target.value;selD=null;updRoutes()};
@@ -212,18 +238,21 @@ async function initRoutes(){
   const map=new maplibregl.Map({container:"rmap",style:await styleFor("data/basemap_europe.geojson"),bounds:[[-24,15],[46,57]],fitBoundsOptions:{padding:20},attributionControl:{compact:true},cooperativeGestures:true,renderWorldCopies:false});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
   await new Promise(r=>map.on("load",r));
+  const fitR=()=>map.fitBounds([[-24,15],[46,57]],{padding:20,animate:false});fitR();new ResizeObserver(()=>{map.resize();fitR()}).observe($("rmap"));
   map.addSource("arcs",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
-  map.addLayer({id:"arcs",type:"line",source:"arcs",filter:["==",["get","dash"],0],layout:{"line-cap":"round"},paint:{"line-color":["get","c"],"line-width":["case",["get","s"],3.5,1.6],"line-opacity":.85}});
-  map.addLayer({id:"arcs-d",type:"line",source:"arcs",filter:["==",["get","dash"],1],paint:{"line-color":["get","c"],"line-width":["case",["get","s"],3.5,1.6],"line-opacity":.85,"line-dasharray":[2,1.5]}});
+  const W=["case",["get","s"],3.6,["==",["get","k"],"X"],1.2,["==",["get","k"],"N"],1.4,1.8];
+  map.addLayer({id:"arcs-n",type:"line",source:"arcs",filter:["==",["get","dash"],2],layout:{"line-cap":"round"},paint:{"line-color":["get","c"],"line-width":W,"line-dasharray":[0,2]}});
+  map.addLayer({id:"arcs-d",type:"line",source:"arcs",filter:["==",["get","dash"],1],paint:{"line-color":["get","c"],"line-width":W,"line-opacity":.9,"line-dasharray":[2,1.5]}});
+  map.addLayer({id:"arcs",type:"line",source:"arcs",filter:["==",["get","dash"],0],layout:{"line-cap":"round"},paint:{"line-color":["get","c"],"line-width":W,"line-opacity":.9}});
   const mk={};
   Object.keys(AP).filter(k=>k.length===3&&!["EIN","NRN","MST","CRL","CGN","FMO","AMS"].includes(k)).forEach(k=>{const el=document.createElement("button");el.className="dst";el.innerHTML=`<i></i><span>${k}</span>`;el.title=CITY(k);el.onclick=()=>pick(k);
     mk[k]={el,m:new maplibregl.Marker({element:el,anchor:"left",offset:[-6,0]}).setLngLat(AP[k].slice(0,2))}});
-  const oel=document.createElement("div");oel.className="org";const om=new maplibregl.Marker({element:oel,anchor:"right",offset:[-4,0]});
-  return {update(items){
-    map.getSource("arcs").setData({type:"FeatureCollection",features:items.map(it=>({type:"Feature",properties:{c:it.color,dash:it.dash,s:it.d===selD},geometry:{type:"LineString",coordinates:arc(AP[it.from].slice(0,2),AP[it.d].slice(0,2))}}))});
-    const on=new Set(items.map(i=>i.d));
-    for(const k in mk){const it=items.find(i=>i.d===k);if(it){mk[k].el.style.setProperty("--c",it.color);mk[k].el.classList.toggle("sel",k===selD);mk[k].m.addTo(map)}else mk[k].m.remove()}
-    const f=items[0]?.from||(view==="none"?"EIN":view);oel.textContent=f;oel.style.background=HEX[f];oel.style.color=(f==="EIN"&&dark)?"#141414":"#fff";om.setLngLat(AP[f].slice(0,2)).addTo(map);
+  const oel=document.createElement("div");oel.className="org";oel.textContent="EIN";const om=new maplibregl.Marker({element:oel,anchor:"right",offset:[-6,0]}).setLngLat(AP.EIN.slice(0,2)).addTo(map);
+  return {update(rs,st,ds){
+    map.getSource("arcs").setData({type:"FeatureCollection",features:rs.map(x=>({type:"Feature",properties:{c:x.c,dash:x.dash,k:x.k,s:x.d===selD},geometry:{type:"LineString",coordinates:arc(AP[x.from].slice(0,2),AP[x.d].slice(0,2))}}))});
+    const on=new Set(ds);
+    for(const k in mk){if(on.has(k)){mk[k].el.querySelector("i").style.background=dotBg(dOut(st[k]));mk[k].el.classList.toggle("sel",k===selD);mk[k].m.addTo(map)}else mk[k].m.remove()}
+    const f=view==="MST"||view==="NRN"?view:"EIN";oel.textContent=f==="EIN"&&view==="ALL"?"EIN area":f;oel.style.background=f==="EIN"?(dark?"#ececec":"#141414"):HEX[f];oel.style.color=f==="EIN"&&dark?"#141414":"#fff";om.setLngLat(AP[f].slice(0,2));
   }};
 }
 if(ML){try{rapi=await initRoutes()}catch(e){rapi=null;$("rmap").innerHTML=`<div class="nomap">The map could not load. The list below shows the same routes.</div>`}}
@@ -231,32 +260,58 @@ else $("rmap").innerHTML=`<div class="nomap">Your browser cannot show the intera
 updRoutes();
 
 /* ---------- KPIs ---------- */
-const ds=S.destinations_by_status,kept=(ds["1a"]||0)+(ds["1b"]||0)+(ds["1c"]||0)+(ds["2"]||0)+(ds["2*"]||0);
+const ds0=S.destinations_by_status,kept=(ds0["1a"]||0)+(ds0["1b"]||0)+(ds0["1c"]||0)+(ds0["2"]||0)+(ds0["2*"]||0);
 const base=S.jan_weekly_departures,w0=WK[0],repl0=Math.round(w0.NRN+w0.MST+w0.CRL);
 $("kpis").innerHTML=[
  [S.destinations,"destinations from EIN before closure",`${S.airline_routes} routes, counting each airline separately`],
  [kept,"keep a flight from a nearby airport","for at least part of the closure"],
- [(ds["4"]||0)+(ds["3"]||0),"lose their direct flight",`${ds["3"]||0} only get extra flights on an existing route nearby`],
+ [(ds0["4"]||0)+(ds0["3"]||0),"lose their direct flight",`${ds0["3"]||0} of them get extra flights on an existing nearby route`],
  [Math.round(repl0/base*100)+"%","of weekly departures replaced",`${repl0} of ${base} a week in February`]
 ].map(([v,l,s])=>`<div class="kpi"><b>${v}</b><span>${l}</span><small>${s}</small></div>`).join("");
 
-/* ---------- airlines ---------- */
-const AROWS=[["MST","Moved to Maastricht",HEX.MST,r=>REPL.includes(r.cat)&&r.via.includes("MST")],["NRN","Moved to Weeze",HEX.NRN,r=>REPL.includes(r.cat)&&r.via.includes("NRN")],["CRL","Moved to Charleroi",HEX.CRL,r=>REPL.includes(r.cat)&&r.via.includes("CRL")],["x","Extra flights on an existing route","var(--c3)",r=>r.cat==="3"],["n","No replacement",STOP,r=>r.cat==="4"]];
-$("asel").innerHTML=AIRL.map(a=>`<option>${a}</option>`).join("")+`<option value="">All airlines</option>`;
-let asel="Ryanair";
+/* ---------- sankey: airline -> outcome ---------- */
+let meas="routes",asel="Ryanair";
+const sk=$("sk"),skt=$("sktip");
+function drawSankey(){
+  const old=sk.querySelector("svg");if(old)old.remove();
+  const W=sk.clientWidth,H=sk.clientHeight,narrow=W<560,LW=narrow?104:150,NW=12,GAP=10,PT=8;
+  const w=r=>meas==="routes"?1:(r.jan_weekly||0);
+  const L=AIRL.map(a=>({k:a,v:R.filter(r=>r.airline===a).reduce((s,r)=>s+w(r),0)})).filter(n=>n.v>0);
+  const Rn=OUT.map(([k,l])=>({k,l,v:R.filter(r=>outcome(r)===k).reduce((s,r)=>s+w(r),0)})).filter(n=>n.v>0);
+  const T=L.reduce((s,n)=>s+n.v,0),k=Math.min((H-2*PT-GAP*(L.length-1))/T,(H-2*PT-GAP*(Rn.length-1))/T);
+  const place=(ns)=>{let y=PT;ns.forEach(n=>{n.y=y;n.h=n.v*k;n.o=0;y+=n.h+GAP});const extra=H-PT-y+GAP;ns.forEach(n=>n.y+=extra/2)};
+  place(L);place(Rn);
+  const x0=LW,x1=W-LW-NW,mid=(x0+NW+x1)/2;
+  const links=[];L.forEach(a=>Rn.forEach(o=>{const v=R.filter(r=>r.airline===a.k&&outcome(r)===o.k).reduce((s,r)=>s+w(r),0);if(v)links.push({a,o,v})}));
+  links.forEach(l=>{l.ya=l.a.y+l.a.o;l.a.o+=l.v*k});
+  Rn.forEach(o=>links.filter(l=>l.o===o).forEach(l=>{l.yo=o.y+o.o;o.o+=l.v*k}));
+  const fill=o=>o==="BOTH"?"url(#skboth)":OC[o];
+  let g=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="skboth" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="${HEX.MST}"/><stop offset=".5" stop-color="${HEX.NRN}"/></linearGradient></defs>`;
+  links.forEach((l,i)=>{const h=l.v*k;g+=`<path data-l="${i}" d="M${x0+NW},${l.ya} C${mid},${l.ya} ${mid},${l.yo} ${x1},${l.yo} L${x1},${l.yo+h} C${mid},${l.yo+h} ${mid},${l.ya+h} ${x0+NW},${l.ya+h}Z" fill="${fill(l.o.k)}" fill-opacity=".45" style="transition:fill-opacity .15s"/>`});
+  L.forEach(n=>{g+=`<g data-a="${esc(n.k)}" style="cursor:pointer"><rect x="${x0}" y="${n.y}" width="${NW}" height="${Math.max(1,n.h)}" fill="var(--ink)" rx="2"/><text x="${x0-8}" y="${n.y+n.h/2+4}" text-anchor="end" font-size="${narrow?12:14}" fill="var(--ink)" font-weight="${n.k===asel?800:500}">${esc(n.k)} <tspan fill="var(--mute)">${n.v}</tspan></text></g>`});
+  Rn.forEach(n=>{g+=`<rect x="${x1}" y="${n.y}" width="${NW}" height="${Math.max(1,n.h)}" fill="${fill(n.k)}" rx="2"/><text x="${x1+NW+8}" y="${n.y+n.h/2+4}" font-size="${narrow?12:14}" fill="var(--ink)">${esc(narrow?({BOTH:"MST + Weeze",X:"Extra flights",N:"None"}[n.k]||n.l):n.l)} <tspan fill="var(--mute)">${n.v}</tspan></text>`});
+  sk.insertAdjacentHTML("afterbegin",g+"</svg>");
+  const unit=meas==="routes"?"routes":"flights/wk";
+  sk.querySelectorAll("[data-l]").forEach(p=>{const l=links[+p.dataset.l];
+    p.onmousemove=e=>{sk.querySelectorAll("[data-l]").forEach(q=>q.setAttribute("fill-opacity",q===p?.8:.15));skt.innerHTML=`<b>${esc(l.a.k)} → ${esc(l.o.l)}</b><br>${l.v} ${unit} (${Math.round(l.v/l.a.v*100)}% of ${esc(l.a.k)})`;const r=sk.getBoundingClientRect();let x=e.clientX-r.left+12;if(x>r.width-220)x-=240;skt.style.left=x+"px";skt.style.top=(e.clientY-r.top-24)+"px";skt.style.opacity=1};
+    p.onmouseleave=()=>{sk.querySelectorAll("[data-l]").forEach(q=>q.setAttribute("fill-opacity",.45));skt.style.opacity=0}});
+  sk.querySelectorAll("[data-a]").forEach(n=>n.onclick=()=>{asel=n.dataset.a;$("asel").value=asel;drawAir();drawSankey()});
+  $("sknote").textContent=meas==="routes"?"Routes counted per airline; TUI fly is included.":"Direct departures in the week of 18–24 Jan 2027. TUI fly charters are not in public timetables and are left out. A route moving to two airports is shown once, under Maastricht + Weeze.";
+}
+$("meas").querySelectorAll("button").forEach(b=>b.onclick=()=>{meas=b.dataset.m;$("meas").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawSankey()});
+new ResizeObserver(drawSankey).observe(sk);
+
+/* ---------- airline detail ---------- */
+$("asel").innerHTML=AIRL.map(a=>`<option>${a}</option>`).join("");
 function drawAir(){
-  const ps=R.filter(r=>!asel||r.airline===asel),mx=Math.max(1,...AROWS.map(a=>ps.filter(a[3]).length));
-  $("arows").innerHTML=AROWS.map(([k,l,c,f])=>{const rs=ps.filter(f),n=rs.length,w=rs.reduce((s,r)=>s+(r.jan_weekly||0),0),tui=rs.some(r=>r.jan_weekly==null);
-    return `<div class="arow"><span>${l}</span><div class="bar"><i style="width:${n/mx*100}%;background:${c}"></i></div><span class="v">${n} route${n===1?"":"s"}<small>${tui&&!w?"frequency n/a":w+" flights/wk"+(tui?" + TUI":"")}</small></span></div>`}).join("");
-  const name=asel||"All airlines",st=asel?S.by_airline[asel]:null;
-  $("aname").textContent=`${name}: ${ps.length} route${ps.length===1?"":"s"} from EIN`;
-  $("anote").textContent=st&&st.jan_weekly==null?"TUI fly charters are not listed in public timetables, so their weekly frequencies are missing.":"A route that moves to two airports is counted under both.";
-  const G=[["Replaced",r=>REPL.includes(r.cat)],["Extra flights on an existing route",r=>r.cat==="3"],["No replacement",r=>r.cat==="4"]];
-  $("chips").innerHTML=G.filter(([,f])=>ps.some(f)).map(([l,f])=>`<div style="width:100%;font-size:14px;color:var(--mute);margin-top:6px">${l}</div>`+ps.filter(f).map(p=>
-    `<span class="chip" title="${esc(CITY(p.dest))}${p.nearby_existing?.length?`; existing route from ${p.nearby_existing.join(", ")}`:""}"><b>${p.dest}${p.cat==="2*"?"*":""}</b>${esc(CITY(p.dest))}${!asel?` <small>${esc(p.airline)}</small>`:""}${p.jan_weekly?` <small>${p.jan_weekly}/wk</small>`:""}${REPL.includes(p.cat)&&p.cat!=="1a"?` <small>${PER[p.cat]}</small>`:""}${p.via.map(v=>`<em style="background:${COL(v)}">${v}</em>`).join("")}</span>`).join("")).join("")
+  const ps=R.filter(r=>r.airline===asel),st=S.by_airline[asel];
+  $("aname").textContent=`${asel}: ${ps.length} route${ps.length===1?"":"s"} from EIN`;
+  $("anote").textContent=st.jan_weekly==null?"Charter flights: weekly frequencies are not in public timetables.":`${st.jan_weekly} departures a week in January; ${st.replaced_jan_weekly} of them on routes that get a replacement.`;
+  $("chips").innerHTML=OUT.filter(([o])=>ps.some(p=>outcome(p)===o)).map(([o,l])=>`<div style="width:100%;font-size:14px;color:var(--mute);margin-top:6px;display:flex;gap:6px;align-items:center">${sq(o)}${l}</div>`+ps.filter(p=>outcome(p)===o).map(p=>
+    `<span class="chip" style="border-left:4px solid ${o==="BOTH"?HEX.MST:OC[o]}" title="${esc(CITY(p.dest))}${p.nearby_existing?.length?`; other ${esc(p.airline)} flights from ${p.nearby_existing.join(", ")}`:""}"><b>${p.dest}${p.cat==="2*"?"*":""}</b>${esc(CITY(p.dest))}${p.jan_weekly?` <small>${p.jan_weekly}/wk</small>`:""}${REPL.includes(p.cat)&&p.cat!=="1a"?` <small>${PER[p.cat]}</small>`:""}${o==="X"?p.via.map(v=>`<em style="background:${COL(v)}">${v}</em>`).join(""):""}</span>`).join("")).join("")
    +(ps.some(p=>p.cat==="2*")?`<p class="note" style="width:100%">* Starts with the summer schedule, but this route already flew in summer 2026, so it may be a seasonal return rather than a replacement.</p>`:"");
 }
-$("asel").onchange=e=>{asel=e.target.value;drawAir()};drawAir();
+$("asel").onchange=e=>{asel=e.target.value;drawAir();drawSankey()};drawAir();
 
 /* ---------- EVN callout ---------- */
 const ev=R.find(r=>r.dest==="EVN"),ei=DM.origins.indexOf("Eindhoven"),ci=DM.airports.indexOf("CRL"),hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")} h`;
@@ -278,6 +333,7 @@ async function initDrive(){
   const map=new maplibregl.Map({container:"map",style:await styleFor("data/basemap.geojson"),bounds:[[4.3,50.4],[7.8,52.45]],fitBoundsOptions:{padding:30},attributionControl:{compact:true},cooperativeGestures:true});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
   await new Promise(r=>map.on("load",r));
+  const fit=()=>map.fitBounds([[4.3,50.4],[7.8,52.45]],{padding:30,animate:false});fit();new ResizeObserver(()=>{map.resize();fit()}).observe($("map"));
   map.addSource("drive",{type:"geojson",data:lineFC()});
   map.addLayer({id:"drive",type:"line",source:"drive",filter:["==",["get","dash"],0],paint:{"line-color":["get","c"],"line-width":2.5,"line-opacity":.85}});
   map.addLayer({id:"drive-ams",type:"line",source:"drive",filter:["==",["get","dash"],1],paint:{"line-color":["get","c"],"line-width":1.5,"line-dasharray":[2,2]}});
