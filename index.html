@@ -40,7 +40,8 @@ h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;text-wrap:bal
 .ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:14px}
 select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 select:focus-visible,button:focus-visible{outline:3px solid var(--NRN);outline-offset:2px}
-.rmap{position:relative;aspect-ratio:16/9;background:var(--panel);border-radius:12px;overflow:hidden}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.rmap{position:relative;aspect-ratio:1/1;background:var(--panel);border-radius:12px;overflow:hidden}
 .map{position:relative;aspect-ratio:400/390;background:var(--panel);border-radius:12px;overflow:hidden}
 .rmap .maplibregl-map,.map .maplibregl-map{position:absolute;inset:0}
 .nomap{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;padding:20px;text-align:center}
@@ -84,7 +85,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}footer 
 .sq{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
 .sk{min-height:420px}.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:2}
 .sk text{font-family:"Figtree",system-ui,sans-serif}
-@media(max-width:860px){.hero,.grid2,.callout{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rmap{aspect-ratio:4/5}}
+@media(max-width:860px){.hero,.grid2,.callout{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rmap{aspect-ratio:4/5}.rgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.dst span{display:none}.dst.sel span{display:inline}.seg-ctl button{font-size:14px;padding:0 12px;min-height:40px}.arow{grid-template-columns:minmax(0,1fr) 120px}.arow .bar{grid-column:1/-1;grid-row:2}.row{grid-template-columns:40px minmax(0,1fr) 112px}}
 </style>
 </head>
@@ -100,9 +101,10 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}footer 
   <div class="ctl"><div class="seg-ctl" id="views" role="group" aria-label="Departure airport"></div>
     <label>Airline <select id="mair"></select></label></div>
   <div class="legend" id="rleg"></div>
-  <div class="rmap" id="rmap" role="img" aria-label="Map of routes from Eindhoven and from the airports that replace it"></div>
-  <p class="info" id="info"></p>
-  <div class="list" id="rlist"></div>
+  <div class="rgrid">
+    <div class="rmap" id="rmap" role="img" aria-label="Map of routes from Eindhoven and from the airports that replace it"></div>
+    <div><p class="info" id="info" style="margin-top:0"></p><div class="list" id="rlist"></div></div>
+  </div>
   <p class="note">Charleroi takes over a single EIN route: Wizz Air to Yerevan.<br>Ryanair adds weekly flights from Weeze, Charleroi, Cologne/Bonn and Münster/Osnabrück on routes it already flies there.<br>Lines are great-circle routes, not flight paths.</p>
 </div></section>
 
@@ -139,7 +141,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}footer 
       <p class="lede">Driving time from the town centre to the terminal, free-flowing traffic.</p>
       <div class="ctl"><label for="orig">From</label><select id="orig"></select></div>
       <div class="rows" id="rows"></div>
-      <p class="note">Routing: OSRM on OpenStreetMap data, no traffic; lines on the map are direct, not the road. Tap a town on the map to switch. Amsterdam Schiphol is shown for comparison only.</p>
+      <p class="note">Routing: OSRM on OpenStreetMap data. Drive times are averages; actual times may differ somewhat. Lines on the map are direct, not the road. Tap a town on the map to switch. Amsterdam Schiphol is shown for comparison only.</p>
     </div>
   </div>
   <h2 style="margin-top:40px">Drive time, every town to every airport</h2>
@@ -234,10 +236,10 @@ function updRoutes(){
 function pick(d){selD=selD===d?null:d;updRoutes()}
 $("mair").onchange=e=>{mair=e.target.value;selD=null;updRoutes()};
 async function initRoutes(){
-  const map=new maplibregl.Map({container:"rmap",style:await styleFor("data/basemap_europe.geojson"),bounds:[[-24,15],[46,57]],fitBoundsOptions:{padding:20},attributionControl:{compact:true},cooperativeGestures:true,renderWorldCopies:false});
+  const map=new maplibregl.Map({container:"rmap",style:await styleFor("data/basemap_europe.geojson"),bounds:[[-24,15],[31,57]],fitBoundsOptions:{padding:20},attributionControl:{compact:true},cooperativeGestures:true,renderWorldCopies:false});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
   await new Promise(r=>map.on("load",r));
-  const fitR=()=>map.fitBounds([[-24,15],[46,57]],{padding:20,animate:false});fitR();new ResizeObserver(()=>{map.resize();fitR()}).observe($("rmap"));
+  const fitR=()=>map.fitBounds([[-24,15],[31,57]],{padding:20,animate:false});fitR();new ResizeObserver(()=>{map.resize();fitR()}).observe($("rmap"));
   map.addSource("arcs",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
   const W=["case",["get","s"],3.6,["==",["get","k"],"X"],1.2,["==",["get","k"],"N"],1.4,1.8];
   map.addLayer({id:"arcs-n",type:"line",source:"arcs",filter:["==",["get","dash"],2],layout:{"line-cap":"round"},paint:{"line-color":["get","c"],"line-width":W,"line-dasharray":[0,2]}});
@@ -320,8 +322,8 @@ $("evn").innerHTML=`
 
 /* ---------- drive map ---------- */
 const AK=DM.airports,OR=DM.origins,MIN=DM.minutes,KM=DM.km;
-const XY={"Amsterdam (De Pijp)":[4.8936,52.3547],"Amstelveen (Stadshart)":[4.8597,52.3027],"Utrecht":[5.11,52.0894],"'s-Hertogenbosch":[5.2937,51.6905],"Breda":[4.78,51.5955],"Nijmegen":[5.854,51.8432],"Eindhoven":[5.4797,51.4433],"Geldrop":[5.559,51.4215],"Helmond":[5.657,51.4793],"Venlo":[6.1724,51.3704],"Roermond":[5.987,51.1942],"Maastricht":[5.6889,50.8486]};
-const LBL={"Maastricht":"l","Eindhoven":"d","Amstelveen (Stadshart)":"d"};
+const XY={"Amsterdam (Leidseplein)":[4.8828,52.3641],"Utrecht":[5.11,52.0894],"'s-Hertogenbosch":[5.2937,51.6905],"Breda":[4.78,51.5955],"Nijmegen":[5.854,51.8432],"Eindhoven":[5.4797,51.4433],"Geldrop":[5.559,51.4215],"Venlo":[6.1724,51.3704],"Roermond":[5.987,51.1942],"Maastricht":[5.6889,50.8486]};
+const LBL={"Maastricht":"l","Eindhoven":"d","Amsterdam (Leidseplein)":"d"};
 let sel=OR.indexOf("Eindhoven"),dapi=null;
 function drawRows(){const m=MIN[sel],mx=Math.max(...m);
   $("rows").innerHTML=AK.map((k,j)=>{const d=m[j]-m[0];return `<div class="row"><span class="code" title="${esc(CITY(k))}">${k}</span><div class="bar"><i style="width:${m[j]/mx*100}%;background:${COL(k)}"></i></div><span class="v">${hm(m[j])}<small>${KM[sel][j]} km${j?` · ${d>=0?"+":"−"}${Math.abs(d)} min`:" · base"}</small></span></div>`}).join("")}
