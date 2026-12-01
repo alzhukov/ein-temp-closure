@@ -160,7 +160,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}footer 
 (async()=>{
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const J=u=>fetch(u).then(r=>r.json());
+const V="2026-12-01b",J=u=>fetch(`${u}?v=${V}`).then(r=>r.json());
 const [DM,R,S,AP,WK]=await Promise.all([J("data/drive_matrix.json"),J("data/routes.json"),J("data/stats.json"),J("data/airports.json"),J("data/weekly.json")]);
 const dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light";
 const HEX={EIN:dark?"#ececec":"#141414",NRN:"#2563c9",MST:"#e8731a",CRL:"#8a4fd0",CGN:"#c9a400",FMO:"#c9a400",AMS:"#9aa0a8"};
@@ -236,10 +236,10 @@ function updRoutes(){
 function pick(d){selD=selD===d?null:d;updRoutes()}
 $("mair").onchange=e=>{mair=e.target.value;selD=null;updRoutes()};
 async function initRoutes(){
-  const map=new maplibregl.Map({container:"rmap",style:await styleFor("data/basemap_europe.geojson"),bounds:[[-24,15],[31,57]],fitBoundsOptions:{padding:20},attributionControl:{compact:true},cooperativeGestures:true,renderWorldCopies:false});
+  const map=new maplibregl.Map({container:"rmap",style:await styleFor("data/basemap_europe.geojson"),bounds:[[-19,26.5],[31,57]],fitBoundsOptions:{padding:20},attributionControl:{compact:true},cooperativeGestures:true,renderWorldCopies:false});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
   await new Promise(r=>map.on("load",r));
-  const fitR=()=>map.fitBounds([[-24,15],[31,57]],{padding:20,animate:false});fitR();new ResizeObserver(()=>{map.resize();fitR()}).observe($("rmap"));
+  const fitR=()=>map.fitBounds([[-19,26.5],[31,57]],{padding:20,animate:false});fitR();new ResizeObserver(()=>{map.resize();fitR()}).observe($("rmap"));
   map.addSource("arcs",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
   const W=["case",["get","s"],3.6,["==",["get","k"],"X"],1.2,["==",["get","k"],"N"],1.4,1.8];
   map.addLayer({id:"arcs-n",type:"line",source:"arcs",filter:["==",["get","dash"],2],layout:{"line-cap":"round"},paint:{"line-color":["get","c"],"line-width":W,"line-dasharray":[0,2]}});
@@ -329,7 +329,7 @@ function drawRows(){const m=MIN[sel],mx=Math.max(...m);
   $("rows").innerHTML=AK.map((k,j)=>{const d=m[j]-m[0];return `<div class="row"><span class="code" title="${esc(CITY(k))}">${k}</span><div class="bar"><i style="width:${m[j]/mx*100}%;background:${COL(k)}"></i></div><span class="v">${hm(m[j])}<small>${KM[sel][j]} km${j?` · ${d>=0?"+":"−"}${Math.abs(d)} min`:" · base"}</small></span></div>`}).join("")}
 $("orig").innerHTML=OR.map((o,i)=>`<option value="${i}">${esc(o)}</option>`).join("");
 $("orig").onchange=e=>setO(+e.target.value);
-const lineFC=()=>({type:"FeatureCollection",features:AK.map(k=>({type:"Feature",properties:{c:HEX[k],dash:k==="AMS"?1:0},geometry:{type:"LineString",coordinates:[XY[OR[sel]],AP[k].slice(0,2)]}}))});
+const lineFC=()=>({type:"FeatureCollection",features:(XY[OR[sel]]?AK:[]).map(k=>({type:"Feature",properties:{c:HEX[k],dash:k==="AMS"?1:0},geometry:{type:"LineString",coordinates:[XY[OR[sel]],AP[k].slice(0,2)]}}))});
 async function initDrive(){
   const map=new maplibregl.Map({container:"map",style:await styleFor("data/basemap.geojson"),bounds:[[4.3,50.4],[7.8,52.45]],fitBoundsOptions:{padding:30},attributionControl:{compact:true},cooperativeGestures:true});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
@@ -338,12 +338,12 @@ async function initDrive(){
   map.addSource("drive",{type:"geojson",data:lineFC()});
   map.addLayer({id:"drive",type:"line",source:"drive",filter:["==",["get","dash"],0],paint:{"line-color":["get","c"],"line-width":2.5,"line-opacity":.85}});
   map.addLayer({id:"drive-ams",type:"line",source:"drive",filter:["==",["get","dash"],1],paint:{"line-color":["get","c"],"line-width":1.5,"line-dasharray":[2,2]}});
-  const towns=OR.map((o,i)=>{const el=document.createElement("button");el.className="ml-town"+(LBL[o]?" "+LBL[o]:"");el.setAttribute("aria-label",o);el.innerHTML=`<i></i><span>${esc(o.replace(/ \(.*/,""))}</span>`;el.onclick=()=>setO(i);new maplibregl.Marker({element:el}).setLngLat(XY[o]).addTo(map);return el});
+  const towns=OR.map((o,i)=>{const el=document.createElement("button");if(!XY[o])return el;el.className="ml-town"+(LBL[o]?" "+LBL[o]:"");el.setAttribute("aria-label",o);el.innerHTML=`<i></i><span>${esc(o.replace(/ \(.*/,""))}</span>`;el.onclick=()=>setO(i);new maplibregl.Marker({element:el}).setLngLat(XY[o]).addTo(map);return el});
   const lab={};AK.forEach(k=>{const el=document.createElement("div");el.className="ap";el.style.background=HEX[k];el.title=CITY(k);el.innerHTML=`<span></span>`;lab[k]=el.firstChild;new maplibregl.Marker({element:el}).setLngLat(AP[k].slice(0,2)).addTo(map)});
   return {update(){map.getSource("drive").setData(lineFC());AK.forEach((k,j)=>lab[k].textContent=`${k} · ${MIN[sel][j]} min`);towns.forEach((t,i)=>t.classList.toggle("on",i===sel))}};
 }
 function setO(i){sel=i;$("orig").value=i;drawRows();if(dapi)dapi.update()}
-if(ML){try{dapi=await initDrive()}catch(e){$("map").innerHTML=`<div class="nomap">The map could not load.</div>`}}else $("map").innerHTML=`<div class="nomap">Your browser cannot show the interactive map.</div>`;
+if(ML){try{dapi=await initDrive()}catch(e){console.error(e);$("map").innerHTML=`<div class="nomap">The map could not load.</div>`}}else $("map").innerHTML=`<div class="nomap">Your browser cannot show the interactive map.</div>`;
 setO(sel);
 $("mx").innerHTML=`<tr><th>From</th>${AK.map(k=>`<th>${k}</th>`).join("")}</tr>`+OR.map((o,i)=>`<tr><td>${esc(o)}</td>${MIN[i].map((m,j)=>`<td>${m}${j&&AK[j]!=="AMS"?` <span style="color:var(--mute)">(${m-MIN[i][0]>=0?"+":"−"}${Math.abs(m-MIN[i][0])})</span>`:""}</td>`).join("")}</tr>`).join("");
 })();
