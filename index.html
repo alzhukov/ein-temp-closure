@@ -16,7 +16,7 @@
    LAYOUT: sign band, route map, key numbers, airlines, Yerevan callout, drive times, method */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#141518);--ink:light-dark(#141414,#ececec);--mute:light-dark(#5d6168,#a3a8b0);
---line:light-dark(#e3e5e9,#2c2f35);--panel:light-dark(#f4f5f7,#1c1e22);--sign:#0b2f8a;--signink:#ffffff;
+--line:light-dark(#e3e5e9,#2c2f35);--panel:light-dark(#f4f5f7,#1c1e22);--sign:#2f5fc4;--signink:#ffffff;
 --NRN:light-dark(#2563c9,#5b93f0);--MST:light-dark(#e8731a,#d9772e);--CRL:light-dark(#8a4fd0,#a67ef0);--CGN:light-dark(#c9a400,#b59a1a);--EIN:light-dark(#141414,#ececec);--AMS:light-dark(#9aa0a8,#6d737b);
 --stop:light-dark(#c8332b,#e5675f);
 --c1:light-dark(#141414,#ececec);--c2:light-dark(#55595f,#b5b9bf);--c3:light-dark(#9a9ea5,#7d828a);--c4:light-dark(#c9ccd1,#4a4e55);--c5:light-dark(#eceef1,#2a2d32)}
@@ -27,8 +27,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree",sys
 .sign{background:var(--sign);color:var(--signink);padding:clamp(22px,3vw,36px) max(5vw,16px)}
 .sign .wrap{display:grid;gap:14px}
 .sign h1{font-size:clamp(21px,6.1vw,50px);line-height:1.08;margin:0;font-weight:800;letter-spacing:-.01em}
-.sign h1 span{display:block}.sign h1 .l2{font-weight:500}.sign h1 .l3{color:#cfe0ff}
-.sign p{margin:0;font-size:16px;max-width:60ch;color:#dfe6fb}
+.sign h1 span{display:block}.sign h1 .l2{font-weight:500}.sign h1 .l3{color:#d9e6ff}
+.sign p{margin:0;font-size:16px;max-width:60ch;color:#eef3ff}
 h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
 .lede{color:var(--mute);margin:0 0 18px;max-width:72ch}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
@@ -66,7 +66,7 @@ button.chip{font:inherit;font-size:14px;color:inherit;cursor:pointer;min-height:
 .arow .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.arow .v small{color:var(--mute);font-size:13px;display:block}
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
-.callout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.callout{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:24px;align-items:end}
 .big b{display:block;font-size:clamp(36px,5vw,60px);font-weight:800;line-height:1}.big span{color:var(--mute);font-size:14px}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
 th{font-weight:600;color:var(--mute)}
@@ -314,7 +314,7 @@ $("asel").onchange=e=>{asel=e.target.value;drawAir();drawSankey()};drawAir();
 
 /* ---------- EVN callout ---------- */
 const ev=R.find(r=>r.dest==="EVN"),ei=DM.origins.indexOf("Eindhoven"),ci=DM.airports.indexOf("CRL"),hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")} h`;
-$("evn").innerHTML=`<div class="big"><b>${ev.jan_weekly}</b><span>flights a week, 1 Feb – 18 Jul</span></div>
+$("evn").innerHTML=`
 <div class="big"><b>${hm(DM.minutes[ei][0])}</b><span>drive from Eindhoven to EIN</span></div>
 <div class="big"><b style="color:${HEX.CRL}">${hm(DM.minutes[ei][ci])}</b><span>drive to Charleroi, ${DM.km[ei][ci]} km</span></div>`;
 
