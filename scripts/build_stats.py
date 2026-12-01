@@ -1,7 +1,7 @@
 """Build aggregated route/airline/weekly statistics for the EIN closure page.
 
 Inputs
-  data/raw_jan/jan_week_departures.tsv  - direct EIN departures 18-24 Jan 2027 (flight search, snapshot)
+  data/raw_jan/jan_week_departures.tsv  - direct EIN departures 18-24 Jan 2027 (local only, not published)
   CLASSIFICATION below                  - replacement category per airline x destination
 
 Outputs (aggregates only, safe to publish)
@@ -74,7 +74,7 @@ routes = []
 for c in C:
     f = freq.get((c["airline"], c["dest"]))
     if f is None and c["airline"] == "TUI fly":
-        f = None                      # charter; not listed on flight search
+        f = None                      # charter; not in public timetables
     else:
         f = f or 0
     alt = sorted(set(EXISTING.get(c["dest"], [])) - set(c["via"])) if c["cat"] == "4" else []
@@ -125,13 +125,13 @@ while d <= LAST:
 
 jan_total = sum(freq.values())
 stats = {
-    "snapshot": "2026-11-27 (routes), 2026-11-30 (January frequencies)",
+    "snapshot": "2026-11-30",
     "jan_week": "2027-01-18..24",
     "destinations": len(dests), "airline_routes": len(routes),
     "jan_weekly_departures": jan_total,
     "destinations_by_status": dict(by_dest), "routes_by_category": dict(by_pair),
     "replacement_routes_by_airport": dict(by_airport), "by_airline": by_airline,
-    "notes": ["TUI fly charters are not listed on flight search; their frequencies are missing.",
+    "notes": ["TUI fly charters are not in public timetables; their frequencies are missing.",
               "Weekly series is an estimate: January frequency carried into each replacement window.",
               "Category 3 (extra frequencies) is not counted as replaced departures."],
 }

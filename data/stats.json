@@ -1,5 +1,5 @@
 {
- "snapshot": "2026-11-27 (routes), 2026-11-30 (January frequencies)",
+ "snapshot": "2026-11-30",
  "jan_week": "2027-01-18..24",
  "destinations": 54,
  "airline_routes": 69,
@@ -74,7 +74,7 @@
   }
  },
  "notes": [
-  "TUI fly charters are not listed on flight search; their frequencies are missing.",
+  "TUI fly charters are not in public timetables; their frequencies are missing.",
   "Weekly series is an estimate: January frequency carried into each replacement window.",
   "Category 3 (extra frequencies) is not counted as replaced departures."
  ]
