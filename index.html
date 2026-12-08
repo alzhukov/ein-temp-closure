@@ -38,6 +38,7 @@ h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;text-wrap:bal
 .seg-ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .seg-ctl .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 .ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:14px}
+label:has(select){display:inline-flex;align-items:center;gap:8px}
 select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 select:focus-visible,button:focus-visible{outline:3px solid var(--NRN);outline-offset:2px}
 .rgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -83,9 +84,10 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}footer 
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 28px;align-items:start}.cols .grp{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:0 0 10px}.legend span{display:inline-flex;align-items:center;gap:6px}
 #rleg{font-size:13px;color:var(--mute);gap:6px 22px}
-#apleg{display:flex;flex-wrap:wrap;gap:8px 26px;margin:16px 0 0}
-#apleg .ap2{align-items:flex-start;line-height:1.25}#apleg .ap2>span{display:block;font-size:13px;color:var(--mute)}#apleg .ap2 b{display:block;font-size:15px;color:var(--ink)}
-.cgrp{display:contents}.ch{align-self:center;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;font-weight:600;margin-left:6px}.cgrp:first-child .ch{margin-left:0}.lead{display:inline-flex;gap:8px;align-items:center}
+#apleg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 20px;margin:16px 0 0}
+#apleg .ap2{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;line-height:1.25}
+#apleg .ap2>i{justify-self:center}#apleg .dot{width:10px;height:10px;border-radius:50%;display:inline-block}#apleg .ap2>span{display:block;font-size:13px;color:var(--mute)}#apleg .ap2 b{display:block;font-size:15px;color:var(--ink)}
+
 .lk{width:22px;height:0;border-top:3px solid;display:inline-block}.lk.d{border-top-style:dashed}.lk.o{border-top:3px dotted}
 .sq{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
 .sk{min-height:420px}.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:2}
@@ -111,12 +113,11 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}footer 
   <h2>Where EIN's routes go</h2>
   <p class="lede">Every destination Eindhoven serves in a normal winter or summer week, drawn from the airport that flies it during the closure. Pick an airport to see only its routes.</p>
   <div class="ctl"><div class="seg-ctl" id="views" role="group" aria-label="Departure airport"></div>
-    <label>Airline <select id="mair"></select></label>
-    <label>Country <select id="mcty"></select></label></div>
+    <label>Airline <select id="mair"></select></label></div>
   <div class="legend" id="rleg"></div>
   <div class="rgrid">
     <div><div class="rmap" id="rmap" role="img" aria-label="Map of routes from Eindhoven and from the airports that replace it"></div><div class="legend" id="apleg"></div></div>
-    <div><p class="info" id="info" style="margin-top:0"></p><div class="list" id="rlist"></div></div>
+    <div><p class="info" id="info" style="margin-top:0"></p><div class="ctl" style="margin:4px 0 12px"><label for="mcty">Country</label><select id="mcty"></select></div><div class="list" id="rlist"></div></div>
   </div>
   <p class="note">Charleroi takes over a single EIN route: Wizz Air to Yerevan.<br>Ryanair adds weekly flights from Weeze, Charleroi, Cologne/Bonn and Münster/Osnabrück on routes it already flies there.<br>Lines are great-circle routes, not flight paths.</p>
 </div></section>
@@ -173,7 +174,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}footer 
 
 <footer class="band"><div class="wrap">
   <p><b>How this was built.</b> Everything here comes from public information. The starting point is every direct route from EIN in two normal weeks: 18–24 Jan 2027 for winter and 2–8 Aug 2027, the first full summer week after reopening, for summer. For each airline and destination it was checked whether the same airline sells the same destination from a nearby airport between 1 Feb and 18 Jul 2027, using airline and airport announcements and the airlines' published schedules. A route counts as replaced if it flies from a nearby airport during the closure and did not before; extra flights are the difference between the closure weeks and the same route's level before or after the closure.</p>
-  <p><b>Seats.</b> Seats count both directions, departures and arrivals, as passenger statistics do. Each airline's flights are counted at its average seats per aircraft, weighted by its 2026 short-haul fleet (Ryanair 191, Transavia 205, Wizz Air 231, TUI fly 189). The EIN side uses EIN's own route mix, scaled to the departures CBS (Statistics Netherlands) reports for EIN on the same dates in 2026. The replacement side counts flights in sample weeks (15–21 Feb, 5–11 Apr, 10–16 May, 21–27 Jun, 12–18 Jul) and carries each to the weeks around it. New routes at nearby airports that keep flying after EIN reopens are shown as alternatives but not counted as moved seats. Only aggregates are published: no fares, timetables or flight numbers. Data as of 8 Dec 2026. Schedules can change, the summer schedules are not final, and nothing here is an airline statement.</p>
+  <p><b>Seats.</b> Flights times the airline's average seats per aircraft (Ryanair 191, Transavia 205, Wizz Air 231, TUI fly 189), counted in both directions. For EIN, the total number of flights is taken from CBS (Statistics Netherlands) for the same dates in 2026. For the nearby airports, flights are counted in five sample weeks between February and July. New routes that keep flying after EIN reopens are not counted as moved. Only totals are published. Data as of 8 Dec 2026; summer schedules are not final.</p>
   <p>Routing © <a href="https://project-osrm.org">OSRM</a>, map © <a href="https://openfreemap.org">OpenFreeMap</a> (fallback: Natural Earth), data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Code MIT, data CC BY 4.0.</p>
   <p>By Alexey Zhukov · <a href="https://github.com/alzhukov/ein-temp-closure">source</a></p>
 </div></footer>
@@ -256,8 +257,7 @@ function drawViews(){const c=counts();$("views").innerHTML=VIEWS.map(([k,l])=>`<
 function updRoutes(){
   drawViews();const rs=rays(),st=destState(),ds=[...new Set(rs.map(x=>x.d))].sort();
   const chip=d=>`<button class="chip" data-d="${d}" title="${esc(desc(st[d]))}"${d===selD?' style="border-color:var(--ink)"':""}><i class="dot" style="width:10px;height:10px;border-radius:50%;background:${dotBg(dOut(st[d]))}"></i><b>${d}</b>${esc(CITY(d))}</button>`;
-  const byC={};ds.forEach(d=>(byC[CTY(d)]??=[]).push(d));
-  $("rlist").innerHTML=Object.keys(byC).sort((a,b)=>a.localeCompare(b)).map(c=>`<div class="cgrp"><span class="lead"><span class="ch">${esc(c)}</span>${chip(byC[c][0])}</span>${byC[c].slice(1).map(chip).join("")}</div>`).join("")||`<span class="note">No routes for this selection.</span>`;
+  $("rlist").innerHTML=ds.map(chip).join("")||`<span class="note">No routes for this selection.</span>`;
   $("rlist").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>pick(b.dataset.d));
   $("info").innerHTML=selD&&st[selD]?`<b>${selD} ${esc(CITY(selD))}</b> — ${esc(desc(st[selD]))}`:`<span class="note">${ds.length} destination${ds.length===1?"":"s"}. Tap one for details; a two-colour dot means the route moves to two airports.</span>`;
   if(rapi)rapi.update(rs,st,ds);
@@ -298,7 +298,7 @@ const M=x=>(x/1e6).toFixed(2).replace(/0$/,"")+" M",K=x=>Math.round(x/1000).toLo
 $("kpis").innerHTML=[
  [S.destinations,"destinations from EIN",`${S.airline_routes} routes, counting each airline separately, winter and summer`],
  [kept,"keep a flight from a nearby airport","for at least part of the closure"],
- [(ds0["4"]||0)+(ds0["3"]||0),"do not yet have a replacement",`${ds0["3"]||0} of them get extra flights on an existing nearby route`],
+ [(ds0["4"]||0)+(ds0["3"]||0),"have no replacement announced",`${ds0["3"]||0} of them get extra flights on an existing nearby route`],
  [pct(C.moved.seats,C.baseline.seats),"of EIN's seats move nearby",`${M(C.moved.seats)} of ${M(C.baseline.seats)} seats, both directions`]
 ].map(([v,l,sm])=>`<div class="kpi"><b>${v}</b><span>${l}</span><small>${sm}</small></div>`).join("");
 
@@ -308,7 +308,7 @@ const cb=C.cbs_2026_same_dates;
 $("seats").innerHTML=`
 <div class="big"><b>${M(C.baseline.seats)}</b><span>seats to and from EIN on these dates in a normal year</span><small>${C.baseline.flights.toLocaleString("en-GB")} flights. On the same dates in 2026, ${M(cb.passengers_both_ways)} passengers flew to and from EIN.</small></div>
 <div class="big"><b style="color:${HEX.NRN}">${M(C.moved.seats)}</b><span>seats on flights added at nearby airports</span><small>${M(C.moved.new)} on routes that move, ${M(C.moved.extra)} as extra flights on routes the airline already flies there. Weeze ${M(C.moved.by_airport.NRN)}, Maastricht ${M(C.moved.by_airport.MST)}.</small></div>
-<div class="big"><b>${M(C.baseline.seats-C.moved.seats)}</b><span>seats with no replacement yet</span><small>${pct(C.baseline.seats-C.moved.seats,C.baseline.seats)} of the normal total. Summer schedules are not final.</small></div>`;
+<div class="big"><b>${M(C.baseline.seats-C.moved.seats)}</b><span>seats with no replacement announced</span><small>${pct(C.baseline.seats-C.moved.seats,C.baseline.seats)} of the normal total. Summer schedules are not final.</small></div>`;
 const AB=C.by_airline.filter(a=>a.base>0),amx=Math.max(...AB.map(a=>a.base));
 $("atab").innerHTML=`<tr><th>Airline</th><th>Seats per flight</th><th>EIN, normal year</th><th>Routes that move</th><th>Extra flights</th><th>Share</th><th class="b"></th></tr>`+
   AB.map(a=>{const mv=a.new+a.extra;return `<tr><td>${esc(a.airline)}</td><td>${a.seats_per_flight}</td><td>${K(a.base)}</td><td>${a.new?K(a.new):"–"}</td><td>${a.extra?K(a.extra):"–"}</td><td><b>${pct(mv,a.base)}</b></td><td class="b"><span class="bar" style="width:${a.base/amx*100}%;background:${BASEC};position:relative;display:inline-block"><span class="bar" style="position:absolute;left:0;top:0;width:${Math.min(1,mv/a.base)*100}%;background:${HEX.NRN}"></span></span></td></tr>`}).join("")+
@@ -348,7 +348,7 @@ function drawSankey(){
     p.onmousemove=e=>{sk.querySelectorAll("[data-l]").forEach(q=>q.setAttribute("fill-opacity",q===p?.8:.15));skt.innerHTML=`<b>${esc(l.a.k)} → ${esc(l.o.l)}</b><br>${fmt(l.v)} ${unit} (${Math.round(l.v/l.a.v*100)}% of ${esc(l.a.k)})`;const r=sk.getBoundingClientRect();let x=e.clientX-r.left+12;if(x>r.width-220)x-=240;skt.style.left=x+"px";skt.style.top=(e.clientY-r.top-24)+"px";skt.style.opacity=1};
     p.onmouseleave=()=>{sk.querySelectorAll("[data-l]").forEach(q=>q.setAttribute("fill-opacity",.45));skt.style.opacity=0}});
   sk.querySelectorAll("[data-a]").forEach(n=>n.onclick=()=>{asel=n.dataset.a;$("asel").value=asel;drawAir();drawSankey()});
-  $("sknote").textContent=meas==="routes"?"Routes counted per airline, winter and summer. Pegasus (Istanbul Sabiha) and SunExpress (Antalya, Izmir), with no replacement, are left out.":"Seats on flights in both directions, 1 Feb – 18 Jul 2027, at each airline's average seats per flight. Left: what the airline would fly from EIN in a normal year. Right: seats on flights it adds nearby, and the rest with no replacement. Pegasus and SunExpress are left out.";
+  $("sknote").textContent=meas==="routes"?"Routes counted per airline, winter and summer. Pegasus (Istanbul Sabiha) and SunExpress (Antalya, Izmir), with no replacement announced, are left out.":"Seats on flights in both directions, 1 Feb – 18 Jul 2027, at each airline's average seats per flight. Left: what the airline would fly from EIN in a normal year. Right: seats on flights it adds nearby, and the rest with no replacement. Pegasus and SunExpress are left out.";
 }
 $("meas").querySelectorAll("button").forEach(b=>b.onclick=()=>{meas=b.dataset.m;$("meas").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawSankey()});
 new ResizeObserver(drawSankey).observe(sk);
