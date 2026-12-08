@@ -1,24 +1,398 @@
 {
  "_note": "Airport reference points [lon, lat, city], rounded to 0.001 deg. Origin/replacement airports first, then EIN destinations.",
- "EIN": [5.392, 51.458, "Eindhoven"], "NRN": [6.150, 51.599, "Weeze"], "MST": [5.769, 50.916, "Maastricht"],
- "CRL": [4.466, 50.464, "Charleroi"], "CGN": [7.120, 50.879, "Cologne/Bonn"], "FMO": [7.683, 52.134, "Münster/Osnabrück"],
- "AMS": [4.762, 52.310, "Amsterdam Schiphol"],
- "BGY": [9.704, 45.669, "Milan Bergamo"], "FCO": [12.251, 41.800, "Rome"], "LIS": [-9.134, 38.774, "Lisbon"],
- "MAD": [-3.567, 40.472, "Madrid"], "PSA": [10.392, 43.684, "Pisa"], "VLC": [-0.482, 39.489, "Valencia"],
- "VNO": [25.288, 54.634, "Vilnius"], "AGP": [-4.499, 36.675, "Málaga"], "ALC": [-0.558, 38.282, "Alicante"],
- "FAO": [-7.966, 37.014, "Faro"], "OPO": [-8.681, 41.248, "Porto"], "TFS": [-16.573, 28.044, "Tenerife South"],
- "GRO": [2.761, 41.901, "Girona"], "STN": [0.235, 51.885, "London Stansted"], "KRK": [19.785, 50.078, "Kraków"],
- "SOF": [23.411, 42.695, "Sofia"], "SVQ": [-5.893, 37.418, "Seville"], "TIA": [19.721, 41.415, "Tirana"],
- "WMI": [20.652, 52.451, "Warsaw Modlin"], "VIE": [16.570, 48.110, "Vienna"], "BLQ": [11.288, 44.535, "Bologna"],
- "TSF": [12.195, 45.648, "Treviso"], "BDS": [17.948, 40.658, "Brindisi"], "ZAG": [16.069, 45.743, "Zagreb"],
- "BTS": [17.213, 48.170, "Bratislava"], "PMI": [2.739, 39.552, "Palma"], "CTA": [15.066, 37.467, "Catania"],
- "PFO": [32.486, 34.718, "Paphos"], "ACE": [-13.606, 28.946, "Lanzarote"], "BCN": [2.078, 41.297, "Barcelona"],
- "LPA": [-15.387, 27.932, "Gran Canaria"], "RAK": [-8.036, 31.607, "Marrakech"], "PRG": [14.260, 50.101, "Prague"],
- "ATH": [23.948, 37.936, "Athens"], "INN": [11.344, 47.260, "Innsbruck"], "SZG": [13.004, 47.793, "Salzburg"],
- "BUD": [19.261, 47.437, "Budapest"], "KTW": [19.080, 50.474, "Katowice"], "EVN": [44.400, 40.147, "Yerevan"],
- "SKP": [21.621, 41.962, "Skopje"], "VAR": [27.825, 43.232, "Varna"], "WAW": [20.967, 52.166, "Warsaw Chopin"],
- "OTP": [26.102, 44.571, "Bucharest"], "GDN": [18.466, 54.378, "Gdańsk"], "BEG": [20.309, 44.818, "Belgrade"],
- "CLJ": [23.686, 46.785, "Cluj-Napoca"], "WRO": [16.886, 51.103, "Wrocław"], "IAS": [27.621, 47.179, "Iași"],
- "DEB": [21.615, 47.489, "Debrecen"], "HRG": [33.799, 27.178, "Hurghada"], "SID": [-22.949, 16.741, "Sal"],
- "NDR": [-3.028, 34.989, "Nador"], "OUD": [-1.924, 34.787, "Oujda"], "SAW": [29.309, 40.899, "Istanbul Sabiha"]
+ "EIN": [
+  5.392,
+  51.458,
+  "Eindhoven"
+ ],
+ "NRN": [
+  6.15,
+  51.599,
+  "Weeze"
+ ],
+ "MST": [
+  5.769,
+  50.916,
+  "Maastricht"
+ ],
+ "CRL": [
+  4.466,
+  50.464,
+  "Charleroi"
+ ],
+ "CGN": [
+  7.12,
+  50.879,
+  "Cologne/Bonn"
+ ],
+ "FMO": [
+  7.683,
+  52.134,
+  "Münster/Osnabrück"
+ ],
+ "AMS": [
+  4.762,
+  52.31,
+  "Amsterdam Schiphol"
+ ],
+ "BGY": [
+  9.704,
+  45.669,
+  "Milan Bergamo"
+ ],
+ "FCO": [
+  12.251,
+  41.8,
+  "Rome"
+ ],
+ "LIS": [
+  -9.134,
+  38.774,
+  "Lisbon"
+ ],
+ "MAD": [
+  -3.567,
+  40.472,
+  "Madrid"
+ ],
+ "PSA": [
+  10.392,
+  43.684,
+  "Pisa"
+ ],
+ "VLC": [
+  -0.482,
+  39.489,
+  "Valencia"
+ ],
+ "VNO": [
+  25.288,
+  54.634,
+  "Vilnius"
+ ],
+ "AGP": [
+  -4.499,
+  36.675,
+  "Málaga"
+ ],
+ "ALC": [
+  -0.558,
+  38.282,
+  "Alicante"
+ ],
+ "FAO": [
+  -7.966,
+  37.014,
+  "Faro"
+ ],
+ "OPO": [
+  -8.681,
+  41.248,
+  "Porto"
+ ],
+ "TFS": [
+  -16.573,
+  28.044,
+  "Tenerife South"
+ ],
+ "GRO": [
+  2.761,
+  41.901,
+  "Girona"
+ ],
+ "STN": [
+  0.235,
+  51.885,
+  "London Stansted"
+ ],
+ "KRK": [
+  19.785,
+  50.078,
+  "Kraków"
+ ],
+ "SOF": [
+  23.411,
+  42.695,
+  "Sofia"
+ ],
+ "SVQ": [
+  -5.893,
+  37.418,
+  "Seville"
+ ],
+ "TIA": [
+  19.721,
+  41.415,
+  "Tirana"
+ ],
+ "WMI": [
+  20.652,
+  52.451,
+  "Warsaw Modlin"
+ ],
+ "VIE": [
+  16.57,
+  48.11,
+  "Vienna"
+ ],
+ "BLQ": [
+  11.288,
+  44.535,
+  "Bologna"
+ ],
+ "TSF": [
+  12.195,
+  45.648,
+  "Treviso"
+ ],
+ "BDS": [
+  17.948,
+  40.658,
+  "Brindisi"
+ ],
+ "ZAG": [
+  16.069,
+  45.743,
+  "Zagreb"
+ ],
+ "BTS": [
+  17.213,
+  48.17,
+  "Bratislava"
+ ],
+ "PMI": [
+  2.739,
+  39.552,
+  "Palma"
+ ],
+ "CTA": [
+  15.066,
+  37.467,
+  "Catania"
+ ],
+ "PFO": [
+  32.486,
+  34.718,
+  "Paphos"
+ ],
+ "ACE": [
+  -13.606,
+  28.946,
+  "Lanzarote"
+ ],
+ "BCN": [
+  2.078,
+  41.297,
+  "Barcelona"
+ ],
+ "LPA": [
+  -15.387,
+  27.932,
+  "Gran Canaria"
+ ],
+ "RAK": [
+  -8.036,
+  31.607,
+  "Marrakech"
+ ],
+ "PRG": [
+  14.26,
+  50.101,
+  "Prague"
+ ],
+ "ATH": [
+  23.948,
+  37.936,
+  "Athens"
+ ],
+ "INN": [
+  11.344,
+  47.26,
+  "Innsbruck"
+ ],
+ "SZG": [
+  13.004,
+  47.793,
+  "Salzburg"
+ ],
+ "BUD": [
+  19.261,
+  47.437,
+  "Budapest"
+ ],
+ "KTW": [
+  19.08,
+  50.474,
+  "Katowice"
+ ],
+ "EVN": [
+  44.4,
+  40.147,
+  "Yerevan"
+ ],
+ "SKP": [
+  21.621,
+  41.962,
+  "Skopje"
+ ],
+ "VAR": [
+  27.825,
+  43.232,
+  "Varna"
+ ],
+ "WAW": [
+  20.967,
+  52.166,
+  "Warsaw Chopin"
+ ],
+ "OTP": [
+  26.102,
+  44.571,
+  "Bucharest"
+ ],
+ "GDN": [
+  18.466,
+  54.378,
+  "Gdańsk"
+ ],
+ "BEG": [
+  20.309,
+  44.818,
+  "Belgrade"
+ ],
+ "CLJ": [
+  23.686,
+  46.785,
+  "Cluj-Napoca"
+ ],
+ "WRO": [
+  16.886,
+  51.103,
+  "Wrocław"
+ ],
+ "IAS": [
+  27.621,
+  47.179,
+  "Iași"
+ ],
+ "DEB": [
+  21.615,
+  47.489,
+  "Debrecen"
+ ],
+ "HRG": [
+  33.799,
+  27.178,
+  "Hurghada"
+ ],
+ "SID": [
+  -22.949,
+  16.741,
+  "Sal"
+ ],
+ "NDR": [
+  -3.028,
+  34.989,
+  "Nador"
+ ],
+ "OUD": [
+  -1.924,
+  34.787,
+  "Oujda"
+ ],
+ "SAW": [
+  29.309,
+  40.899,
+  "Istanbul Sabiha"
+ ],
+ "ADB": [
+  27.157,
+  38.292,
+  "Izmir"
+ ],
+ "AHU": [
+  -3.839,
+  35.177,
+  "Al Hoceima"
+ ],
+ "AYT": [
+  30.8,
+  36.899,
+  "Antalya"
+ ],
+ "BIO": [
+  -2.911,
+  43.301,
+  "Bilbao"
+ ],
+ "CPH": [
+  12.656,
+  55.618,
+  "Copenhagen"
+ ],
+ "HER": [
+  25.18,
+  35.34,
+  "Heraklion"
+ ],
+ "IBZ": [
+  1.373,
+  38.873,
+  "Ibiza"
+ ],
+ "KGS": [
+  27.092,
+  36.794,
+  "Kos"
+ ],
+ "MAN": [
+  -2.275,
+  53.354,
+  "Manchester"
+ ],
+ "MLA": [
+  14.477,
+  35.857,
+  "Malta"
+ ],
+ "NAP": [
+  14.291,
+  40.886,
+  "Naples"
+ ],
+ "NCE": [
+  7.216,
+  43.658,
+  "Nice"
+ ],
+ "OLB": [
+  9.518,
+  40.899,
+  "Olbia"
+ ],
+ "REU": [
+  1.167,
+  41.147,
+  "Reus"
+ ],
+ "RHO": [
+  28.086,
+  36.405,
+  "Rhodes"
+ ],
+ "SKG": [
+  22.971,
+  40.52,
+  "Thessaloniki"
+ ],
+ "ZAD": [
+  15.347,
+  44.108,
+  "Zadar"
+ ],
+ "ZTH": [
+  20.884,
+  37.751,
+  "Zakynthos"
+ ]
 }

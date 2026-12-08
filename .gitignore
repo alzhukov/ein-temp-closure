@@ -1,3 +1,4 @@
 # Raw collection files stay local: only aggregated data is published.
 data/raw_jan/
 data/raw_replacement/
+data/raw_capacity/
