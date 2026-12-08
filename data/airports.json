@@ -1,398 +1,477 @@
 {
- "_note": "Airport reference points [lon, lat, city], rounded to 0.001 deg. Origin/replacement airports first, then EIN destinations.",
+ "_note": "Airport reference points [lon, lat, city, country], rounded to 0.001 deg.",
  "EIN": [
   5.392,
   51.458,
-  "Eindhoven"
+  "Eindhoven",
+  "The Netherlands"
  ],
  "NRN": [
   6.15,
   51.599,
-  "Weeze"
+  "Weeze",
+  "Germany"
  ],
  "MST": [
   5.769,
   50.916,
-  "Maastricht"
+  "Maastricht",
+  "The Netherlands"
  ],
  "CRL": [
   4.466,
   50.464,
-  "Charleroi"
+  "Charleroi",
+  "Belgium"
  ],
  "CGN": [
   7.12,
   50.879,
-  "Cologne/Bonn"
+  "Cologne/Bonn",
+  "Germany"
  ],
  "FMO": [
   7.683,
   52.134,
-  "Münster/Osnabrück"
+  "Münster/Osnabrück",
+  "Germany"
  ],
  "AMS": [
   4.762,
   52.31,
-  "Amsterdam Schiphol"
+  "Amsterdam Schiphol",
+  "The Netherlands"
  ],
  "BGY": [
   9.704,
   45.669,
-  "Milan Bergamo"
+  "Milan Bergamo",
+  "Italy"
  ],
  "FCO": [
   12.251,
   41.8,
-  "Rome"
+  "Rome",
+  "Italy"
  ],
  "LIS": [
   -9.134,
   38.774,
-  "Lisbon"
+  "Lisbon",
+  "Portugal"
  ],
  "MAD": [
   -3.567,
   40.472,
-  "Madrid"
+  "Madrid",
+  "Spain"
  ],
  "PSA": [
   10.392,
   43.684,
-  "Pisa"
+  "Pisa",
+  "Italy"
  ],
  "VLC": [
   -0.482,
   39.489,
-  "Valencia"
+  "Valencia",
+  "Spain"
  ],
  "VNO": [
   25.288,
   54.634,
-  "Vilnius"
+  "Vilnius",
+  "Lithuania"
  ],
  "AGP": [
   -4.499,
   36.675,
-  "Málaga"
+  "Málaga",
+  "Spain"
  ],
  "ALC": [
   -0.558,
   38.282,
-  "Alicante"
+  "Alicante",
+  "Spain"
  ],
  "FAO": [
   -7.966,
   37.014,
-  "Faro"
+  "Faro",
+  "Portugal"
  ],
  "OPO": [
   -8.681,
   41.248,
-  "Porto"
+  "Porto",
+  "Portugal"
  ],
  "TFS": [
   -16.573,
   28.044,
-  "Tenerife South"
+  "Tenerife South",
+  "Spain"
  ],
  "GRO": [
   2.761,
   41.901,
-  "Girona"
+  "Girona",
+  "Spain"
  ],
  "STN": [
   0.235,
   51.885,
-  "London Stansted"
+  "London Stansted",
+  "United Kingdom"
  ],
  "KRK": [
   19.785,
   50.078,
-  "Kraków"
+  "Kraków",
+  "Poland"
  ],
  "SOF": [
   23.411,
   42.695,
-  "Sofia"
+  "Sofia",
+  "Bulgaria"
  ],
  "SVQ": [
   -5.893,
   37.418,
-  "Seville"
+  "Seville",
+  "Spain"
  ],
  "TIA": [
   19.721,
   41.415,
-  "Tirana"
+  "Tirana",
+  "Albania"
  ],
  "WMI": [
   20.652,
   52.451,
-  "Warsaw Modlin"
+  "Warsaw Modlin",
+  "Poland"
  ],
  "VIE": [
   16.57,
   48.11,
-  "Vienna"
+  "Vienna",
+  "Austria"
  ],
  "BLQ": [
   11.288,
   44.535,
-  "Bologna"
+  "Bologna",
+  "Italy"
  ],
  "TSF": [
   12.195,
   45.648,
-  "Treviso"
+  "Treviso",
+  "Italy"
  ],
  "BDS": [
   17.948,
   40.658,
-  "Brindisi"
+  "Brindisi",
+  "Italy"
  ],
  "ZAG": [
   16.069,
   45.743,
-  "Zagreb"
+  "Zagreb",
+  "Croatia"
  ],
  "BTS": [
   17.213,
   48.17,
-  "Bratislava"
+  "Bratislava",
+  "Slovakia"
  ],
  "PMI": [
   2.739,
   39.552,
-  "Palma"
+  "Palma",
+  "Spain"
  ],
  "CTA": [
   15.066,
   37.467,
-  "Catania"
+  "Catania",
+  "Italy"
  ],
  "PFO": [
   32.486,
   34.718,
-  "Paphos"
+  "Paphos",
+  "Cyprus"
  ],
  "ACE": [
   -13.606,
   28.946,
-  "Lanzarote"
+  "Lanzarote",
+  "Spain"
  ],
  "BCN": [
   2.078,
   41.297,
-  "Barcelona"
+  "Barcelona",
+  "Spain"
  ],
  "LPA": [
   -15.387,
   27.932,
-  "Gran Canaria"
+  "Gran Canaria",
+  "Spain"
  ],
  "RAK": [
   -8.036,
   31.607,
-  "Marrakech"
+  "Marrakech",
+  "Morocco"
  ],
  "PRG": [
   14.26,
   50.101,
-  "Prague"
+  "Prague",
+  "Czechia"
  ],
  "ATH": [
   23.948,
   37.936,
-  "Athens"
+  "Athens",
+  "Greece"
  ],
  "INN": [
   11.344,
   47.26,
-  "Innsbruck"
+  "Innsbruck",
+  "Austria"
  ],
  "SZG": [
   13.004,
   47.793,
-  "Salzburg"
+  "Salzburg",
+  "Austria"
  ],
  "BUD": [
   19.261,
   47.437,
-  "Budapest"
+  "Budapest",
+  "Hungary"
  ],
  "KTW": [
   19.08,
   50.474,
-  "Katowice"
+  "Katowice",
+  "Poland"
  ],
  "EVN": [
   44.4,
   40.147,
-  "Yerevan"
+  "Yerevan",
+  "Armenia"
  ],
  "SKP": [
   21.621,
   41.962,
-  "Skopje"
+  "Skopje",
+  "North Macedonia"
  ],
  "VAR": [
   27.825,
   43.232,
-  "Varna"
+  "Varna",
+  "Bulgaria"
  ],
  "WAW": [
   20.967,
   52.166,
-  "Warsaw Chopin"
+  "Warsaw Chopin",
+  "Poland"
  ],
  "OTP": [
   26.102,
   44.571,
-  "Bucharest"
+  "Bucharest",
+  "Romania"
  ],
  "GDN": [
   18.466,
   54.378,
-  "Gdańsk"
+  "Gdańsk",
+  "Poland"
  ],
  "BEG": [
   20.309,
   44.818,
-  "Belgrade"
+  "Belgrade",
+  "Serbia"
  ],
  "CLJ": [
   23.686,
   46.785,
-  "Cluj-Napoca"
+  "Cluj-Napoca",
+  "Romania"
  ],
  "WRO": [
   16.886,
   51.103,
-  "Wrocław"
+  "Wrocław",
+  "Poland"
  ],
  "IAS": [
   27.621,
   47.179,
-  "Iași"
+  "Iași",
+  "Romania"
  ],
  "DEB": [
   21.615,
   47.489,
-  "Debrecen"
+  "Debrecen",
+  "Hungary"
  ],
  "HRG": [
   33.799,
   27.178,
-  "Hurghada"
+  "Hurghada",
+  "Egypt"
  ],
  "SID": [
   -22.949,
   16.741,
-  "Sal"
+  "Sal",
+  "Cape Verde"
  ],
  "NDR": [
   -3.028,
   34.989,
-  "Nador"
+  "Nador",
+  "Morocco"
  ],
  "OUD": [
   -1.924,
   34.787,
-  "Oujda"
+  "Oujda",
+  "Morocco"
  ],
  "SAW": [
   29.309,
   40.899,
-  "Istanbul Sabiha"
+  "Istanbul Sabiha",
+  "Türkiye"
  ],
  "ADB": [
   27.157,
   38.292,
-  "Izmir"
+  "Izmir",
+  "Türkiye"
  ],
  "AHU": [
   -3.839,
   35.177,
-  "Al Hoceima"
+  "Al Hoceima",
+  "Morocco"
  ],
  "AYT": [
   30.8,
   36.899,
-  "Antalya"
+  "Antalya",
+  "Türkiye"
  ],
  "BIO": [
   -2.911,
   43.301,
-  "Bilbao"
+  "Bilbao",
+  "Spain"
  ],
  "CPH": [
   12.656,
   55.618,
-  "Copenhagen"
+  "Copenhagen",
+  "Denmark"
  ],
  "HER": [
   25.18,
   35.34,
-  "Heraklion"
+  "Heraklion",
+  "Greece"
  ],
  "IBZ": [
   1.373,
   38.873,
-  "Ibiza"
+  "Ibiza",
+  "Spain"
  ],
  "KGS": [
   27.092,
   36.794,
-  "Kos"
+  "Kos",
+  "Greece"
  ],
  "MAN": [
   -2.275,
   53.354,
-  "Manchester"
+  "Manchester",
+  "United Kingdom"
  ],
  "MLA": [
   14.477,
   35.857,
+  "Malta",
   "Malta"
  ],
  "NAP": [
   14.291,
   40.886,
-  "Naples"
+  "Naples",
+  "Italy"
  ],
  "NCE": [
   7.216,
   43.658,
-  "Nice"
+  "Nice",
+  "France"
  ],
  "OLB": [
   9.518,
   40.899,
-  "Olbia"
+  "Olbia",
+  "Italy"
  ],
  "REU": [
   1.167,
   41.147,
-  "Reus"
+  "Reus",
+  "Spain"
  ],
  "RHO": [
   28.086,
   36.405,
-  "Rhodes"
+  "Rhodes",
+  "Greece"
  ],
  "SKG": [
   22.971,
   40.52,
-  "Thessaloniki"
+  "Thessaloniki",
+  "Greece"
  ],
  "ZAD": [
   15.347,
   44.108,
-  "Zadar"
+  "Zadar",
+  "Croatia"
  ],
  "ZTH": [
   20.884,
   37.751,
-  "Zakynthos"
+  "Zakynthos",
+  "Greece"
  ]
 }
