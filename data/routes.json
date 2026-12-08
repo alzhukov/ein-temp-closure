@@ -11,8 +11,8 @@
   "aug_weekly": 11,
   "season": "both",
   "from": null,
-  "seats_base": 51700.0,
-  "seats_moved": 24700.0,
+  "seats_base": 103500.0,
+  "seats_moved": 49400.0,
   "nearby_existing": []
  },
  {
@@ -27,8 +27,8 @@
   "aug_weekly": 9,
   "season": "both",
   "from": null,
-  "seats_base": 34200.0,
-  "seats_moved": 32300.0,
+  "seats_base": 68400.0,
+  "seats_moved": 64600.0,
   "nearby_existing": []
  },
  {
@@ -43,8 +43,8 @@
   "aug_weekly": 3,
   "season": "both",
   "from": null,
-  "seats_base": 15700.0,
-  "seats_moved": 15300.0,
+  "seats_base": 31500.0,
+  "seats_moved": 30500.0,
   "nearby_existing": []
  },
  {
@@ -59,8 +59,8 @@
   "aug_weekly": 1,
   "season": "both",
   "from": null,
-  "seats_base": 6300.0,
-  "seats_moved": 6100.0,
+  "seats_base": 12700.0,
+  "seats_moved": 12200.0,
   "nearby_existing": []
  },
  {
@@ -75,8 +75,8 @@
   "aug_weekly": 10,
   "season": "both",
   "from": null,
-  "seats_base": 35700.0,
-  "seats_moved": 17100.0,
+  "seats_base": 71300.0,
+  "seats_moved": 34100.0,
   "nearby_existing": []
  },
  {
@@ -91,8 +91,8 @@
   "aug_weekly": 7,
   "season": "both",
   "from": null,
-  "seats_base": 28000.0,
-  "seats_moved": 27600.0,
+  "seats_base": 56100.0,
+  "seats_moved": 55200.0,
   "nearby_existing": []
  },
  {
@@ -107,8 +107,8 @@
   "aug_weekly": 3,
   "season": "both",
   "from": null,
-  "seats_base": 14100.0,
-  "seats_moved": 13800.0,
+  "seats_base": 28200.0,
+  "seats_moved": 27500.0,
   "nearby_existing": []
  },
  {
@@ -123,8 +123,8 @@
   "aug_weekly": 11,
   "season": "both",
   "from": null,
-  "seats_base": 48500.0,
-  "seats_moved": 5400.0,
+  "seats_base": 97000.0,
+  "seats_moved": 10700.0,
   "nearby_existing": [
    "CGN",
    "CRL",
@@ -144,8 +144,8 @@
   "aug_weekly": 9,
   "season": "both",
   "from": null,
-  "seats_base": 45600.0,
-  "seats_moved": 6900.0,
+  "seats_base": 91200.0,
+  "seats_moved": 13700.0,
   "nearby_existing": [
    "CGN",
    "CRL"
@@ -163,8 +163,8 @@
   "aug_weekly": 7,
   "season": "both",
   "from": null,
-  "seats_base": 28000.0,
-  "seats_moved": 6100.0,
+  "seats_base": 56100.0,
+  "seats_moved": 12200.0,
   "nearby_existing": [
    "CGN",
    "CRL"
@@ -182,8 +182,8 @@
   "aug_weekly": 8,
   "season": "both",
   "from": null,
-  "seats_base": 34400.0,
-  "seats_moved": 9200.0,
+  "seats_base": 68700.0,
+  "seats_moved": 18400.0,
   "nearby_existing": [
    "CGN",
    "CRL"
@@ -201,8 +201,8 @@
   "aug_weekly": 2,
   "season": "both",
   "from": null,
-  "seats_base": 9400.0,
-  "seats_moved": 1500.0,
+  "seats_base": 18800.0,
+  "seats_moved": 3000.0,
   "nearby_existing": [
    "CGN",
    "CRL"
@@ -221,8 +221,8 @@
   "aug_weekly": 4,
   "season": "both",
   "from": null,
-  "seats_base": 15600.0,
-  "seats_moved": 2700.0,
+  "seats_base": 31100.0,
+  "seats_moved": 5400.0,
   "nearby_existing": []
  },
  {
@@ -239,8 +239,8 @@
   "aug_weekly": 21,
   "season": "both",
   "from": null,
-  "seats_base": 97100.0,
-  "seats_moved": 57400.0,
+  "seats_base": 194300.0,
+  "seats_moved": 114700.0,
   "nearby_existing": []
  },
  {
@@ -255,8 +255,8 @@
   "aug_weekly": 9,
   "season": "both",
   "from": "from 28 Mar",
-  "seats_base": 42300.0,
-  "seats_moved": 9300.0,
+  "seats_base": 84700.0,
+  "seats_moved": 18500.0,
   "nearby_existing": []
  },
  {
@@ -269,7 +269,7 @@
   "aug_weekly": 0,
   "season": "winter",
   "from": null,
-  "seats_base": 9800.0,
+  "seats_base": 19500.0,
   "seats_moved": 0,
   "nearby_existing": [
    "CGN",
@@ -288,8 +288,8 @@
   "aug_weekly": 2,
   "season": "both",
   "from": null,
-  "seats_base": 9400.0,
-  "seats_moved": 3100.0,
+  "seats_base": 18800.0,
+  "seats_moved": 6200.0,
   "nearby_existing": [
    "CGN",
    "CRL"
@@ -307,8 +307,8 @@
   "aug_weekly": 3,
   "season": "both",
   "from": null,
-  "seats_base": 15700.0,
-  "seats_moved": 3100.0,
+  "seats_base": 31500.0,
+  "seats_moved": 6200.0,
   "nearby_existing": [
    "CGN",
    "CRL"
@@ -324,7 +324,7 @@
   "aug_weekly": 2,
   "season": "both",
   "from": null,
-  "seats_base": 9400.0,
+  "seats_base": 18800.0,
   "seats_moved": 0,
   "nearby_existing": [
    "CRL"
@@ -340,7 +340,7 @@
   "aug_weekly": 2,
   "season": "both",
   "from": null,
-  "seats_base": 11000.0,
+  "seats_base": 22100.0,
   "seats_moved": 0,
   "nearby_existing": [
    "CGN",
@@ -359,8 +359,8 @@
   "aug_weekly": 5,
   "season": "both",
   "from": "from late April",
-  "seats_base": 20300.0,
-  "seats_moved": 4600.0,
+  "seats_base": 40500.0,
+  "seats_moved": 9200.0,
   "nearby_existing": []
  },
  {
@@ -373,7 +373,7 @@
   "aug_weekly": 2,
   "season": "both",
   "from": null,
-  "seats_base": 9400.0,
+  "seats_base": 18800.0,
   "seats_moved": 0,
   "nearby_existing": [
    "CRL"
@@ -389,7 +389,7 @@
   "aug_weekly": 3,
   "season": "both",
   "from": null,
-  "seats_base": 12500.0,
+  "seats_base": 25000.0,
   "seats_moved": 0,
   "nearby_existing": [
    "CRL"
@@ -407,8 +407,8 @@
   "aug_weekly": 3,
   "season": "both",
   "from": null,
-  "seats_base": 12500.0,
-  "seats_moved": 7000.0,
+  "seats_base": 25000.0,
+  "seats_moved": 13900.0,
   "nearby_existing": [
    "CRL"
   ]
@@ -423,7 +423,7 @@
   "aug_weekly": 4,
   "season": "both",
   "from": null,
-  "seats_base": 15600.0,
+  "seats_base": 31100.0,
   "seats_moved": 0,
   "nearby_existing": [
    "CRL"
@@ -441,8 +441,8 @@
   "aug_weekly": 4,
   "season": "both",
   "from": null,
-  "seats_base": 15600.0,
-  "seats_moved": 2300.0,
+  "seats_base": 31100.0,
+  "seats_moved": 4600.0,
   "nearby_existing": [
    "CGN",
    "CRL",
@@ -459,7 +459,7 @@
   "aug_weekly": 3,
   "season": "both",
   "from": null,
-  "seats_base": 12500.0,
+  "seats_base": 25000.0,
   "seats_moved": 0,
   "nearby_existing": [
    "CRL"
@@ -475,7 +475,7 @@
   "aug_weekly": 0,
   "season": "winter",
   "from": null,
-  "seats_base": 3300.0,
+  "seats_base": 6500.0,
   "seats_moved": 0,
   "nearby_existing": [
    "CGN",
@@ -494,8 +494,8 @@
   "aug_weekly": 4,
   "season": "summer",
   "from": null,
-  "seats_base": 12300.0,
-  "seats_moved": 3100.0,
+  "seats_base": 24600.0,
+  "seats_moved": 6200.0,
   "nearby_existing": [
    "CRL"
   ]
@@ -512,8 +512,8 @@
   "aug_weekly": 2,
   "season": "summer",
   "from": null,
-  "seats_base": 6200.0,
-  "seats_moved": 6200.0,
+  "seats_base": 12300.0,
+  "seats_moved": 12300.0,
   "nearby_existing": []
  },
  {
@@ -528,8 +528,8 @@
   "aug_weekly": 3,
   "season": "summer",
   "from": "from June",
-  "seats_base": 9200.0,
-  "seats_moved": 3500.0,
+  "seats_base": 18500.0,
+  "seats_moved": 7000.0,
   "nearby_existing": []
  },
  {
@@ -542,7 +542,7 @@
   "aug_weekly": 2,
   "season": "summer",
   "from": null,
-  "seats_base": 6200.0,
+  "seats_base": 12300.0,
   "seats_moved": 0,
   "nearby_existing": [
    "CRL"
@@ -560,8 +560,8 @@
   "aug_weekly": 6,
   "season": "summer",
   "from": null,
-  "seats_base": 18500.0,
-  "seats_moved": 6200.0,
+  "seats_base": 36900.0,
+  "seats_moved": 12300.0,
   "nearby_existing": [
    "CRL"
   ]
@@ -578,8 +578,8 @@
   "aug_weekly": 2,
   "season": "summer",
   "from": null,
-  "seats_base": 6200.0,
-  "seats_moved": 6200.0,
+  "seats_base": 12300.0,
+  "seats_moved": 12300.0,
   "nearby_existing": [
    "CRL"
   ]
@@ -596,8 +596,8 @@
   "aug_weekly": 2,
   "season": "summer",
   "from": null,
-  "seats_base": 6200.0,
-  "seats_moved": 1900.0,
+  "seats_base": 12300.0,
+  "seats_moved": 3800.0,
   "nearby_existing": [
    "CGN",
    "CRL",
@@ -616,8 +616,8 @@
   "aug_weekly": 3,
   "season": "both",
   "from": null,
-  "seats_base": 15100.0,
-  "seats_moved": 4800.0,
+  "seats_base": 30200.0,
+  "seats_moved": 9700.0,
   "nearby_existing": []
  },
  {
@@ -633,8 +633,8 @@
   "aug_weekly": 12,
   "season": "both",
   "from": null,
-  "seats_base": 57000.0,
-  "seats_moved": 47500.0,
+  "seats_base": 113900.0,
+  "seats_moved": 95000.0,
   "nearby_existing": []
  },
  {
@@ -650,8 +650,8 @@
   "aug_weekly": 11,
   "season": "both",
   "from": null,
-  "seats_base": 53700.0,
-  "seats_moved": 52300.0,
+  "seats_base": 107300.0,
+  "seats_moved": 104700.0,
   "nearby_existing": []
  },
  {
@@ -666,8 +666,8 @@
   "aug_weekly": 12,
   "season": "both",
   "from": null,
-  "seats_base": 46500.0,
-  "seats_moved": 27900.0,
+  "seats_base": 93000.0,
+  "seats_moved": 55700.0,
   "nearby_existing": []
  },
  {
@@ -683,8 +683,8 @@
   "aug_weekly": 10,
   "season": "both",
   "from": null,
-  "seats_base": 39900.0,
-  "seats_moved": 36000.0,
+  "seats_base": 79800.0,
+  "seats_moved": 72000.0,
   "nearby_existing": []
  },
  {
@@ -699,8 +699,8 @@
   "aug_weekly": 7,
   "season": "both",
   "from": null,
-  "seats_base": 26500.0,
-  "seats_moved": 19700.0,
+  "seats_base": 53100.0,
+  "seats_moved": 39300.0,
   "nearby_existing": []
  },
  {
@@ -716,8 +716,8 @@
   "aug_weekly": 2,
   "season": "both",
   "from": null,
-  "seats_base": 15300.0,
-  "seats_moved": 13000.0,
+  "seats_base": 30600.0,
+  "seats_moved": 26100.0,
   "nearby_existing": []
  },
  {
@@ -732,8 +732,8 @@
   "aug_weekly": 9,
   "season": "summer",
   "from": null,
-  "seats_base": 29700.0,
-  "seats_moved": 16400.0,
+  "seats_base": 59300.0,
+  "seats_moved": 32900.0,
   "nearby_existing": []
  },
  {
@@ -748,8 +748,8 @@
   "aug_weekly": 3,
   "season": "both",
   "from": null,
-  "seats_base": 16800.0,
-  "seats_moved": 18000.0,
+  "seats_base": 33700.0,
+  "seats_moved": 35900.0,
   "nearby_existing": []
  },
  {
@@ -765,8 +765,8 @@
   "aug_weekly": 3,
   "season": "both",
   "from": null,
-  "seats_base": 13400.0,
-  "seats_moved": 22800.0,
+  "seats_base": 26700.0,
+  "seats_moved": 45600.0,
   "nearby_existing": []
  },
  {
@@ -782,8 +782,8 @@
   "aug_weekly": 2,
   "season": "both",
   "from": null,
-  "seats_base": 15300.0,
-  "seats_moved": 13000.0,
+  "seats_base": 30600.0,
+  "seats_moved": 26100.0,
   "nearby_existing": []
  },
  {
@@ -799,8 +799,8 @@
   "aug_weekly": 10,
   "season": "both",
   "from": null,
-  "seats_base": 36400.0,
-  "seats_moved": 39300.0,
+  "seats_base": 72900.0,
+  "seats_moved": 78600.0,
   "nearby_existing": []
  },
  {
@@ -813,7 +813,7 @@
   "aug_weekly": 5,
   "season": "both",
   "from": null,
-  "seats_base": 23400.0,
+  "seats_base": 46900.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -827,7 +827,7 @@
   "aug_weekly": 4,
   "season": "both",
   "from": null,
-  "seats_base": 18400.0,
+  "seats_base": 36800.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -841,7 +841,7 @@
   "aug_weekly": 4,
   "season": "summer",
   "from": null,
-  "seats_base": 13200.0,
+  "seats_base": 26400.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -855,7 +855,7 @@
   "aug_weekly": 0,
   "season": "winter",
   "from": null,
-  "seats_base": 19200.0,
+  "seats_base": 38300.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -869,7 +869,7 @@
   "aug_weekly": 0,
   "season": "winter",
   "from": null,
-  "seats_base": 8700.0,
+  "seats_base": 17400.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -886,8 +886,8 @@
   "aug_weekly": 8,
   "season": "summer",
   "from": null,
-  "seats_base": 26400.0,
-  "seats_moved": 26400.0,
+  "seats_base": 52700.0,
+  "seats_moved": 52900.0,
   "nearby_existing": []
  },
  {
@@ -903,8 +903,8 @@
   "aug_weekly": 5,
   "season": "summer",
   "from": null,
-  "seats_base": 16500.0,
-  "seats_moved": 16500.0,
+  "seats_base": 33000.0,
+  "seats_moved": 33000.0,
   "nearby_existing": []
  },
  {
@@ -919,8 +919,8 @@
   "aug_weekly": 4,
   "season": "summer",
   "from": null,
-  "seats_base": 13200.0,
-  "seats_moved": 9100.0,
+  "seats_base": 26400.0,
+  "seats_moved": 18100.0,
   "nearby_existing": []
  },
  {
@@ -936,8 +936,8 @@
   "aug_weekly": 4,
   "season": "summer",
   "from": null,
-  "seats_base": 13200.0,
-  "seats_moved": 11500.0,
+  "seats_base": 26400.0,
+  "seats_moved": 23000.0,
   "nearby_existing": []
  },
  {
@@ -950,7 +950,7 @@
   "aug_weekly": 4,
   "season": "summer",
   "from": null,
-  "seats_base": 13200.0,
+  "seats_base": 26400.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -967,8 +967,8 @@
   "aug_weekly": 8,
   "season": "summer",
   "from": null,
-  "seats_base": 26400.0,
-  "seats_moved": 26800.0,
+  "seats_base": 52700.0,
+  "seats_moved": 53600.0,
   "nearby_existing": []
  },
  {
@@ -981,7 +981,7 @@
   "aug_weekly": 4,
   "season": "summer",
   "from": null,
-  "seats_base": 13200.0,
+  "seats_base": 26400.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -995,7 +995,7 @@
   "aug_weekly": 3,
   "season": "summer",
   "from": null,
-  "seats_base": 9900.0,
+  "seats_base": 19800.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -1011,8 +1011,8 @@
   "aug_weekly": 3,
   "season": "summer",
   "from": null,
-  "seats_base": 9900.0,
-  "seats_moved": 6600.0,
+  "seats_base": 19800.0,
+  "seats_moved": 13200.0,
   "nearby_existing": []
  },
  {
@@ -1027,8 +1027,8 @@
   "aug_weekly": 13,
   "season": "both",
   "from": null,
-  "seats_base": 71800.0,
-  "seats_moved": 35100.0,
+  "seats_base": 143600.0,
+  "seats_moved": 70200.0,
   "nearby_existing": []
  },
  {
@@ -1043,8 +1043,8 @@
   "aug_weekly": 3,
   "season": "both",
   "from": null,
-  "seats_base": 17000.0,
-  "seats_moved": 16600.0,
+  "seats_base": 34000.0,
+  "seats_moved": 33200.0,
   "nearby_existing": []
  },
  {
@@ -1059,8 +1059,8 @@
   "aug_weekly": 7,
   "season": "both",
   "from": null,
-  "seats_base": 35800.0,
-  "seats_moved": 3600.0,
+  "seats_base": 71600.0,
+  "seats_moved": 7200.0,
   "nearby_existing": []
  },
  {
@@ -1075,8 +1075,8 @@
   "aug_weekly": 3,
   "season": "both",
   "from": "from 28 Mar",
-  "seats_base": 17000.0,
-  "seats_moved": 7400.0,
+  "seats_base": 34000.0,
+  "seats_moved": 14900.0,
   "nearby_existing": []
  },
  {
@@ -1091,8 +1091,8 @@
   "aug_weekly": 7,
   "season": "both",
   "from": "from 28 Mar",
-  "seats_base": 39700.0,
-  "seats_moved": 11200.0,
+  "seats_base": 79400.0,
+  "seats_moved": 22300.0,
   "nearby_existing": []
  },
  {
@@ -1107,8 +1107,8 @@
   "aug_weekly": 3,
   "season": "both",
   "from": "from 28 Mar",
-  "seats_base": 17000.0,
-  "seats_moved": 7400.0,
+  "seats_base": 34000.0,
+  "seats_moved": 14900.0,
   "nearby_existing": []
  },
  {
@@ -1123,8 +1123,8 @@
   "aug_weekly": 7,
   "season": "both",
   "from": "from 28 Mar",
-  "seats_base": 39700.0,
-  "seats_moved": 14900.0,
+  "seats_base": 79400.0,
+  "seats_moved": 29800.0,
   "nearby_existing": []
  },
  {
@@ -1137,7 +1137,7 @@
   "aug_weekly": 4,
   "season": "both",
   "from": null,
-  "seats_base": 20700.0,
+  "seats_base": 41500.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -1151,7 +1151,7 @@
   "aug_weekly": 9,
   "season": "both",
   "from": null,
-  "seats_base": 51100.0,
+  "seats_base": 102100.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -1165,7 +1165,7 @@
   "aug_weekly": 7,
   "season": "both",
   "from": null,
-  "seats_base": 31900.0,
+  "seats_base": 63700.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -1179,7 +1179,7 @@
   "aug_weekly": 2,
   "season": "both",
   "from": null,
-  "seats_base": 13300.0,
+  "seats_base": 26600.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -1193,7 +1193,7 @@
   "aug_weekly": 7,
   "season": "both",
   "from": null,
-  "seats_base": 35800.0,
+  "seats_base": 71600.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -1207,7 +1207,7 @@
   "aug_weekly": 4,
   "season": "both",
   "from": null,
-  "seats_base": 24700.0,
+  "seats_base": 49300.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -1221,7 +1221,7 @@
   "aug_weekly": 4,
   "season": "both",
   "from": null,
-  "seats_base": 24700.0,
+  "seats_base": 49300.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -1235,7 +1235,7 @@
   "aug_weekly": 4,
   "season": "both",
   "from": null,
-  "seats_base": 22700.0,
+  "seats_base": 45400.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -1249,7 +1249,7 @@
   "aug_weekly": 3,
   "season": "both",
   "from": null,
-  "seats_base": 17000.0,
+  "seats_base": 34000.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -1263,7 +1263,7 @@
   "aug_weekly": 2,
   "season": "both",
   "from": null,
-  "seats_base": 11300.0,
+  "seats_base": 22700.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
@@ -1279,8 +1279,8 @@
   "aug_weekly": 3,
   "season": "both",
   "from": null,
-  "seats_base": 10700.0,
-  "seats_moved": 10600.0,
+  "seats_base": 21500.0,
+  "seats_moved": 21300.0,
   "nearby_existing": []
  },
  {
@@ -1295,8 +1295,8 @@
   "aug_weekly": 2,
   "season": "both",
   "from": null,
-  "seats_base": 9300.0,
-  "seats_moved": 9100.0,
+  "seats_base": 18600.0,
+  "seats_moved": 18100.0,
   "nearby_existing": []
  },
  {
@@ -1311,8 +1311,8 @@
   "aug_weekly": 0,
   "season": "winter",
   "from": null,
-  "seats_base": 3200.0,
-  "seats_moved": 3000.0,
+  "seats_base": 6400.0,
+  "seats_moved": 5900.0,
   "nearby_existing": []
  },
  {
@@ -1327,8 +1327,8 @@
   "aug_weekly": 0,
   "season": "winter",
   "from": null,
-  "seats_base": 3200.0,
-  "seats_moved": 3000.0,
+  "seats_base": 6400.0,
+  "seats_moved": 5900.0,
   "nearby_existing": []
  },
  {
@@ -1343,8 +1343,8 @@
   "aug_weekly": 3,
   "season": "both",
   "from": null,
-  "seats_base": 12300.0,
-  "seats_moved": 9900.0,
+  "seats_base": 24700.0,
+  "seats_moved": 19700.0,
   "nearby_existing": []
  },
  {
@@ -1359,8 +1359,8 @@
   "aug_weekly": 2,
   "season": "both",
   "from": null,
-  "seats_base": 7700.0,
-  "seats_moved": 9100.0,
+  "seats_base": 15400.0,
+  "seats_moved": 18100.0,
   "nearby_existing": []
  },
  {
@@ -1375,8 +1375,8 @@
   "aug_weekly": 3,
   "season": "summer",
   "from": "from late April",
-  "seats_base": 9100.0,
-  "seats_moved": 6800.0,
+  "seats_base": 18300.0,
+  "seats_moved": 13600.0,
   "nearby_existing": []
  },
  {
@@ -1391,8 +1391,8 @@
   "aug_weekly": 2,
   "season": "summer",
   "from": "from late April",
-  "seats_base": 6100.0,
-  "seats_moved": 4500.0,
+  "seats_base": 12200.0,
+  "seats_moved": 9100.0,
   "nearby_existing": []
  },
  {
@@ -1407,8 +1407,8 @@
   "aug_weekly": 2,
   "season": "summer",
   "from": "from late April",
-  "seats_base": 6100.0,
-  "seats_moved": 4500.0,
+  "seats_base": 12200.0,
+  "seats_moved": 9100.0,
   "nearby_existing": []
  },
  {
@@ -1423,8 +1423,8 @@
   "aug_weekly": 2,
   "season": "summer",
   "from": "from late April",
-  "seats_base": 6100.0,
-  "seats_moved": 4500.0,
+  "seats_base": 12200.0,
+  "seats_moved": 9100.0,
   "nearby_existing": []
  },
  {
@@ -1439,8 +1439,8 @@
   "aug_weekly": 2,
   "season": "summer",
   "from": "from late April",
-  "seats_base": 6100.0,
-  "seats_moved": 4500.0,
+  "seats_base": 12200.0,
+  "seats_moved": 9100.0,
   "nearby_existing": []
  },
  {
@@ -1453,36 +1453,40 @@
   "aug_weekly": 4,
   "season": "both",
   "from": null,
-  "seats_base": 26300.0,
+  "seats_base": 52700.0,
   "seats_moved": 0,
   "nearby_existing": []
  },
  {
   "airline": "SunExpress",
   "dest": "AYT",
-  "cat": "4",
-  "via": [],
-  "label": "No replacement",
+  "cat": "2",
+  "via": [
+   "NRN"
+  ],
+  "label": "New route nearby that also flies after reopening",
   "jan_weekly": 0,
   "aug_weekly": 2,
   "season": "summer",
   "from": null,
-  "seats_base": 6100.0,
-  "seats_moved": 0,
+  "seats_base": 12200.0,
+  "seats_moved": 0.0,
   "nearby_existing": []
  },
  {
   "airline": "SunExpress",
   "dest": "ADB",
-  "cat": "4",
-  "via": [],
-  "label": "No replacement",
+  "cat": "2",
+  "via": [
+   "NRN"
+  ],
+  "label": "New route nearby that also flies after reopening",
   "jan_weekly": 0,
   "aug_weekly": 2,
   "season": "summer",
   "from": null,
-  "seats_base": 6100.0,
-  "seats_moved": 0,
+  "seats_base": 12200.0,
+  "seats_moved": 0.0,
   "nearby_existing": []
  }
 ]

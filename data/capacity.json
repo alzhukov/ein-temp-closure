@@ -4,23 +4,25 @@
   "2027-02-01",
   "2027-07-18"
  ],
+ "direction": "both ways: departures and arrivals",
  "baseline": {
-  "flights": 9430,
-  "seats": 1928000,
-  "seats_winter": 527000,
-  "seats_summer": 1402000
+  "flights": 18870,
+  "seats": 3856000,
+  "seats_winter": 1053000,
+  "seats_summer": 2803000
  },
  "moved": {
-  "seats": 856000,
-  "new": 723000,
-  "extra": 133000,
-  "flights": 4250,
+  "seats": 1711000,
+  "new": 1445000,
+  "extra": 266000,
+  "flights": 8510,
+  "not_counted": 54000,
   "by_airport": {
-   "NRN": 548000,
-   "MST": 282000,
-   "CRL": 18000,
-   "FMO": 5000,
-   "CGN": 3000
+   "NRN": 1095000,
+   "MST": 565000,
+   "CRL": 36000,
+   "FMO": 9000,
+   "CGN": 6000
   }
  },
  "cbs_2026_same_dates": {
@@ -33,47 +35,51 @@
   {
    "airline": "Ryanair",
    "seats_per_flight": 191,
-   "base": 728000,
-   "new": 149000,
-   "extra": 133000,
+   "base": 1456000,
+   "new": 298000,
+   "extra": 266000,
+   "not_counted": 0,
    "new_by_airport": {
     "MST": 0,
-    "NRN": 149000,
+    "NRN": 298000,
     "CRL": 0
    }
   },
   {
    "airline": "Transavia",
    "seats_per_flight": 205,
-   "base": 590000,
-   "new": 408000,
+   "base": 1180000,
+   "new": 815000,
    "extra": 0,
+   "not_counted": 0,
    "new_by_airport": {
-    "MST": 133000,
-    "NRN": 275000,
+    "MST": 266000,
+    "NRN": 549000,
     "CRL": 0
    }
   },
   {
    "airline": "Wizz Air",
    "seats_per_flight": 231,
-   "base": 491000,
-   "new": 96000,
+   "base": 983000,
+   "new": 193000,
    "extra": 0,
+   "not_counted": 0,
    "new_by_airport": {
-    "MST": 80000,
+    "MST": 159000,
     "NRN": 0,
-    "CRL": 17000
+    "CRL": 33000
    }
   },
   {
    "airline": "TUI fly",
    "seats_per_flight": 189,
-   "base": 80000,
-   "new": 70000,
+   "base": 160000,
+   "new": 139000,
    "extra": 0,
+   "not_counted": 0,
    "new_by_airport": {
-    "MST": 70000,
+    "MST": 139000,
     "NRN": 0,
     "CRL": 0
    }
@@ -81,9 +87,10 @@
   {
    "airline": "Pegasus",
    "seats_per_flight": 212,
-   "base": 26000,
+   "base": 53000,
    "new": 0,
    "extra": 0,
+   "not_counted": 0,
    "new_by_airport": {
     "MST": 0,
     "NRN": 0,
@@ -93,9 +100,10 @@
   {
    "airline": "SunExpress",
    "seats_per_flight": 189,
-   "base": 12000,
+   "base": 24000,
    "new": 0,
    "extra": 0,
+   "not_counted": 54000,
    "new_by_airport": {
     "MST": 0,
     "NRN": 0,
@@ -103,210 +111,8 @@
    }
   }
  ],
- "weekly": [
-  {
-   "week": "2027-02-01",
-   "days": 7,
-   "base": 64942,
-   "NRN": 16531,
-   "OTH": 956,
-   "CRL": 883,
-   "MST": 8418
-  },
-  {
-   "week": "2027-02-08",
-   "days": 7,
-   "base": 64942,
-   "NRN": 16531,
-   "OTH": 956,
-   "CRL": 883,
-   "MST": 8418
-  },
-  {
-   "week": "2027-02-15",
-   "days": 7,
-   "base": 64942,
-   "NRN": 16531,
-   "OTH": 956,
-   "CRL": 883,
-   "MST": 8418
-  },
-  {
-   "week": "2027-02-22",
-   "days": 7,
-   "base": 64942,
-   "NRN": 16531,
-   "OTH": 956,
-   "CRL": 883,
-   "MST": 8418
-  },
-  {
-   "week": "2027-03-01",
-   "days": 7,
-   "base": 69153,
-   "NRN": 16531,
-   "OTH": 956,
-   "CRL": 883,
-   "MST": 8418
-  },
-  {
-   "week": "2027-03-08",
-   "days": 7,
-   "base": 69153,
-   "NRN": 16531,
-   "OTH": 956,
-   "CRL": 883,
-   "MST": 8418
-  },
-  {
-   "week": "2027-03-15",
-   "days": 7,
-   "base": 69153,
-   "NRN": 16531,
-   "OTH": 956,
-   "CRL": 883,
-   "MST": 8418
-  },
-  {
-   "week": "2027-03-22",
-   "days": 7,
-   "base": 69068,
-   "NRN": 17584,
-   "OTH": 819,
-   "CRL": 856,
-   "MST": 8899
-  },
-  {
-   "week": "2027-03-29",
-   "days": 7,
-   "base": 77750,
-   "NRN": 23904,
-   "MST": 11789,
-   "CRL": 692
-  },
-  {
-   "week": "2027-04-05",
-   "days": 7,
-   "base": 84643,
-   "NRN": 23904,
-   "MST": 11789,
-   "CRL": 692
-  },
-  {
-   "week": "2027-04-12",
-   "days": 7,
-   "base": 84643,
-   "NRN": 23904,
-   "MST": 11789,
-   "CRL": 692
-  },
-  {
-   "week": "2027-04-19",
-   "days": 7,
-   "base": 84643,
-   "NRN": 23904,
-   "MST": 11789,
-   "CRL": 692
-  },
-  {
-   "week": "2027-04-26",
-   "days": 7,
-   "base": 86033,
-   "NRN": 25091,
-   "MST": 14057,
-   "CRL": 692
-  },
-  {
-   "week": "2027-05-03",
-   "days": 7,
-   "base": 89509,
-   "NRN": 25091,
-   "MST": 14057,
-   "CRL": 692
-  },
-  {
-   "week": "2027-05-10",
-   "days": 7,
-   "base": 89509,
-   "NRN": 25091,
-   "MST": 14057,
-   "CRL": 692
-  },
-  {
-   "week": "2027-05-17",
-   "days": 7,
-   "base": 89509,
-   "NRN": 25091,
-   "MST": 14057,
-   "CRL": 692
-  },
-  {
-   "week": "2027-05-24",
-   "days": 7,
-   "base": 89509,
-   "NRN": 25091,
-   "MST": 14057,
-   "CRL": 692
-  },
-  {
-   "week": "2027-05-31",
-   "days": 7,
-   "base": 88274,
-   "NRN": 25501,
-   "MST": 14028,
-   "CRL": 692
-  },
-  {
-   "week": "2027-06-07",
-   "days": 7,
-   "base": 88068,
-   "NRN": 27959,
-   "MST": 13852,
-   "CRL": 692
-  },
-  {
-   "week": "2027-06-14",
-   "days": 7,
-   "base": 88068,
-   "NRN": 27959,
-   "MST": 13852,
-   "CRL": 692
-  },
-  {
-   "week": "2027-06-21",
-   "days": 7,
-   "base": 88068,
-   "NRN": 27959,
-   "MST": 13852,
-   "CRL": 692
-  },
-  {
-   "week": "2027-06-28",
-   "days": 7,
-   "base": 87918,
-   "NRN": 27959,
-   "MST": 13852,
-   "CRL": 692
-  },
-  {
-   "week": "2027-07-05",
-   "days": 7,
-   "base": 87806,
-   "NRN": 27959,
-   "MST": 13852,
-   "CRL": 692
-  },
-  {
-   "week": "2027-07-12",
-   "days": 7,
-   "base": 87806,
-   "NRN": 27959,
-   "MST": 13852,
-   "CRL": 692
-  }
- ],
  "notes": [
-  "Seats are one-way departures from EIN or from the replacement airports; return flights double both sides.",
+  "Seats and flights count both directions: each departure plus the matching arrival.",
   "Baseline: EIN's own route mix (January week for winter, August 2027 week for summer) scaled to CBS 2026 departures for the same dates.",
   "Moved: flights at Maastricht, Weeze, Charleroi, Cologne/Bonn and Münster/Osnabrück that exist only because EIN is closed."
  ]

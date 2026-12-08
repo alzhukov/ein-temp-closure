@@ -8,17 +8,19 @@
  "airline_routes": 92,
  "destinations_by_status": {
   "1b": 2,
-  "4": 24,
+  "2": 1,
   "1a": 29,
   "1c": 9,
+  "4": 23,
   "3": 8
  },
  "routes_by_category": {
   "1a": 33,
   "3": 15,
   "1c": 12,
-  "4": 30,
-  "1b": 2
+  "4": 28,
+  "1b": 2,
+  "2": 2
  },
  "jan_weekly_departures": 301,
  "aug_weekly_departures": 427,
@@ -41,7 +43,7 @@
   "SunExpress": {
    "routes": 2,
    "by_cat": {
-    "4": 2
+    "2": 2
    }
   },
   "TUI fly": {
