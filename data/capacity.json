@@ -1,0 +1,119 @@
+{
+ "snapshot": "2026-12-08",
+ "window": [
+  "2027-02-01",
+  "2027-07-18"
+ ],
+ "direction": "both ways: departures and arrivals",
+ "baseline": {
+  "flights": 18870,
+  "seats": 3856000,
+  "seats_winter": 1053000,
+  "seats_summer": 2803000
+ },
+ "moved": {
+  "seats": 1711000,
+  "new": 1445000,
+  "extra": 266000,
+  "flights": 8510,
+  "not_counted": 54000,
+  "by_airport": {
+   "NRN": 1095000,
+   "MST": 565000,
+   "CRL": 36000,
+   "FMO": 9000,
+   "CGN": 6000
+  }
+ },
+ "cbs_2026_same_dates": {
+  "passengers_both_ways": 3420000,
+  "passengers_departing": 1750000,
+  "departing_flights": 9430
+ },
+ "cbs_2025_passengers": 7018660,
+ "by_airline": [
+  {
+   "airline": "Ryanair",
+   "seats_per_flight": 191,
+   "base": 1456000,
+   "new": 298000,
+   "extra": 266000,
+   "not_counted": 0,
+   "new_by_airport": {
+    "MST": 0,
+    "NRN": 298000,
+    "CRL": 0
+   }
+  },
+  {
+   "airline": "Transavia",
+   "seats_per_flight": 205,
+   "base": 1180000,
+   "new": 815000,
+   "extra": 0,
+   "not_counted": 0,
+   "new_by_airport": {
+    "MST": 266000,
+    "NRN": 549000,
+    "CRL": 0
+   }
+  },
+  {
+   "airline": "Wizz Air",
+   "seats_per_flight": 231,
+   "base": 983000,
+   "new": 193000,
+   "extra": 0,
+   "not_counted": 0,
+   "new_by_airport": {
+    "MST": 159000,
+    "NRN": 0,
+    "CRL": 33000
+   }
+  },
+  {
+   "airline": "TUI fly",
+   "seats_per_flight": 189,
+   "base": 160000,
+   "new": 139000,
+   "extra": 0,
+   "not_counted": 0,
+   "new_by_airport": {
+    "MST": 139000,
+    "NRN": 0,
+    "CRL": 0
+   }
+  },
+  {
+   "airline": "Pegasus",
+   "seats_per_flight": 212,
+   "base": 53000,
+   "new": 0,
+   "extra": 0,
+   "not_counted": 0,
+   "new_by_airport": {
+    "MST": 0,
+    "NRN": 0,
+    "CRL": 0
+   }
+  },
+  {
+   "airline": "SunExpress",
+   "seats_per_flight": 189,
+   "base": 24000,
+   "new": 0,
+   "extra": 0,
+   "not_counted": 54000,
+   "new_by_airport": {
+    "MST": 0,
+    "NRN": 0,
+    "CRL": 0
+   }
+  }
+ ],
+ "notes": [
+  "Seats and flights count both directions: each departure plus the matching arrival.",
+  "Baseline: EIN's own route mix (January week for winter, August 2027 week for summer) scaled to CBS 2026 departures for the same dates.",
+  "Moved: flights at Maastricht, Weeze, Charleroi, Cologne/Bonn and Münster/Osnabrück that exist only because EIN is closed."
+ ]
+}

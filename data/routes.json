@@ -2,78 +2,113 @@
  {
   "airline": "Ryanair",
   "dest": "BGY",
-  "cat": "1b",
+  "cat": "1a",
   "via": [
    "NRN"
   ],
+  "label": "Replaced for the whole closure",
   "jan_weekly": 11,
-  "label": "Replaced until end of March",
+  "aug_weekly": 11,
+  "season": "both",
+  "from": null,
+  "seats_base": 103500.0,
+  "seats_moved": 49400.0,
   "nearby_existing": []
  },
  {
   "airline": "Ryanair",
   "dest": "FCO",
-  "cat": "1b",
+  "cat": "1a",
   "via": [
    "NRN"
   ],
+  "label": "Replaced for the whole closure",
   "jan_weekly": 4,
-  "label": "Replaced until end of March",
+  "aug_weekly": 9,
+  "season": "both",
+  "from": null,
+  "seats_base": 68400.0,
+  "seats_moved": 64600.0,
   "nearby_existing": []
  },
  {
   "airline": "Ryanair",
   "dest": "LIS",
-  "cat": "1b",
+  "cat": "1a",
   "via": [
    "NRN"
   ],
+  "label": "Replaced for the whole closure",
   "jan_weekly": 4,
-  "label": "Replaced until end of March",
+  "aug_weekly": 3,
+  "season": "both",
+  "from": null,
+  "seats_base": 31500.0,
+  "seats_moved": 30500.0,
   "nearby_existing": []
  },
  {
   "airline": "Ryanair",
   "dest": "MAD",
-  "cat": "1b",
+  "cat": "1a",
   "via": [
    "NRN"
   ],
+  "label": "Replaced for the whole closure",
   "jan_weekly": 2,
-  "label": "Replaced until end of March",
+  "aug_weekly": 1,
+  "season": "both",
+  "from": null,
+  "seats_base": 12700.0,
+  "seats_moved": 12200.0,
   "nearby_existing": []
  },
  {
   "airline": "Ryanair",
   "dest": "PSA",
-  "cat": "1b",
+  "cat": "1a",
   "via": [
    "NRN"
   ],
+  "label": "Replaced for the whole closure",
   "jan_weekly": 3,
-  "label": "Replaced until end of March",
+  "aug_weekly": 10,
+  "season": "both",
+  "from": null,
+  "seats_base": 71300.0,
+  "seats_moved": 34100.0,
   "nearby_existing": []
  },
  {
   "airline": "Ryanair",
   "dest": "VLC",
-  "cat": "1b",
+  "cat": "1a",
   "via": [
    "NRN"
   ],
+  "label": "Replaced for the whole closure",
   "jan_weekly": 4,
-  "label": "Replaced until end of March",
+  "aug_weekly": 7,
+  "season": "both",
+  "from": null,
+  "seats_base": 56100.0,
+  "seats_moved": 55200.0,
   "nearby_existing": []
  },
  {
   "airline": "Ryanair",
   "dest": "VNO",
-  "cat": "1b",
+  "cat": "1a",
   "via": [
    "NRN"
   ],
+  "label": "Replaced for the whole closure",
   "jan_weekly": 3,
-  "label": "Replaced until end of March",
+  "aug_weekly": 3,
+  "season": "both",
+  "from": null,
+  "seats_base": 28200.0,
+  "seats_moved": 27500.0,
   "nearby_existing": []
  },
  {
@@ -81,24 +116,40 @@
   "dest": "AGP",
   "cat": "3",
   "via": [
-   "NRN",
-   "CRL"
+   "NRN"
   ],
+  "label": "Extra flights on an existing nearby route",
   "jan_weekly": 9,
-  "label": "Extra frequencies at a nearby airport",
-  "nearby_existing": []
+  "aug_weekly": 11,
+  "season": "both",
+  "from": null,
+  "seats_base": 97000.0,
+  "seats_moved": 10700.0,
+  "nearby_existing": [
+   "CGN",
+   "CRL",
+   "FMO"
+  ]
  },
  {
   "airline": "Ryanair",
   "dest": "ALC",
   "cat": "3",
   "via": [
-   "NRN",
-   "FMO"
+   "FMO",
+   "NRN"
   ],
+  "label": "Extra flights on an existing nearby route",
   "jan_weekly": 11,
-  "label": "Extra frequencies at a nearby airport",
-  "nearby_existing": []
+  "aug_weekly": 9,
+  "season": "both",
+  "from": null,
+  "seats_base": 91200.0,
+  "seats_moved": 13700.0,
+  "nearby_existing": [
+   "CGN",
+   "CRL"
+  ]
  },
  {
   "airline": "Ryanair",
@@ -107,9 +158,17 @@
   "via": [
    "NRN"
   ],
+  "label": "Extra flights on an existing nearby route",
   "jan_weekly": 4,
-  "label": "Extra frequencies at a nearby airport",
-  "nearby_existing": []
+  "aug_weekly": 7,
+  "season": "both",
+  "from": null,
+  "seats_base": 56100.0,
+  "seats_moved": 12200.0,
+  "nearby_existing": [
+   "CGN",
+   "CRL"
+  ]
  },
  {
   "airline": "Ryanair",
@@ -118,9 +177,17 @@
   "via": [
    "NRN"
   ],
+  "label": "Extra flights on an existing nearby route",
   "jan_weekly": 6,
-  "label": "Extra frequencies at a nearby airport",
-  "nearby_existing": []
+  "aug_weekly": 8,
+  "season": "both",
+  "from": null,
+  "seats_base": 68700.0,
+  "seats_moved": 18400.0,
+  "nearby_existing": [
+   "CGN",
+   "CRL"
+  ]
  },
  {
   "airline": "Ryanair",
@@ -129,19 +196,33 @@
   "via": [
    "NRN"
   ],
+  "label": "Extra flights on an existing nearby route",
   "jan_weekly": 2,
-  "label": "Extra frequencies at a nearby airport",
-  "nearby_existing": []
+  "aug_weekly": 2,
+  "season": "both",
+  "from": null,
+  "seats_base": 18800.0,
+  "seats_moved": 3000.0,
+  "nearby_existing": [
+   "CGN",
+   "CRL"
+  ]
  },
  {
   "airline": "Ryanair",
   "dest": "GRO",
   "cat": "3",
   "via": [
-   "CRL"
+   "CRL",
+   "NRN"
   ],
+  "label": "Extra flights on an existing nearby route",
   "jan_weekly": 2,
-  "label": "Extra frequencies at a nearby airport",
+  "aug_weekly": 4,
+  "season": "both",
+  "from": null,
+  "seats_base": 31100.0,
+  "seats_moved": 5400.0,
   "nearby_existing": []
  },
  {
@@ -150,57 +231,87 @@
   "cat": "3",
   "via": [
    "CGN",
-   "FMO"
+   "FMO",
+   "NRN"
   ],
+  "label": "Extra flights on an existing nearby route",
   "jan_weekly": 20,
-  "label": "Extra frequencies at a nearby airport",
+  "aug_weekly": 21,
+  "season": "both",
+  "from": null,
+  "seats_base": 194300.0,
+  "seats_moved": 114700.0,
   "nearby_existing": []
  },
  {
   "airline": "Ryanair",
   "dest": "KRK",
-  "cat": "4",
-  "via": [],
+  "cat": "1c",
+  "via": [
+   "NRN"
+  ],
+  "label": "Replaced from spring",
   "jan_weekly": 9,
-  "label": "No replacement",
-  "nearby_existing": [
-   "CRL"
-  ]
+  "aug_weekly": 9,
+  "season": "both",
+  "from": "from 28 Mar",
+  "seats_base": 84700.0,
+  "seats_moved": 18500.0,
+  "nearby_existing": []
  },
  {
   "airline": "Ryanair",
   "dest": "SOF",
   "cat": "4",
   "via": [],
-  "jan_weekly": 6,
   "label": "No replacement",
+  "jan_weekly": 6,
+  "aug_weekly": 0,
+  "season": "winter",
+  "from": null,
+  "seats_base": 19500.0,
+  "seats_moved": 0,
   "nearby_existing": [
-   "CRL",
-   "MST"
+   "CGN",
+   "CRL"
   ]
  },
  {
   "airline": "Ryanair",
   "dest": "SVQ",
-  "cat": "4",
-  "via": [],
-  "jan_weekly": 2,
-  "label": "No replacement",
-  "nearby_existing": [
-   "CRL",
+  "cat": "3",
+  "via": [
    "NRN"
+  ],
+  "label": "Extra flights on an existing nearby route",
+  "jan_weekly": 2,
+  "aug_weekly": 2,
+  "season": "both",
+  "from": null,
+  "seats_base": 18800.0,
+  "seats_moved": 6200.0,
+  "nearby_existing": [
+   "CGN",
+   "CRL"
   ]
  },
  {
   "airline": "Ryanair",
   "dest": "TIA",
-  "cat": "4",
-  "via": [],
-  "jan_weekly": 4,
-  "label": "No replacement",
-  "nearby_existing": [
-   "CRL",
+  "cat": "3",
+  "via": [
    "NRN"
+  ],
+  "label": "Extra flights on an existing nearby route",
+  "jan_weekly": 4,
+  "aug_weekly": 3,
+  "season": "both",
+  "from": null,
+  "seats_base": 31500.0,
+  "seats_moved": 6200.0,
+  "nearby_existing": [
+   "CGN",
+   "CRL"
   ]
  },
  {
@@ -208,8 +319,13 @@
   "dest": "WMI",
   "cat": "4",
   "via": [],
-  "jan_weekly": 2,
   "label": "No replacement",
+  "jan_weekly": 2,
+  "aug_weekly": 2,
+  "season": "both",
+  "from": null,
+  "seats_base": 18800.0,
+  "seats_moved": 0,
   "nearby_existing": [
    "CRL"
   ]
@@ -219,30 +335,46 @@
   "dest": "VIE",
   "cat": "4",
   "via": [],
-  "jan_weekly": 3,
   "label": "No replacement",
+  "jan_weekly": 3,
+  "aug_weekly": 2,
+  "season": "both",
+  "from": null,
+  "seats_base": 22100.0,
+  "seats_moved": 0,
   "nearby_existing": [
+   "CGN",
    "CRL"
   ]
  },
  {
   "airline": "Ryanair",
   "dest": "BLQ",
-  "cat": "4",
-  "via": [],
+  "cat": "1c",
+  "via": [
+   "NRN"
+  ],
+  "label": "Replaced from spring",
   "jan_weekly": 3,
-  "label": "No replacement",
-  "nearby_existing": [
-   "CRL"
-  ]
+  "aug_weekly": 5,
+  "season": "both",
+  "from": "from late April",
+  "seats_base": 40500.0,
+  "seats_moved": 9200.0,
+  "nearby_existing": []
  },
  {
   "airline": "Ryanair",
   "dest": "TSF",
   "cat": "4",
   "via": [],
-  "jan_weekly": 2,
   "label": "No replacement",
+  "jan_weekly": 2,
+  "aug_weekly": 2,
+  "season": "both",
+  "from": null,
+  "seats_base": 18800.0,
+  "seats_moved": 0,
   "nearby_existing": [
    "CRL"
   ]
@@ -252,8 +384,13 @@
   "dest": "BDS",
   "cat": "4",
   "via": [],
-  "jan_weekly": 2,
   "label": "No replacement",
+  "jan_weekly": 2,
+  "aug_weekly": 3,
+  "season": "both",
+  "from": null,
+  "seats_base": 25000.0,
+  "seats_moved": 0,
   "nearby_existing": [
    "CRL"
   ]
@@ -261,13 +398,19 @@
  {
   "airline": "Ryanair",
   "dest": "ZAG",
-  "cat": "4",
-  "via": [],
-  "jan_weekly": 2,
-  "label": "No replacement",
-  "nearby_existing": [
-   "CRL",
+  "cat": "3",
+  "via": [
    "NRN"
+  ],
+  "label": "Extra flights on an existing nearby route",
+  "jan_weekly": 2,
+  "aug_weekly": 3,
+  "season": "both",
+  "from": null,
+  "seats_base": 25000.0,
+  "seats_moved": 13900.0,
+  "nearby_existing": [
+   "CRL"
   ]
  },
  {
@@ -275,8 +418,13 @@
   "dest": "BTS",
   "cat": "4",
   "via": [],
-  "jan_weekly": 2,
   "label": "No replacement",
+  "jan_weekly": 2,
+  "aug_weekly": 4,
+  "season": "both",
+  "from": null,
+  "seats_base": 31100.0,
+  "seats_moved": 0,
   "nearby_existing": [
    "CRL"
   ]
@@ -284,13 +432,21 @@
  {
   "airline": "Ryanair",
   "dest": "PMI",
-  "cat": "4",
-  "via": [],
-  "jan_weekly": 2,
-  "label": "No replacement",
-  "nearby_existing": [
-   "CRL",
+  "cat": "3",
+  "via": [
    "NRN"
+  ],
+  "label": "Extra flights on an existing nearby route",
+  "jan_weekly": 2,
+  "aug_weekly": 4,
+  "season": "both",
+  "from": null,
+  "seats_base": 31100.0,
+  "seats_moved": 4600.0,
+  "nearby_existing": [
+   "CGN",
+   "CRL",
+   "FMO"
   ]
  },
  {
@@ -298,8 +454,13 @@
   "dest": "CTA",
   "cat": "4",
   "via": [],
-  "jan_weekly": 2,
   "label": "No replacement",
+  "jan_weekly": 2,
+  "aug_weekly": 3,
+  "season": "both",
+  "from": null,
+  "seats_base": 25000.0,
+  "seats_moved": 0,
   "nearby_existing": [
    "CRL"
   ]
@@ -309,21 +470,154 @@
   "dest": "PFO",
   "cat": "4",
   "via": [],
-  "jan_weekly": 2,
   "label": "No replacement",
+  "jan_weekly": 2,
+  "aug_weekly": 0,
+  "season": "winter",
+  "from": null,
+  "seats_base": 6500.0,
+  "seats_moved": 0,
   "nearby_existing": [
+   "CGN",
    "NRN"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "IBZ",
+  "cat": "3",
+  "via": [
+   "NRN"
+  ],
+  "label": "Extra flights on an existing nearby route",
+  "jan_weekly": 0,
+  "aug_weekly": 4,
+  "season": "summer",
+  "from": null,
+  "seats_base": 24600.0,
+  "seats_moved": 6200.0,
+  "nearby_existing": [
+   "CRL"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "MAN",
+  "cat": "1a",
+  "via": [
+   "NRN"
+  ],
+  "label": "Replaced for the whole closure",
+  "jan_weekly": 0,
+  "aug_weekly": 2,
+  "season": "summer",
+  "from": null,
+  "seats_base": 12300.0,
+  "seats_moved": 12300.0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "MLA",
+  "cat": "1c",
+  "via": [
+   "NRN"
+  ],
+  "label": "Replaced from spring",
+  "jan_weekly": 0,
+  "aug_weekly": 3,
+  "season": "summer",
+  "from": "from June",
+  "seats_base": 18500.0,
+  "seats_moved": 7000.0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "NAP",
+  "cat": "4",
+  "via": [],
+  "label": "No replacement",
+  "jan_weekly": 0,
+  "aug_weekly": 2,
+  "season": "summer",
+  "from": null,
+  "seats_base": 12300.0,
+  "seats_moved": 0,
+  "nearby_existing": [
+   "CRL"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "REU",
+  "cat": "3",
+  "via": [
+   "NRN"
+  ],
+  "label": "Extra flights on an existing nearby route",
+  "jan_weekly": 0,
+  "aug_weekly": 6,
+  "season": "summer",
+  "from": null,
+  "seats_base": 36900.0,
+  "seats_moved": 12300.0,
+  "nearby_existing": [
+   "CRL"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "SKG",
+  "cat": "3",
+  "via": [
+   "NRN"
+  ],
+  "label": "Extra flights on an existing nearby route",
+  "jan_weekly": 0,
+  "aug_weekly": 2,
+  "season": "summer",
+  "from": null,
+  "seats_base": 12300.0,
+  "seats_moved": 12300.0,
+  "nearby_existing": [
+   "CRL"
+  ]
+ },
+ {
+  "airline": "Ryanair",
+  "dest": "ZAD",
+  "cat": "3",
+  "via": [
+   "NRN"
+  ],
+  "label": "Extra flights on an existing nearby route",
+  "jan_weekly": 0,
+  "aug_weekly": 2,
+  "season": "summer",
+  "from": null,
+  "seats_base": 12300.0,
+  "seats_moved": 3800.0,
+  "nearby_existing": [
+   "CGN",
+   "CRL",
+   "FMO"
   ]
  },
  {
   "airline": "Transavia",
   "dest": "ACE",
-  "cat": "1a",
+  "cat": "1b",
   "via": [
    "NRN"
   ],
+  "label": "Replaced until end of March",
   "jan_weekly": 3,
-  "label": "Replaced for the whole closure",
+  "aug_weekly": 3,
+  "season": "both",
+  "from": null,
+  "seats_base": 30200.0,
+  "seats_moved": 9700.0,
   "nearby_existing": []
  },
  {
@@ -334,8 +628,13 @@
    "MST",
    "NRN"
   ],
-  "jan_weekly": 10,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 10,
+  "aug_weekly": 12,
+  "season": "both",
+  "from": null,
+  "seats_base": 113900.0,
+  "seats_moved": 95000.0,
   "nearby_existing": []
  },
  {
@@ -346,8 +645,13 @@
    "MST",
    "NRN"
   ],
-  "jan_weekly": 10,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 10,
+  "aug_weekly": 11,
+  "season": "both",
+  "from": null,
+  "seats_base": 107300.0,
+  "seats_moved": 104700.0,
   "nearby_existing": []
  },
  {
@@ -357,8 +661,13 @@
   "via": [
    "NRN"
   ],
-  "jan_weekly": 4,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 4,
+  "aug_weekly": 12,
+  "season": "both",
+  "from": null,
+  "seats_base": 93000.0,
+  "seats_moved": 55700.0,
   "nearby_existing": []
  },
  {
@@ -369,8 +678,13 @@
    "MST",
    "NRN"
   ],
-  "jan_weekly": 4,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 4,
+  "aug_weekly": 10,
+  "season": "both",
+  "from": null,
+  "seats_base": 79800.0,
+  "seats_moved": 72000.0,
   "nearby_existing": []
  },
  {
@@ -380,8 +694,13 @@
   "via": [
    "NRN"
   ],
-  "jan_weekly": 2,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 2,
+  "aug_weekly": 7,
+  "season": "both",
+  "from": null,
+  "seats_base": 53100.0,
+  "seats_moved": 39300.0,
   "nearby_existing": []
  },
  {
@@ -392,8 +711,13 @@
    "MST",
    "NRN"
   ],
-  "jan_weekly": 5,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 5,
+  "aug_weekly": 2,
+  "season": "both",
+  "from": null,
+  "seats_base": 30600.0,
+  "seats_moved": 26100.0,
   "nearby_existing": []
  },
  {
@@ -403,8 +727,13 @@
   "via": [
    "MST"
   ],
-  "jan_weekly": 0,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 0,
+  "aug_weekly": 9,
+  "season": "summer",
+  "from": null,
+  "seats_base": 59300.0,
+  "seats_moved": 32900.0,
   "nearby_existing": []
  },
  {
@@ -414,8 +743,13 @@
   "via": [
    "NRN"
   ],
-  "jan_weekly": 4,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 4,
+  "aug_weekly": 3,
+  "season": "both",
+  "from": null,
+  "seats_base": 33700.0,
+  "seats_moved": 35900.0,
   "nearby_existing": []
  },
  {
@@ -426,8 +760,13 @@
    "MST",
    "NRN"
   ],
-  "jan_weekly": 2,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 2,
+  "aug_weekly": 3,
+  "season": "both",
+  "from": null,
+  "seats_base": 26700.0,
+  "seats_moved": 45600.0,
   "nearby_existing": []
  },
  {
@@ -438,8 +777,13 @@
    "MST",
    "NRN"
   ],
-  "jan_weekly": 5,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 5,
+  "aug_weekly": 2,
+  "season": "both",
+  "from": null,
+  "seats_base": 30600.0,
+  "seats_moved": 26100.0,
   "nearby_existing": []
  },
  {
@@ -450,8 +794,13 @@
    "MST",
    "NRN"
   ],
-  "jan_weekly": 2,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 2,
+  "aug_weekly": 10,
+  "season": "both",
+  "from": null,
+  "seats_base": 72900.0,
+  "seats_moved": 78600.0,
   "nearby_existing": []
  },
  {
@@ -459,8 +808,13 @@
   "dest": "PRG",
   "cat": "4",
   "via": [],
-  "jan_weekly": 4,
   "label": "No replacement",
+  "jan_weekly": 4,
+  "aug_weekly": 5,
+  "season": "both",
+  "from": null,
+  "seats_base": 46900.0,
+  "seats_moved": 0,
   "nearby_existing": []
  },
  {
@@ -468,8 +822,13 @@
   "dest": "ATH",
   "cat": "4",
   "via": [],
-  "jan_weekly": 3,
   "label": "No replacement",
+  "jan_weekly": 3,
+  "aug_weekly": 4,
+  "season": "both",
+  "from": null,
+  "seats_base": 36800.0,
+  "seats_moved": 0,
   "nearby_existing": []
  },
  {
@@ -477,19 +836,27 @@
   "dest": "BLQ",
   "cat": "4",
   "via": [],
-  "jan_weekly": 0,
   "label": "No replacement",
-  "nearby_existing": [
-   "CRL"
-  ]
+  "jan_weekly": 0,
+  "aug_weekly": 4,
+  "season": "summer",
+  "from": null,
+  "seats_base": 26400.0,
+  "seats_moved": 0,
+  "nearby_existing": []
  },
  {
   "airline": "Transavia",
   "dest": "INN",
   "cat": "4",
   "via": [],
-  "jan_weekly": 11,
   "label": "No replacement",
+  "jan_weekly": 11,
+  "aug_weekly": 0,
+  "season": "winter",
+  "from": null,
+  "seats_base": 38300.0,
+  "seats_moved": 0,
   "nearby_existing": []
  },
  {
@@ -497,8 +864,155 @@
   "dest": "SZG",
   "cat": "4",
   "via": [],
-  "jan_weekly": 5,
   "label": "No replacement",
+  "jan_weekly": 5,
+  "aug_weekly": 0,
+  "season": "winter",
+  "from": null,
+  "seats_base": 17400.0,
+  "seats_moved": 0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "HER",
+  "cat": "1a",
+  "via": [
+   "MST",
+   "NRN"
+  ],
+  "label": "Replaced for the whole closure",
+  "jan_weekly": 0,
+  "aug_weekly": 8,
+  "season": "summer",
+  "from": null,
+  "seats_base": 52700.0,
+  "seats_moved": 52900.0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "RHO",
+  "cat": "1a",
+  "via": [
+   "MST",
+   "NRN"
+  ],
+  "label": "Replaced for the whole closure",
+  "jan_weekly": 0,
+  "aug_weekly": 5,
+  "season": "summer",
+  "from": null,
+  "seats_base": 33000.0,
+  "seats_moved": 33000.0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "KGS",
+  "cat": "1a",
+  "via": [
+   "NRN"
+  ],
+  "label": "Replaced for the whole closure",
+  "jan_weekly": 0,
+  "aug_weekly": 4,
+  "season": "summer",
+  "from": null,
+  "seats_base": 26400.0,
+  "seats_moved": 18100.0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "ZTH",
+  "cat": "1a",
+  "via": [
+   "MST",
+   "NRN"
+  ],
+  "label": "Replaced for the whole closure",
+  "jan_weekly": 0,
+  "aug_weekly": 4,
+  "season": "summer",
+  "from": null,
+  "seats_base": 26400.0,
+  "seats_moved": 23000.0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "BIO",
+  "cat": "4",
+  "via": [],
+  "label": "No replacement",
+  "jan_weekly": 0,
+  "aug_weekly": 4,
+  "season": "summer",
+  "from": null,
+  "seats_base": 26400.0,
+  "seats_moved": 0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "IBZ",
+  "cat": "1a",
+  "via": [
+   "MST",
+   "NRN"
+  ],
+  "label": "Replaced for the whole closure",
+  "jan_weekly": 0,
+  "aug_weekly": 8,
+  "season": "summer",
+  "from": null,
+  "seats_base": 52700.0,
+  "seats_moved": 53600.0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "CPH",
+  "cat": "4",
+  "via": [],
+  "label": "No replacement",
+  "jan_weekly": 0,
+  "aug_weekly": 4,
+  "season": "summer",
+  "from": null,
+  "seats_base": 26400.0,
+  "seats_moved": 0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "NCE",
+  "cat": "4",
+  "via": [],
+  "label": "No replacement",
+  "jan_weekly": 0,
+  "aug_weekly": 3,
+  "season": "summer",
+  "from": null,
+  "seats_base": 19800.0,
+  "seats_moved": 0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "Transavia",
+  "dest": "OLB",
+  "cat": "1a",
+  "via": [
+   "NRN"
+  ],
+  "label": "Replaced for the whole closure",
+  "jan_weekly": 0,
+  "aug_weekly": 3,
+  "season": "summer",
+  "from": null,
+  "seats_base": 19800.0,
+  "seats_moved": 13200.0,
   "nearby_existing": []
  },
  {
@@ -508,8 +1022,13 @@
   "via": [
    "MST"
   ],
-  "jan_weekly": 12,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 12,
+  "aug_weekly": 13,
+  "season": "both",
+  "from": null,
+  "seats_base": 143600.0,
+  "seats_moved": 70200.0,
   "nearby_existing": []
  },
  {
@@ -519,19 +1038,29 @@
   "via": [
    "CRL"
   ],
-  "jan_weekly": 3,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 3,
+  "aug_weekly": 3,
+  "season": "both",
+  "from": null,
+  "seats_base": 34000.0,
+  "seats_moved": 33200.0,
   "nearby_existing": []
  },
  {
   "airline": "Wizz Air",
   "dest": "KTW",
-  "cat": "2*",
+  "cat": "1b",
   "via": [
    "MST"
   ],
+  "label": "Replaced until end of March",
   "jan_weekly": 5,
-  "label": "Alternative* (also flew summer 2026)",
+  "aug_weekly": 7,
+  "season": "both",
+  "from": null,
+  "seats_base": 71600.0,
+  "seats_moved": 7200.0,
   "nearby_existing": []
  },
  {
@@ -541,8 +1070,13 @@
   "via": [
    "MST"
   ],
+  "label": "Replaced from spring",
   "jan_weekly": 3,
-  "label": "Replaced from late March",
+  "aug_weekly": 3,
+  "season": "both",
+  "from": "from 28 Mar",
+  "seats_base": 34000.0,
+  "seats_moved": 14900.0,
   "nearby_existing": []
  },
  {
@@ -552,8 +1086,13 @@
   "via": [
    "MST"
   ],
+  "label": "Replaced from spring",
   "jan_weekly": 7,
-  "label": "Replaced from late March",
+  "aug_weekly": 7,
+  "season": "both",
+  "from": "from 28 Mar",
+  "seats_base": 79400.0,
+  "seats_moved": 22300.0,
   "nearby_existing": []
  },
  {
@@ -563,8 +1102,13 @@
   "via": [
    "MST"
   ],
+  "label": "Replaced from spring",
   "jan_weekly": 3,
-  "label": "Replaced from late March",
+  "aug_weekly": 3,
+  "season": "both",
+  "from": "from 28 Mar",
+  "seats_base": 34000.0,
+  "seats_moved": 14900.0,
   "nearby_existing": []
  },
  {
@@ -574,8 +1118,13 @@
   "via": [
    "MST"
   ],
+  "label": "Replaced from spring",
   "jan_weekly": 7,
-  "label": "Replaced from late March",
+  "aug_weekly": 7,
+  "season": "both",
+  "from": "from 28 Mar",
+  "seats_base": 79400.0,
+  "seats_moved": 29800.0,
   "nearby_existing": []
  },
  {
@@ -583,19 +1132,27 @@
   "dest": "KRK",
   "cat": "4",
   "via": [],
-  "jan_weekly": 3,
   "label": "No replacement",
-  "nearby_existing": [
-   "CRL"
-  ]
+  "jan_weekly": 3,
+  "aug_weekly": 4,
+  "season": "both",
+  "from": null,
+  "seats_base": 41500.0,
+  "seats_moved": 0,
+  "nearby_existing": []
  },
  {
   "airline": "Wizz Air",
   "dest": "OTP",
   "cat": "4",
   "via": [],
-  "jan_weekly": 9,
   "label": "No replacement",
+  "jan_weekly": 9,
+  "aug_weekly": 9,
+  "season": "both",
+  "from": null,
+  "seats_base": 102100.0,
+  "seats_moved": 0,
   "nearby_existing": []
  },
  {
@@ -603,20 +1160,27 @@
   "dest": "TIA",
   "cat": "4",
   "via": [],
-  "jan_weekly": 3,
   "label": "No replacement",
-  "nearby_existing": [
-   "CRL",
-   "NRN"
-  ]
+  "jan_weekly": 3,
+  "aug_weekly": 7,
+  "season": "both",
+  "from": null,
+  "seats_base": 63700.0,
+  "seats_moved": 0,
+  "nearby_existing": []
  },
  {
   "airline": "Wizz Air",
   "dest": "VNO",
   "cat": "4",
   "via": [],
-  "jan_weekly": 3,
   "label": "No replacement",
+  "jan_weekly": 3,
+  "aug_weekly": 2,
+  "season": "both",
+  "from": null,
+  "seats_base": 26600.0,
+  "seats_moved": 0,
   "nearby_existing": []
  },
  {
@@ -624,8 +1188,13 @@
   "dest": "GDN",
   "cat": "4",
   "via": [],
-  "jan_weekly": 5,
   "label": "No replacement",
+  "jan_weekly": 5,
+  "aug_weekly": 7,
+  "season": "both",
+  "from": null,
+  "seats_base": 71600.0,
+  "seats_moved": 0,
   "nearby_existing": []
  },
  {
@@ -633,8 +1202,13 @@
   "dest": "BEG",
   "cat": "4",
   "via": [],
-  "jan_weekly": 5,
   "label": "No replacement",
+  "jan_weekly": 5,
+  "aug_weekly": 4,
+  "season": "both",
+  "from": null,
+  "seats_base": 49300.0,
+  "seats_moved": 0,
   "nearby_existing": []
  },
  {
@@ -642,8 +1216,13 @@
   "dest": "CLJ",
   "cat": "4",
   "via": [],
-  "jan_weekly": 5,
   "label": "No replacement",
+  "jan_weekly": 5,
+  "aug_weekly": 4,
+  "season": "both",
+  "from": null,
+  "seats_base": 49300.0,
+  "seats_moved": 0,
   "nearby_existing": []
  },
  {
@@ -651,8 +1230,13 @@
   "dest": "WRO",
   "cat": "4",
   "via": [],
-  "jan_weekly": 4,
   "label": "No replacement",
+  "jan_weekly": 4,
+  "aug_weekly": 4,
+  "season": "both",
+  "from": null,
+  "seats_base": 45400.0,
+  "seats_moved": 0,
   "nearby_existing": []
  },
  {
@@ -660,8 +1244,13 @@
   "dest": "IAS",
   "cat": "4",
   "via": [],
-  "jan_weekly": 3,
   "label": "No replacement",
+  "jan_weekly": 3,
+  "aug_weekly": 3,
+  "season": "both",
+  "from": null,
+  "seats_base": 34000.0,
+  "seats_moved": 0,
   "nearby_existing": []
  },
  {
@@ -669,19 +1258,13 @@
   "dest": "DEB",
   "cat": "4",
   "via": [],
-  "jan_weekly": 2,
   "label": "No replacement",
-  "nearby_existing": []
- },
- {
-  "airline": "TUI fly",
-  "dest": "HRG",
-  "cat": "1a",
-  "via": [
-   "MST"
-  ],
-  "jan_weekly": null,
-  "label": "Replaced for the whole closure",
+  "jan_weekly": 2,
+  "aug_weekly": 2,
+  "season": "both",
+  "from": null,
+  "seats_base": 22700.0,
+  "seats_moved": 0,
   "nearby_existing": []
  },
  {
@@ -691,19 +1274,13 @@
   "via": [
    "MST"
   ],
-  "jan_weekly": null,
   "label": "Replaced for the whole closure",
-  "nearby_existing": []
- },
- {
-  "airline": "TUI fly",
-  "dest": "SID",
-  "cat": "1a",
-  "via": [
-   "MST"
-  ],
-  "jan_weekly": null,
-  "label": "Replaced for the whole closure",
+  "jan_weekly": 1,
+  "aug_weekly": 3,
+  "season": "both",
+  "from": null,
+  "seats_base": 21500.0,
+  "seats_moved": 21300.0,
   "nearby_existing": []
  },
  {
@@ -713,8 +1290,45 @@
   "via": [
    "MST"
   ],
-  "jan_weekly": null,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 2,
+  "aug_weekly": 2,
+  "season": "both",
+  "from": null,
+  "seats_base": 18600.0,
+  "seats_moved": 18100.0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "TUI fly",
+  "dest": "SID",
+  "cat": "1a",
+  "via": [
+   "MST"
+  ],
+  "label": "Replaced for the whole closure",
+  "jan_weekly": 2,
+  "aug_weekly": 0,
+  "season": "winter",
+  "from": null,
+  "seats_base": 6400.0,
+  "seats_moved": 5900.0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "TUI fly",
+  "dest": "HRG",
+  "cat": "1a",
+  "via": [
+   "MST"
+  ],
+  "label": "Replaced for the whole closure",
+  "jan_weekly": 2,
+  "aug_weekly": 0,
+  "season": "winter",
+  "from": null,
+  "seats_base": 6400.0,
+  "seats_moved": 5900.0,
   "nearby_existing": []
  },
  {
@@ -724,8 +1338,13 @@
   "via": [
    "MST"
   ],
-  "jan_weekly": null,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 2,
+  "aug_weekly": 3,
+  "season": "both",
+  "from": null,
+  "seats_base": 24700.0,
+  "seats_moved": 19700.0,
   "nearby_existing": []
  },
  {
@@ -735,8 +1354,93 @@
   "via": [
    "MST"
   ],
-  "jan_weekly": null,
   "label": "Replaced for the whole closure",
+  "jan_weekly": 1,
+  "aug_weekly": 2,
+  "season": "both",
+  "from": null,
+  "seats_base": 15400.0,
+  "seats_moved": 18100.0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "TUI fly",
+  "dest": "HER",
+  "cat": "1c",
+  "via": [
+   "MST"
+  ],
+  "label": "Replaced from spring",
+  "jan_weekly": 0,
+  "aug_weekly": 3,
+  "season": "summer",
+  "from": "from late April",
+  "seats_base": 18300.0,
+  "seats_moved": 13600.0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "TUI fly",
+  "dest": "RHO",
+  "cat": "1c",
+  "via": [
+   "MST"
+  ],
+  "label": "Replaced from spring",
+  "jan_weekly": 0,
+  "aug_weekly": 2,
+  "season": "summer",
+  "from": "from late April",
+  "seats_base": 12200.0,
+  "seats_moved": 9100.0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "TUI fly",
+  "dest": "KGS",
+  "cat": "1c",
+  "via": [
+   "MST"
+  ],
+  "label": "Replaced from spring",
+  "jan_weekly": 0,
+  "aug_weekly": 2,
+  "season": "summer",
+  "from": "from late April",
+  "seats_base": 12200.0,
+  "seats_moved": 9100.0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "TUI fly",
+  "dest": "AYT",
+  "cat": "1c",
+  "via": [
+   "MST"
+  ],
+  "label": "Replaced from spring",
+  "jan_weekly": 0,
+  "aug_weekly": 2,
+  "season": "summer",
+  "from": "from late April",
+  "seats_base": 12200.0,
+  "seats_moved": 9100.0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "TUI fly",
+  "dest": "AHU",
+  "cat": "1c",
+  "via": [
+   "MST"
+  ],
+  "label": "Replaced from spring",
+  "jan_weekly": 0,
+  "aug_weekly": 2,
+  "season": "summer",
+  "from": "from late April",
+  "seats_base": 12200.0,
+  "seats_moved": 9100.0,
   "nearby_existing": []
  },
  {
@@ -744,8 +1448,45 @@
   "dest": "SAW",
   "cat": "4",
   "via": [],
-  "jan_weekly": 7,
   "label": "No replacement",
+  "jan_weekly": 7,
+  "aug_weekly": 4,
+  "season": "both",
+  "from": null,
+  "seats_base": 52700.0,
+  "seats_moved": 0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "SunExpress",
+  "dest": "AYT",
+  "cat": "2",
+  "via": [
+   "NRN"
+  ],
+  "label": "New route nearby that also flies after reopening",
+  "jan_weekly": 0,
+  "aug_weekly": 2,
+  "season": "summer",
+  "from": null,
+  "seats_base": 12200.0,
+  "seats_moved": 0.0,
+  "nearby_existing": []
+ },
+ {
+  "airline": "SunExpress",
+  "dest": "ADB",
+  "cat": "2",
+  "via": [
+   "NRN"
+  ],
+  "label": "New route nearby that also flies after reopening",
+  "jan_weekly": 0,
+  "aug_weekly": 2,
+  "season": "summer",
+  "from": null,
+  "seats_base": 12200.0,
+  "seats_moved": 0.0,
   "nearby_existing": []
  }
 ]

@@ -1,81 +1,74 @@
 {
- "snapshot": "2026-11-30",
- "jan_week": "2027-01-18..24",
- "destinations": 54,
- "airline_routes": 69,
- "jan_weekly_departures": 291,
+ "snapshot": "2026-12-08",
+ "reference_weeks": {
+  "winter": "2027-01-18..24",
+  "summer": "2027-08-02..08"
+ },
+ "destinations": 72,
+ "airline_routes": 92,
  "destinations_by_status": {
-  "1a": 18,
+  "1b": 2,
+  "2": 1,
+  "1a": 29,
+  "1c": 9,
   "4": 23,
-  "1b": 5,
-  "3": 3,
-  "2*": 1,
-  "1c": 4
+  "3": 8
  },
  "routes_by_category": {
-  "1b": 7,
-  "3": 7,
-  "4": 30,
-  "1a": 20,
-  "2*": 1,
-  "1c": 4
+  "1a": 33,
+  "3": 15,
+  "1c": 12,
+  "4": 28,
+  "1b": 2,
+  "2": 2
  },
- "replacement_routes_by_airport": {
-  "NRN": 18,
-  "MST": 20,
-  "CRL": 1
- },
+ "jan_weekly_departures": 301,
+ "aug_weekly_departures": 427,
  "by_airline": {
   "Pegasus": {
    "routes": 1,
-   "jan_weekly": 7,
    "by_cat": {
     "4": 1
-   },
-   "replaced_jan_weekly": 0
+   }
   },
   "Ryanair": {
-   "routes": 28,
-   "jan_weekly": 128,
+   "routes": 35,
    "by_cat": {
-    "1b": 7,
-    "3": 7,
-    "4": 14
-   },
-   "replaced_jan_weekly": 31
+    "1a": 8,
+    "3": 15,
+    "1c": 3,
+    "4": 9
+   }
+  },
+  "SunExpress": {
+   "routes": 2,
+   "by_cat": {
+    "2": 2
+   }
   },
   "TUI fly": {
-   "routes": 6,
-   "jan_weekly": null,
+   "routes": 11,
    "by_cat": {
-    "1a": 6
-   },
-   "replaced_jan_weekly": 0
+    "1a": 6,
+    "1c": 5
+   }
   },
   "Transavia": {
-   "routes": 17,
-   "jan_weekly": 74,
+   "routes": 26,
    "by_cat": {
-    "1a": 12,
-    "4": 5
-   },
-   "replaced_jan_weekly": 51
+    "1b": 1,
+    "1a": 17,
+    "4": 8
+   }
   },
   "Wizz Air": {
    "routes": 17,
-   "jan_weekly": 82,
    "by_cat": {
     "1a": 2,
-    "2*": 1,
+    "1b": 1,
     "1c": 4,
     "4": 10
-   },
-   "replaced_jan_weekly": 40
+   }
   }
- },
- "notes": [
-  "TUI fly charters are not in public timetables; their frequencies are missing.",
-  "Weekly series is an estimate: January frequency carried into each replacement window.",
-  "Category 3 (extra frequencies) is not counted as replaced departures."
- ]
+ }
 }

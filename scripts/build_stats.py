@@ -1,143 +1,216 @@
-"""Build aggregated route/airline/weekly statistics for the EIN closure page.
+"""Build the aggregated data behind the EIN closure page.
 
-Inputs
-  data/raw_jan/jan_week_departures.tsv  - direct EIN departures 18-24 Jan 2027 (local only, not published)
-  CLASSIFICATION below                  - replacement category per airline x destination
+Inputs (local only, never published; see .gitignore)
+  data/raw_capacity/ein_baseline.tsv  direct EIN departures per airline x destination:
+                                      jan = week of 18-24 Jan 2027 (last normal winter week),
+                                      aug = week of 2-8 Aug 2027 (first full summer week after reopening)
+  data/raw_capacity/alt.tsv           flights per week at nearby airports that exist because of the closure:
+                                      win = week of 15-21 Feb 2027; s14/s19/s25/s28 = weeks of 5 Apr, 10 May,
+                                      21 Jun and 12 Jul 2027. "new" = the route did not fly from that airport
+                                      before/after the closure; "extra" = added flights on an existing route;
+                                      "alt" = a new nearby route that also flies after reopening (not counted).
+  data/raw_capacity/cbs_ein.tsv       CBS StatLine 37478hvv, Eindhoven Airport, monthly flights and passengers
 
-Outputs (aggregates only, safe to publish)
-  data/routes.json   - one row per airline x destination
-  data/stats.json    - headline numbers, by airline, by airport
-  data/weekly.json   - estimated replacement departures per week, 1 Feb - 18 Jul 2027
+Outputs (aggregates only)
+  data/routes.json    one row per airline x destination with its category
+  data/stats.json     headline counts
+  data/capacity.json  seats: what EIN would have flown vs what moves, by airline, airport and week
 """
-import csv, json, re, collections, datetime as dt
+import csv, json, collections, datetime as dt
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CLOSE, REOPEN = dt.date(2027, 2, 1), dt.date(2027, 7, 19)
-SUMMER = dt.date(2027, 3, 28)          # start of IATA summer schedule 2027
-LAST = REOPEN - dt.timedelta(days=1)
+RAW = ROOT / "data/raw_capacity"
+SNAPSHOT = "2026-12-08"
+CLOSE, LAST = dt.date(2027, 2, 1), dt.date(2027, 7, 18)
+SUMMER = dt.date(2027, 3, 28)
+# sample week -> the part of the closure it stands for
+SEG = [("win", CLOSE, dt.date(2027, 3, 27)), ("s14", SUMMER, dt.date(2027, 4, 25)),
+       ("s19", dt.date(2027, 4, 26), dt.date(2027, 6, 5)), ("s25", dt.date(2027, 6, 6), dt.date(2027, 7, 4)),
+       ("s28", dt.date(2027, 7, 5), LAST)]
 
-GROUP = {"Ryanair": "Ryanair", "Malta Air": "Ryanair", "Buzz": "Ryanair", "Lauda Europe": "Ryanair",
-         "transavia": "Transavia", "Wizz Air": "Wizz Air", "Wizz Air Malta": "Wizz Air",
-         "Pegasus Airlines": "Pegasus"}
+# Average seats per aircraft, weighted by each airline's 2026 fleet (short-haul only).
+FLEET = {
+    "Ryanair":    [(26, 180), (1, 148), (410, 189), (210, 197)],   # A320 (Lauda), 737-700, 737-800, 737-8200
+    "Transavia":  [(19, 232), (33, 189)],                          # A321neo, 737-800 (Transavia NL)
+    "Wizz Air":   [(12, 183), (35, 230), (71, 239)],               # A320ceo/neo, A321ceo, A321neo
+    "TUI fly":    [(1, 189)],                                      # 737-800 / 737 MAX 8
+    "Pegasus":    [(9, 180), (46, 186), (65, 239), (9, 189)],
+    "SunExpress": [(1, 189)],
+}
+TWO = 2   # every departure has a matching arrival: seats are published for both directions
+SEATS = {a: sum(n * s for n, s in v) / sum(n for n, s in v) for a, v in FLEET.items()}
 
-# category codes
-#  1a  replaced for the whole closure
-#  1b  replaced only until end of winter schedule (27 Mar)
-#  1c  replacement starts with summer schedule, ends by reopening
-#  2   alternative: starts during closure, continues after 19 Jul
-#  2*  as 2, but the route already flew in summer 2026 (possible seasonal return)
-#  3   no new route; extra frequencies on an existing route from a nearby airport
-#  4   no replacement
-CAT_LABEL = {"1a": "Replaced for the whole closure", "1b": "Replaced until end of March",
-             "1c": "Replaced from late March", "2": "Alternative (continues after reopening)",
-             "2*": "Alternative* (also flew summer 2026)", "3": "Extra frequencies at a nearby airport",
-             "4": "No replacement"}
-WINDOW = {"1a": (CLOSE, LAST), "1b": (CLOSE, SUMMER - dt.timedelta(days=1)),
-          "1c": (SUMMER, LAST), "2": (SUMMER, LAST), "2*": (SUMMER, LAST)}
+def tsv(name):
+    return list(csv.DictReader(open(RAW / name), delimiter="\t"))
 
-C = []
-def add(airline, cat, items, via=""):
-    for it in items.split():
-        d, _, v = it.partition(":")
-        C.append({"airline": airline, "dest": d, "cat": cat, "via": [x for x in (v or via).split("+") if x]})
+base = [{**r, "jan": int(r["jan"]), "aug": int(r["aug"])} for r in tsv("ein_baseline.tsv")]
+alt = []
+for r in tsv("alt.tsv"):
+    for k in ("win", "s14", "s19", "s25", "s28"):
+        r[k] = float(r[k])
+    alt.append(r)
 
-add("Ryanair", "1b", "BGY FCO LIS MAD PSA VLC VNO", "NRN")
-add("Ryanair", "3", "AGP:NRN+CRL ALC:NRN+FMO FAO:NRN OPO:NRN TFS:NRN GRO:CRL STN:CGN+FMO")
-add("Ryanair", "4", "KRK SOF SVQ TIA WMI VIE BLQ TSF BDS ZAG BTS PMI CTA PFO")
-add("Transavia", "1a", "ACE:NRN AGP:MST+NRN ALC:MST+NRN BCN:NRN FAO:MST+NRN LIS:NRN LPA:MST+NRN "
-                       "PMI:MST RAK:NRN SVQ:MST+NRN TFS:MST+NRN VLC:MST+NRN")
-add("Transavia", "4", "PRG ATH BLQ INN SZG")
-add("Wizz Air", "1a", "BUD:MST EVN:CRL")
-add("Wizz Air", "2*", "KTW", "MST")
-add("Wizz Air", "1c", "SKP SOF VAR WAW", "MST")
-add("Wizz Air", "4", "KRK OTP TIA VNO GDN BEG CLJ WRO IAS DEB")
-add("TUI fly", "1a", "HRG LPA SID TFS NDR OUD", "MST")
-add("Pegasus", "4", "SAW")
+# ---------- CBS: EIN in 2026 for the same dates ----------
+cbs = {r["period"]: r for r in tsv("cbs_ein.tsv")}
+def cbs_part(field, year, a, b):
+    """share of monthly CBS totals between dates a..b (inclusive) of `year`"""
+    tot, d = 0.0, a
+    while d <= b:
+        nd = (dt.date(d.year, d.month % 12 + 1, 1) if d.month < 12 else dt.date(d.year + 1, 1, 1)) - dt.timedelta(1)
+        tot += float(cbs[f"{year}MM{d.month:02d}"][field]) / nd.day
+        d += dt.timedelta(1)
+    return tot
+Y = 2026
+dep_win = cbs_part("dep_flights", Y, dt.date(Y, 2, 1), dt.date(Y, 3, 27))
+dep_sum = cbs_part("dep_flights", Y, dt.date(Y, 3, 28), dt.date(Y, 7, 18))
+pax_total = cbs_part("pax_total", Y, dt.date(Y, 2, 1), dt.date(Y, 7, 18))
+pax_dep = cbs_part("pax_dep", Y, dt.date(Y, 2, 1), dt.date(Y, 7, 18))
 
-# Existing routes from a nearby airport found in April 2027 month checks (passenger alternative,
-# not a transfer of EIN capacity).
-EXISTING = collections.defaultdict(list)
-for r in csv.DictReader(open(ROOT / "data/raw_replacement/month_checks.tsv"), delimiter="\t"):
-    if r["month"] == "2704" and r["result"] != "none":
-        EXISTING[r["dest"].upper()].append(r["origin"].upper())
+# ---------- baseline: EIN schedule mix scaled to CBS 2026 departures ----------
+WDAYS = (SUMMER - CLOSE).days, (LAST - SUMMER).days + 1          # 55, 113
+jan_tot, aug_tot = sum(r["jan"] for r in base), sum(r["aug"] for r in base)
+f_win = dep_win / (jan_tot * WDAYS[0] / 7)
+f_sum = dep_sum / (aug_tot * WDAYS[1] / 7)
+for r in base:
+    s = SEATS[r["airline"]]
+    r["flights_win"] = r["jan"] * WDAYS[0] / 7 * f_win
+    r["flights_sum"] = r["aug"] * WDAYS[1] / 7 * f_sum
+    r["seats"] = (r["flights_win"] + r["flights_sum"]) * s
 
-# January frequencies
-freq = collections.Counter()
-for r in csv.DictReader(open(ROOT / "data/raw_jan/jan_week_departures.tsv"), delimiter="\t"):
-    for f in r["flights"].split(";"):
-        f = f.strip()
-        if f:
-            freq[(GROUP[re.sub(r"\s+\d\d:\d\d$", "", f)], r["dest"])] += 1
+# ---------- moved capacity ----------
+def seg_days(k):
+    _, a, b = next(x for x in SEG if x[0] == k)
+    return (b - a).days + 1
+for r in alt:
+    s = SEATS[r["airline"]]
+    r["flights"] = {"new": 0.0, "extra": 0.0, "alt": 0.0}
+    for k, *_ in SEG:
+        t = r["win_type"] if k == "win" else r["sum_type"]
+        if t in ("new", "extra", "alt"):
+            r["flights"][t] += r[k] * seg_days(k) / 7
+    r["seats"] = {t: v * s for t, v in r["flights"].items()}
+
+# ---------- route categories ----------
+OWN_NEARBY = {  # where the same airline already sells the destination (Ryanair route lists, Dec 2026)
+    "NRN": "AGP ALC BGY BLQ FAO FCO GRO IBZ KRK LIS MAD MAN MLA OPO PFO PMI PSA REU SKG STN SVQ TFS TIA VLC VNO ZAD ZAG",
+    "CRL": "AGP ALC BDS BGY BLQ BTS CTA FAO FCO GRO IBZ KRK LIS MAD MAN MLA NAP OPO PMI PSA REU SKG SOF SVQ TFS TIA TSF VIE VLC WMI ZAD ZAG",
+    "CGN": "AGP ALC BGY BLQ FAO FCO LIS MAN MLA OPO PFO PMI SOF STN SVQ TFS TIA VIE VLC ZAD",
+    "FMO": "AGP ALC PMI STN ZAD"}
+LABEL = {"1a": "Replaced for the whole closure", "1b": "Replaced until end of March",
+         "2": "New route nearby that also flies after reopening",
+         "1c": "Replaced from spring", "3": "Extra flights on an existing nearby route", "4": "No replacement"}
+MON = {3: "28 Mar", 4: "late April", 5: "May", 6: "June", 7: "July"}
 
 routes = []
-for c in C:
-    f = freq.get((c["airline"], c["dest"]))
-    if f is None and c["airline"] == "TUI fly":
-        f = None                      # charter; not in public timetables
+for b in base:
+    a, d = b["airline"], b["dest"]
+    rows = [r for r in alt if r["airline"] == a and r["dest"] == d]
+    def has(season, t):
+        ks = ["win"] if season == "win" else ["s14", "s19", "s25", "s28"]
+        return any(r[k] > 0 and (r["win_type"] if k == "win" else r["sum_type"]) == t for r in rows for k in ks)
+    flies = {"win": b["jan"] > 0, "sum": b["aug"] > 0}
+    new = {s: has(s, "new") for s in flies}
+    cov = {s: new[s] or has(s, "extra") for s in flies}
+    need = [s for s in flies if flies[s]]
+    if any(new.values()):
+        late = flies["sum"] and not flies["win"] and not any(
+            r["s14"] > 0 and r["sum_type"] in ("new", "extra") for r in rows)
+        if all(cov[s] for s in need) and not late:
+            cat = "1a"
+        elif cov["win"] and not cov["sum"]:
+            cat = "1b"
+        else:
+            cat = "1c"
+        via = sorted({r["origin"] for r in rows if r["sum_type"] == "new" or r["win_type"] == "new"})
+    elif any(cov.values()):
+        cat, via = "3", sorted({r["origin"] for r in rows})
+    elif any(r["sum_type"] == "alt" for r in rows):
+        cat, via = "2", sorted({r["origin"] for r in rows})
     else:
-        f = f or 0
-    alt = sorted(set(EXISTING.get(c["dest"], [])) - set(c["via"])) if c["cat"] == "4" else []
-    routes.append({**c, "jan_weekly": f, "label": CAT_LABEL[c["cat"]], "nearby_existing": alt})
+        cat, via = "4", []
+    start = None
+    if cat == "1c":
+        for k, a0, _ in SEG[1:]:
+            if any(r[k] > 0 for r in rows):
+                start = "from " + MON[a0.month] if a0 != SUMMER else "from 28 Mar"
+                break
+    nearby = sorted(o for o, s in OWN_NEARBY.items() if a == "Ryanair" and d in s.split() and o not in via) if cat in ("3", "4") else []
+    moved = TWO * sum(r["seats"]["new"] + r["seats"]["extra"] for r in rows)
+    routes.append({"airline": a, "dest": d, "cat": cat, "via": via, "label": LABEL[cat],
+                   "jan_weekly": b["jan"], "aug_weekly": b["aug"], "season": "both" if all(flies.values()) else "winter" if flies["win"] else "summer",
+                   "from": start, "seats_base": round(TWO * b["seats"], -2), "seats_moved": round(moved, -2),
+                   "nearby_existing": nearby})
 
-known = sum(1 for _ in freq)          # sanity: every frequency maps to a classified pair
-unmapped = [k for k in freq if not any(r["airline"] == k[0] and r["dest"] == k[1] for r in routes)]
-assert not unmapped, unmapped
+# every closure flight maps to an EIN route of the same airline
+for r in alt:
+    assert any(x["airline"] == r["airline"] and x["dest"] == r["dest"] for x in base), r
 
-# headline
+# ---------- headline counts ----------
 dests = sorted({r["dest"] for r in routes})
-def dest_status(d):
+def dstat(d):
     cs = {r["cat"] for r in routes if r["dest"] == d}
-    for k in ("1a", "1c", "2", "2*", "1b", "3"):
+    for k in ("1a", "1b", "1c", "2", "3"):
         if k in cs:
             return k
     return "4"
-by_dest = collections.Counter(dest_status(d) for d in dests)
-by_pair = collections.Counter(r["cat"] for r in routes)
-by_airport = collections.Counter()
-for r in routes:
-    if r["cat"] in WINDOW:
-        for a in r["via"]:
-            by_airport[a] += 1
-by_airline = {}
-for a in sorted({r["airline"] for r in routes}):
-    rr = [r for r in routes if r["airline"] == a]
-    jan = sum(r["jan_weekly"] or 0 for r in rr)
-    by_airline[a] = {"routes": len(rr), "jan_weekly": jan if any(r["jan_weekly"] is not None for r in rr) else None,
-                     "by_cat": dict(collections.Counter(r["cat"] for r in rr)),
-                     "replaced_jan_weekly": sum(r["jan_weekly"] or 0 for r in rr if r["cat"] in WINDOW)}
-
-# weekly estimate: a replaced route keeps its January weekly frequency while its window is open,
-# split evenly over its replacement airports.
-weeks = []
-d = CLOSE
-while d <= LAST:
-    row = {"week_start": d.isoformat(), "NRN": 0.0, "MST": 0.0, "CRL": 0.0}
-    for r in routes:
-        w = WINDOW.get(r["cat"])
-        if not w or not r["jan_weekly"]:
-            continue
-        days = sum(1 for i in range(7) if w[0] <= d + dt.timedelta(i) <= w[1])
-        for a in r["via"]:
-            row[a] += r["jan_weekly"] * days / 7 / len(r["via"])
-    weeks.append({k: (round(v, 1) if isinstance(v, float) else v) for k, v in row.items()})
-    d += dt.timedelta(days=7)
-
-jan_total = sum(freq.values())
 stats = {
-    "snapshot": "2026-11-30",
-    "jan_week": "2027-01-18..24",
+    "snapshot": SNAPSHOT,
+    "reference_weeks": {"winter": "2027-01-18..24", "summer": "2027-08-02..08"},
     "destinations": len(dests), "airline_routes": len(routes),
-    "jan_weekly_departures": jan_total,
-    "destinations_by_status": dict(by_dest), "routes_by_category": dict(by_pair),
-    "replacement_routes_by_airport": dict(by_airport), "by_airline": by_airline,
-    "notes": ["TUI fly charters are not in public timetables; their frequencies are missing.",
-              "Weekly series is an estimate: January frequency carried into each replacement window.",
-              "Category 3 (extra frequencies) is not counted as replaced departures."],
+    "destinations_by_status": dict(collections.Counter(dstat(d) for d in dests)),
+    "routes_by_category": dict(collections.Counter(r["cat"] for r in routes)),
+    "jan_weekly_departures": jan_tot, "aug_weekly_departures": aug_tot,
+    "by_airline": {a: {"routes": sum(1 for r in routes if r["airline"] == a),
+                       "by_cat": dict(collections.Counter(r["cat"] for r in routes if r["airline"] == a))}
+                   for a in sorted({r["airline"] for r in routes})},
+}
+
+# ---------- capacity ----------
+def rnd(x, n=-3):
+    return int(round(x, n))
+AIRL = ["Ryanair", "Transavia", "Wizz Air", "TUI fly", "Pegasus", "SunExpress"]
+by_air = []
+for a in AIRL:
+    bs = TWO * sum(r["seats"] for r in base if r["airline"] == a)
+    nw = TWO * sum(r["seats"]["new"] for r in alt if r["airline"] == a)
+    ex = TWO * sum(r["seats"]["extra"] for r in alt if r["airline"] == a)
+    al = TWO * sum(r["seats"]["alt"] for r in alt if r["airline"] == a)
+    ap = {o: rnd(TWO * sum(r["seats"]["new"] for r in alt if r["airline"] == a and r["origin"] == o))
+          for o in ("MST", "NRN", "CRL")}
+    by_air.append({"airline": a, "seats_per_flight": round(SEATS[a]), "base": rnd(bs), "new": rnd(nw), "extra": rnd(ex),
+                   "not_counted": rnd(al), "new_by_airport": ap})
+by_ap = collections.Counter()
+for r in alt:
+    by_ap[r["origin"]] += TWO * (r["seats"]["new"] + r["seats"]["extra"])
+
+base_seats = TWO * sum(r["seats"] for r in base)
+new_seats = TWO * sum(r["seats"]["new"] for r in alt)
+extra_seats = TWO * sum(r["seats"]["extra"] for r in alt)
+alt_seats = TWO * sum(r["seats"]["alt"] for r in alt)
+cap = {
+    "snapshot": SNAPSHOT,
+    "window": [CLOSE.isoformat(), LAST.isoformat()],
+    "direction": "both ways: departures and arrivals",
+    "baseline": {"flights": rnd(TWO * (dep_win + dep_sum), -1), "seats": rnd(base_seats),
+                 "seats_winter": rnd(TWO * sum(r["flights_win"] * SEATS[r["airline"]] for r in base)),
+                 "seats_summer": rnd(TWO * sum(r["flights_sum"] * SEATS[r["airline"]] for r in base))},
+    "moved": {"seats": rnd(new_seats + extra_seats), "new": rnd(new_seats), "extra": rnd(extra_seats),
+              "flights": rnd(TWO * sum(r["flights"]["new"] + r["flights"]["extra"] for r in alt), -1),
+              "not_counted": rnd(alt_seats),
+              "by_airport": {k: rnd(v) for k, v in sorted(by_ap.items(), key=lambda x: -x[1])}},
+    "cbs_2026_same_dates": {"passengers_both_ways": rnd(pax_total, -4), "passengers_departing": rnd(pax_dep, -4),
+                            "departing_flights": rnd(dep_win + dep_sum, -1)},
+    "cbs_2025_passengers": int(cbs["2025JJ00"]["pax_total"]),
+    "by_airline": by_air,
+    "notes": ["Seats and flights count both directions: each departure plus the matching arrival.",
+              "Baseline: EIN's own route mix (January week for winter, August 2027 week for summer) scaled to CBS 2026 departures for the same dates.",
+              "Moved: flights at Maastricht, Weeze, Charleroi, Cologne/Bonn and Münster/Osnabrück that exist only because EIN is closed."],
 }
 out = ROOT / "data"
 (out / "routes.json").write_text(json.dumps(routes, ensure_ascii=False, indent=1))
 (out / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1))
-(out / "weekly.json").write_text(json.dumps(weeks, indent=1))
+(out / "capacity.json").write_text(json.dumps(cap, ensure_ascii=False, indent=1))
+print(json.dumps(cap, ensure_ascii=False, indent=1))
 print(json.dumps(stats, ensure_ascii=False, indent=1))
-print("weeks:", weeks[0], weeks[8], weeks[-1], sep="\n")
+print("scale win %.3f sum %.3f; load factor %.1f%%" % (f_win, f_sum, 100 * pax_total / base_seats))
